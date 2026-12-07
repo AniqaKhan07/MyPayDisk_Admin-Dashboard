@@ -1,0 +1,96 @@
+import {
+  Bell,
+  BriefcaseBusiness,
+  CalendarCheck,
+  CalendarDays,
+  ChartNoAxesCombined,
+  CreditCard,
+  History,
+  Layers,
+  LayoutDashboard,
+  Settings,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import type { NavSection, TabItem } from "@/types/owner";
+
+export const BRAND_NAME = "MyPayDesk";
+
+/** Sidebar navigation — order and icons follow the Figma "Owner navigation" frame. */
+export const ownerNav: NavSection = {
+  label: "Platform",
+  items: [
+    { label: "Dashboard", href: "/owner/dashboard", icon: LayoutDashboard },
+    { label: "Calendar", href: "/owner/calendar", icon: CalendarDays },
+    { label: "Professionals", href: "/owner/professionals", icon: BriefcaseBusiness },
+    { label: "Clients", href: "/owner/clients", icon: Users },
+    { label: "Bookings", href: "/owner/bookings", icon: CalendarCheck },
+    { label: "Payments & Refunds", href: "/owner/payments", icon: CreditCard },
+    { label: "Analytics & Reports", href: "/owner/analytics", icon: ChartNoAxesCombined },
+    { label: "Subscriptions & Plans", href: "/owner/subscriptions", icon: Layers },
+    { label: "Activity Logs", href: "/owner/activity-logs", icon: History },
+    { label: "Notifications", href: "/owner/notifications", icon: Bell },
+    { label: "Platform Settings", href: "/owner/settings", icon: Settings },
+    { label: "Admin & Access", href: "/owner/admin-access", icon: ShieldCheck },
+  ],
+};
+
+/** Human labels for static URL segments, used by the breadcrumbs. */
+export const segmentLabels: Readonly<Record<string, string>> = {
+  owner: "Owner",
+  dashboard: "Dashboard",
+  calendar: "Calendar",
+  professionals: "Professionals",
+  clients: "Clients",
+  bookings: "Bookings",
+  payments: "Payments & Refunds",
+  transactions: "Transactions",
+  refunds: "Refunds",
+  analytics: "Analytics & Reports",
+  "user-growth": "User Growth",
+  subscriptions: "Subscriptions & Plans",
+  plans: "Plans",
+  "activity-logs": "Activity Logs",
+  notifications: "Notifications",
+  settings: "Platform Settings",
+  general: "General",
+  policies: "Policies",
+  integrations: "Integrations",
+  "admin-access": "Admin & Access",
+  "access-denied": "Access Denied",
+  overview: "Overview",
+  events: "Events",
+  subscription: "Subscription",
+  activity: "Activity",
+  reschedules: "Reschedules",
+  cancellation: "Cancellation",
+  refund: "Refund",
+  intake: "Intake",
+};
+
+export const professionalTabs: readonly TabItem[] = [
+  { label: "Overview", segment: null },
+  { label: "Bookings", segment: "bookings" },
+  { label: "Events", segment: "events" },
+  { label: "Calendar", segment: "calendar" },
+  { label: "Payments", segment: "payments" },
+  { label: "Integrations", segment: "integrations" },
+  { label: "Subscription", segment: "subscription" },
+  { label: "Activity History", segment: "activity" },
+];
+
+export const clientTabs: readonly TabItem[] = [
+  { label: "Overview", segment: null },
+  { label: "Booking History", segment: "bookings" },
+  { label: "Payments", segment: "payments" },
+  { label: "Reschedules & Cancellations", segment: "reschedules" },
+  { label: "Intake Information", segment: "intake" },
+  { label: "Activity Timeline", segment: "activity" },
+];
+
+export const bookingTabs: readonly TabItem[] = [
+  { label: "Details", segment: null },
+  { label: "Reschedule History", segment: "reschedules" },
+  { label: "Cancellation", segment: "cancellation" },
+  { label: "Refund Outcome", segment: "refund" },
+];
