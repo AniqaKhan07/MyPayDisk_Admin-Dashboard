@@ -346,7 +346,7 @@ export function servicePrice(record: ProfessionalRecord, service: string | undef
   return record.services.find((item) => item.name === service)?.price ?? 0;
 }
 
-export type PaymentStatus = "Paid" | "Refunded" | "Pending";
+export type PaymentStatus = "Paid" | "Refunded" | "Pending" | "Failed";
 
 export interface PaymentRow {
   id: string;
@@ -369,29 +369,35 @@ const knownPayments: Record<string, string> = {
   "BK-10479": "REF-0218",
 };
 
+/** Card charges that failed at checkout (Dashboard "Recent transactions": PAY-8019 Failed). */
+const failedPayments = new Set(["BK-10472"]);
+
 export const PLATFORM_FEE_RATE = 0.05;
+
+/** One booking → its payment (or refund) row. Shared by the Professional and Client payment tabs. */
+export function paymentRowFor(event: CalendarEvent, amount: number): PaymentRow {
+  const cancelled = event.status === "Cancelled";
+  // Clients pay at booking, so confirmed (and rescheduled) bookings are already paid.
+  const failed = !cancelled && failedPayments.has(event.id);
+  const status: PaymentStatus = cancelled ? "Refunded" : failed ? "Failed" : event.status === "Pending" ? "Pending" : "Paid";
+  const number = Number(event.id.replace("BK-", ""));
+  const id = knownPayments[event.id] ?? `${cancelled ? "REF" : "PAY"}-${cancelled ? String(number - 10260).padStart(4, "0") : number - 2458}`;
+  return {
+    id,
+    bookingId: event.id,
+    client: event.client ?? "",
+    service: event.service ?? "",
+    date: event.date,
+    amount: cancelled ? -amount : amount,
+    fee: cancelled || failed ? 0 : Math.round(amount * PLATFORM_FEE_RATE * 100) / 100,
+    status,
+    kind: cancelled ? "refund" : "payment",
+  };
+}
 
 export function professionalPayments(events: readonly CalendarEvent[], record: ProfessionalRecord): PaymentRow[] {
   return professionalSessions(events, record)
-    .map((event) => {
-      const amount = servicePrice(record, event.service);
-      const cancelled = event.status === "Cancelled";
-      // Clients pay at booking, so confirmed (and rescheduled) bookings are already paid.
-      const status: PaymentStatus = cancelled ? "Refunded" : event.status === "Pending" ? "Pending" : "Paid";
-      const number = Number(event.id.replace("BK-", ""));
-      const id = knownPayments[event.id] ?? `${cancelled ? "REF" : "PAY"}-${cancelled ? String(number - 10260).padStart(4, "0") : number - 2458}`;
-      return {
-        id,
-        bookingId: event.id,
-        client: event.client ?? "",
-        service: event.service ?? "",
-        date: event.date,
-        amount: cancelled ? -amount : amount,
-        fee: cancelled ? 0 : Math.round(amount * PLATFORM_FEE_RATE * 100) / 100,
-        status,
-        kind: cancelled ? ("refund" as const) : ("payment" as const),
-      };
-    })
+    .map((event) => paymentRowFor(event, servicePrice(record, event.service)))
     .reverse();
 }
 

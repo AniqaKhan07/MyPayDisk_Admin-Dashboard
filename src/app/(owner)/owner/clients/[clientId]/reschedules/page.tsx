@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ClientTabFrame } from "@/components/owner/clients/ClientTabFrame";
+import { ClientReschedulesTab } from "@/components/owner/clients/tabs/ClientReschedulesTab";
 
-export const metadata: Metadata = { title: "Reschedules & Cancellations" };
+export const metadata: Metadata = { title: "Client reschedules & cancellations" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Reschedule history", description: "Original and new times, initiator" },
-  { title: "Cancellation history", description: "Reason, refund outcome" },
-];
-
-export default function ClientReschedulesPage() {
-  return <PlaceholderPanel frame={figmaFrames.clientReschedules} sections={sections} />;
+/** Figma "Client Details — Reschedule & Cancellation History (57:2703)". */
+export default function Page() {
+  return (
+    <ClientTabFrame>
+      <ClientReschedulesTab />
+    </ClientTabFrame>
+  );
 }

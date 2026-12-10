@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ClientTabFrame } from "@/components/owner/clients/ClientTabFrame";
+import { ClientIntakeTab } from "@/components/owner/clients/tabs/ClientIntakeTab";
 
-export const metadata: Metadata = { title: "Intake Information" };
+export const metadata: Metadata = { title: "Client intake information" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Intake forms", description: "Submitted answers per professional" },
-];
-
-export default function ClientIntakePage() {
-  return <PlaceholderPanel frame={figmaFrames.clientIntake} sections={sections} />;
+/** Figma "Client Details — Intake Information (57:2527)". */
+export default function Page() {
+  return (
+    <ClientTabFrame>
+      <ClientIntakeTab />
+    </ClientTabFrame>
+  );
 }

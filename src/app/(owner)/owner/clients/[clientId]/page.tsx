@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ClientTabFrame } from "@/components/owner/clients/ClientTabFrame";
+import { ClientOverviewTab } from "@/components/owner/clients/tabs/ClientOverviewTab";
 
-export const metadata: Metadata = { title: "Overview" };
+export const metadata: Metadata = { title: "Client overview" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Client profile", description: "Contact details and status" },
-  { title: "Key metrics", description: "Bookings, spend, cancellations" },
-];
-
-export default function ClientOverviewPage() {
-  return <PlaceholderPanel frame={figmaFrames.clientOverview} sections={sections} />;
+/** Figma "Client Details — Overview (57:3559)". */
+export default function Page() {
+  return (
+    <ClientTabFrame>
+      <ClientOverviewTab />
+    </ClientTabFrame>
+  );
 }

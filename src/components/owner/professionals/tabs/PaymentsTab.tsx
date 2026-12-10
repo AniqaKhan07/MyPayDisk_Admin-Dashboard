@@ -12,7 +12,7 @@ import { StatusPill, type PillTone } from "@/components/owner/shared/StatusPill"
 import { formatUsd } from "@/lib/currency";
 
 const PAGE_SIZE = 5;
-const paymentTone: Record<PaymentStatus, PillTone> = { Paid: "success", Pending: "warning", Refunded: "neutral" };
+const paymentTone: Record<PaymentStatus, PillTone> = { Paid: "success", Pending: "warning", Refunded: "neutral", Failed: "danger" };
 
 /** Figma "Professional Details — Payments" (57:5520). Rows come from this professional's bookings. */
 export function PaymentsTab() {
@@ -57,7 +57,7 @@ export function PaymentsTab() {
             patch({ paymentsStatus });
             setPage(1);
           }}
-          options={[{ value: ALL, label: "All statuses" }, ...(["Paid", "Pending", "Refunded"] as const).map((status) => ({ value: status, label: status }))]}
+          options={[{ value: ALL, label: "All statuses" }, ...(["Paid", "Pending", "Failed", "Refunded"] as const).map((status) => ({ value: status, label: status }))]}
         />
       </div>
 

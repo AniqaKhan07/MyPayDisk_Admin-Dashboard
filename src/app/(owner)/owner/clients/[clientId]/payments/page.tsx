@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ClientTabFrame } from "@/components/owner/clients/ClientTabFrame";
+import { ClientPaymentsTab } from "@/components/owner/clients/tabs/ClientPaymentsTab";
 
-export const metadata: Metadata = { title: "Payments" };
+export const metadata: Metadata = { title: "Client payments" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Payments table", description: "Amount, method, status, refund" },
-];
-
-export default function ClientPaymentsPage() {
-  return <PlaceholderPanel frame={figmaFrames.clientPayments} sections={sections} />;
+/** Figma "Client Details — Payments (57:2944)". */
+export default function Page() {
+  return (
+    <ClientTabFrame>
+      <ClientPaymentsTab />
+    </ClientTabFrame>
+  );
 }

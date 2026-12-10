@@ -4,6 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { ChevronRight } from "lucide-react";
+import { matchesClientRoute } from "@/components/owner/clients/clients-data";
+import { useClients } from "@/components/owner/clients/use-clients";
+import { matchesRouteId } from "@/components/owner/professionals/professionals-data";
+import { useProfessionals } from "@/components/owner/professionals/use-professionals";
 import { bookingTabs, clientTabs, pathsWithoutPage, professionalTabs, segmentLabels } from "@/config/owner-nav";
 import type { OwnerHref } from "@/types/owner";
 
@@ -21,16 +25,20 @@ const detailTabs: Readonly<Record<string, readonly { label: string; segment: str
   bookings: bookingTabs,
 };
 
-/** Slug-style person IDs ("amelia-hart") read better as names ("Amelia Hart"). */
-function recordLabel(section: string | undefined, segment: string) {
+type NameLookup = (section: string | undefined, segment: string) => string | undefined;
+
+/** Person records resolve to their full name; unknown slug-style IDs ("amelia-hart") are title-cased. */
+function recordLabel(section: string | undefined, segment: string, lookup: NameLookup) {
   const id = decodeURIComponent(segment);
+  const name = lookup(section, segment);
+  if (name) return name;
   if ((section === "professionals" || section === "clients") && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(id)) {
     return id.replace(/(^|-)([a-z])/g, (_, dash: string, letter: string) => `${dash ? " " : ""}${letter.toUpperCase()}`);
   }
   return id;
 }
 
-function toCrumbs(pathname: string): Crumb[] {
+function toCrumbs(pathname: string, lookup: NameLookup): Crumb[] {
   const segments = pathname.split("/").filter(Boolean);
   return segments.map((segment, index) => {
     const href = `/${segments.slice(0, index + 1).join("/")}`;
@@ -38,7 +46,7 @@ function toCrumbs(pathname: string): Crumb[] {
     const tabLabel = index === 3 ? detailTabs[section]?.find((tab) => tab.segment === segment)?.label : undefined;
     return {
       // Index 2 is the record ID of a dynamic route; index 3 a detail tab.
-      label: tabLabel ?? (index === 2 ? recordLabel(section, segment) : (segmentLabels[segment] ?? decodeURIComponent(segment))),
+      label: tabLabel ?? (index === 2 ? recordLabel(section, segment, lookup) : (segmentLabels[segment] ?? decodeURIComponent(segment))),
       href,
       linkable: !pathsWithoutPage.has(href as OwnerHref),
     };
@@ -74,8 +82,16 @@ function CrumbList({ crumbs }: { crumbs: Crumb[] }) {
 }
 
 function ActiveCrumbs() {
+  const { records: clients } = useClients();
+  const { records: professionals } = useProfessionals();
+  const lookup: NameLookup = (section, segment) =>
+    section === "clients"
+      ? clients.find((record) => matchesClientRoute(record, segment))?.name
+      : section === "professionals"
+        ? professionals.find((record) => matchesRouteId(record, segment))?.name
+        : undefined;
   // "/owner" is the "Owner Portal" root crumb (it redirects to the dashboard).
-  return <CrumbList crumbs={toCrumbs(usePathname())} />;
+  return <CrumbList crumbs={toCrumbs(usePathname(), lookup)} />;
 }
 
 export function Breadcrumbs() {

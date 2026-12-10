@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ClientTabFrame } from "@/components/owner/clients/ClientTabFrame";
+import { ClientActivityTab } from "@/components/owner/clients/tabs/ClientActivityTab";
 
-export const metadata: Metadata = { title: "Activity Timeline" };
+export const metadata: Metadata = { title: "Client activity timeline" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Timeline", description: "Bookings, payments and account events" },
-];
-
-export default function ClientActivityPage() {
-  return <PlaceholderPanel frame={figmaFrames.clientActivity} sections={sections} />;
+/** Figma "Client Details — Activity Timeline (57:2249)". */
+export default function Page() {
+  return (
+    <ClientTabFrame>
+      <ClientActivityTab />
+    </ClientTabFrame>
+  );
 }

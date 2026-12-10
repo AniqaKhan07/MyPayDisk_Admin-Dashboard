@@ -150,4 +150,7 @@ export const storageKeys = {
   professionalsRecords: "professionals.records",
   professionalsFilters: "professionals.filters",
   professionalsDetailFilters: "professionals.detailFilters",
+  clientsRecords: "clients.records",
+  clientsFilters: "clients.filters",
+  clientsDetailFilters: "clients.detailFilters",
 } as const;

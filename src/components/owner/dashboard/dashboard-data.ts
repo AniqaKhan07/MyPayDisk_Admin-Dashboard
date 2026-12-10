@@ -262,7 +262,7 @@ export const recentTransactions: readonly Transaction[] = [
   { id: "PAY-8023", kind: "payment", context: "BK-10483 · Emma Wilson", amount: 85, status: "Paid" },
   { id: "PAY-8022", kind: "payment", context: "BK-10485 · Ava Davis", amount: 60, status: "Pending" },
   { id: "REF-0218", kind: "refund", context: "BK-10479 · Grace Kim", amount: -60, status: "Refunded" },
-  { id: "PAY-8019", kind: "payment", context: "BK-10472 · Oliver Scott", amount: 95, status: "Failed" },
+  { id: "PAY-8019", kind: "payment", context: "BK-10472 · Oliver Scott", amount: 180, status: "Failed" },
 ];
 
 export const transactionsCaption = "Today · Oct 11, 2026 · All payment methods";
