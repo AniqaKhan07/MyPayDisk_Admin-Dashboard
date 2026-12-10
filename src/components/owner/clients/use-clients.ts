@@ -15,6 +15,8 @@ import {
   type ClientSegment,
   type ClientStatus,
 } from "@/components/owner/clients/clients-data";
+import type { OwnerRefund } from "@/components/owner/payments/payments-data";
+import { ownerRefundsByBooking, usePaymentRecords } from "@/components/owner/payments/use-payment-records";
 import type { ProfessionalRecord } from "@/components/owner/professionals/professionals-data";
 import { paymentRowFor, servicePrice, type PaymentRow } from "@/components/owner/professionals/use-professionals";
 import { addDays, isIsoDate, type IsoDate } from "@/lib/date-range";
@@ -350,9 +352,14 @@ export interface ClientPaymentRow extends PaymentRow {
   method: string;
 }
 
-export function clientPayments(events: readonly CalendarEvent[], record: ClientRecord, professionals: readonly ProfessionalRecord[]): ClientPaymentRow[] {
+export function clientPayments(
+  events: readonly CalendarEvent[],
+  record: ClientRecord,
+  professionals: readonly ProfessionalRecord[],
+  refunds: ReadonlyMap<string, readonly OwnerRefund[]> = new Map(),
+): ClientPaymentRow[] {
   return clientSessions(events, record)
-    .map((event) => ({ ...paymentRowFor(event, sessionPrice(event, professionals)), professional: event.professional, method: record.paymentMethod }))
+    .map((event) => ({ ...paymentRowFor(event, sessionPrice(event, professionals), refunds.get(event.id)), professional: event.professional, method: record.paymentMethod }))
     .reverse();
 }
 
@@ -490,10 +497,11 @@ export function clientTimeline(record: ClientRecord, sessions: readonly Calendar
 
 export function useClientStats(record: ClientRecord | null, events: readonly CalendarEvent[], professionals: readonly ProfessionalRecord[]) {
   const { meta } = useBookingMeta();
+  const { state: paymentRecords } = usePaymentRecords();
   return useMemo(() => {
     if (!record) return null;
     const sessions = clientSessions(events, record);
-    const payments = clientPayments(events, record, professionals);
+    const payments = clientPayments(events, record, professionals, ownerRefundsByBooking(paymentRecords));
     const live = sessions.filter((event) => event.status !== "Cancelled");
     const sum = (rows: readonly ClientPaymentRow[]) => rows.reduce((total, row) => total + row.amount, 0);
     const outstandingRows = payments.filter((row) => row.status === "Failed" || row.status === "Pending");
@@ -510,19 +518,21 @@ export function useClientStats(record: ClientRecord | null, events: readonly Cal
       outstanding: sum(outstandingRows),
       failed: payments.filter((row) => row.status === "Failed"),
     };
-  }, [record, events, professionals, meta]);
+  }, [record, events, professionals, meta, paymentRecords]);
 }
 
 export type ClientStats = NonNullable<ReturnType<typeof useClientStats>>;
 
 /** Quick per-client numbers for the directory table and sorting. */
 export function useClientSummaries(records: readonly ClientRecord[], events: readonly CalendarEvent[], professionals: readonly ProfessionalRecord[]) {
+  const { state: paymentRecords } = usePaymentRecords();
   return useMemo(() => {
+    const refunds = ownerRefundsByBooking(paymentRecords);
     const map = new Map<string, ClientSummary>();
     records.forEach((record) => {
       const sessions = clientSessions(events, record);
       const live = sessions.filter((event) => event.status !== "Cancelled");
-      const paid = clientPayments(events, record, professionals)
+      const paid = clientPayments(events, record, professionals, refunds)
         .filter((row) => row.status === "Paid")
         .reduce((total, row) => total + row.amount, 0);
       map.set(record.id, {
@@ -532,5 +542,5 @@ export function useClientSummaries(records: readonly ClientRecord[], events: rea
       });
     });
     return (record: ClientRecord) => map.get(record.id) ?? { bookings: 0, spend: 0, next: undefined };
-  }, [records, events, professionals]);
+  }, [records, events, professionals, paymentRecords]);
 }

@@ -81,7 +81,7 @@ export function SubscriptionTab() {
       <Panel title="Billing history" aside={{ label: "Subscription invoices · USD" }}>
         <table className="w-full text-left">
           <thead>
-            <tr className="h-[38px] border-b border-border/80 bg-surface/60 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+            <tr className="`h-[38px]` border-b border-border/80 bg-surface/60 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
               <th className="pl-5 font-semibold">Invoice</th>
               <th className="font-semibold">Description</th>
               <th className="font-semibold">Date</th>

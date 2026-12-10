@@ -134,13 +134,13 @@ export function HeaderSkeleton() {
     <div aria-hidden className="space-y-5">
       <div className="h-4 w-32 rounded bg-white/60" />
       <div className="flex items-center gap-4">
-        <div className="size-[62px] rounded-full bg-white/70" />
+        <div className="`size-[62px]` rounded-full bg-white/70" />
         <div className="space-y-2">
           <div className="h-6 w-56 rounded bg-white/70" />
           <div className="h-3 w-72 rounded bg-white/60" />
         </div>
       </div>
-      <div className="h-[42px] border-b border-border" />
+      <div className="`h-[42px]` border-b border-border" />
     </div>
   );
 }
@@ -310,7 +310,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
   return (
     <section aria-live="polite" className={`space-y-5 p-8 ${cardClassName}`}>
       <div className="flex flex-wrap items-start gap-4">
-        <span className={`flex size-[62px] shrink-0 items-center justify-center rounded-2xl ${restrictive ? "bg-danger-soft text-danger" : "bg-primary-soft text-primary"}`}>
+        <span className={`flex size-15.5 shrink-0 items-center justify-center rounded-2xl ${restrictive ? "bg-danger-soft text-danger" : "bg-primary-soft text-primary"}`}>
           <Icon className="size-7" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
@@ -333,7 +333,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
           ["Recorded", `${formatDateTime(result.at)} ET · by Alex Morgan`],
         ].map(([label, text]) => (
           <div key={label} className="flex gap-4">
-            <dt className="w-[180px] shrink-0 text-muted-foreground">{label}</dt>
+            <dt className="`w-[180px]` shrink-0 text-muted-foreground">{label}</dt>
             <dd className="font-medium text-foreground">{text}</dd>
           </div>
         ))}

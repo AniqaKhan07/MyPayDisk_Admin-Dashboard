@@ -16,7 +16,8 @@ export function BookingOverviewTab() {
   const { view, base, openDialog } = useBooking();
   const { event, payment } = view;
   const latest = view.changes.at(-1);
-  const refunded = view.refund?.amount ?? 0;
+  const ownerRefunded = view.ownerRefunds.reduce((sum, item) => sum + item.amount, 0);
+  const refunded = (view.refund?.amount ?? 0) + ownerRefunded;
   const paid = payment.status === "Paid" || payment.status === "Refunded";
 
   return (
@@ -128,7 +129,9 @@ export function BookingOverviewTab() {
             />
             <p className="mt-4 text-[13px] leading-[1.45] text-[#4b5468]">
               {view.refund
-                ? `Refunded in full (${view.refund.id}) after the cancellation.`
+                ? `Refunded in full (${[...view.ownerRefunds.map((item) => item.id), view.refund.id].join(", ")}) after the cancellation.`
+                : refunded > 0
+                  ? `${refunded >= view.price ? "Refunded in full" : `Partially refunded (${usd(refunded)})`} by the owner · ${view.ownerRefunds.map((item) => item.id).join(", ")}.`
                 : payment.status === "Failed"
                   ? `The card payment failed; ${usd(view.price)} is still due from the client.`
                   : payment.status === "Pending"

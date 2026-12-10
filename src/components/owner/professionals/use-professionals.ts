@@ -17,6 +17,8 @@ import {
   type ProfessionalStatus,
   type Specialty,
 } from "@/components/owner/professionals/professionals-data";
+import type { OwnerRefund } from "@/components/owner/payments/payments-data";
+import { ownerRefundsByBooking, refundedTotal, usePaymentRecords } from "@/components/owner/payments/use-payment-records";
 import { EMAIL_PATTERN } from "@/lib/owner-accounts";
 import { isIsoDate } from "@/lib/date-range";
 import { storageKeys, usePersistentState } from "@/lib/owner-storage";
@@ -391,9 +393,17 @@ export function refundIdFor(bookingId: string) {
   return known?.startsWith("REF-") ? known : `REF-${String(bookingNumber(bookingId) - 10260).padStart(4, "0")}`;
 }
 
-/** One booking → its payment (or refund) row. Shared by the Professional and Client payment tabs. */
-export function paymentRowFor(event: CalendarEvent, amount: number): PaymentRow {
+/**
+ * One booking → its payment (or refund) row. Shared by the Professional and Client payment tabs.
+ * `ownerRefunds` are refunds issued from Payments & Refunds: once they cover the whole payment the
+ * row becomes a refund row (like a cancellation); a partial refund leaves the payment Paid.
+ */
+export function paymentRowFor(event: CalendarEvent, amount: number, ownerRefunds: readonly OwnerRefund[] = []): PaymentRow {
   const cancelled = event.status === "Cancelled";
+  const last = ownerRefunds.at(-1);
+  if (!cancelled && last && amount > 0 && refundedTotal(ownerRefunds) >= amount) {
+    return { id: last.id, bookingId: event.id, client: event.client ?? "", service: event.service ?? "", date: event.date, amount: -amount, fee: 0, status: "Refunded", kind: "refund" };
+  }
   // Clients pay at booking, so confirmed (and rescheduled) bookings are already paid.
   const failed = !cancelled && failedPayments.has(event.id);
   const status: PaymentStatus = cancelled ? "Refunded" : failed ? "Failed" : event.status === "Pending" ? "Pending" : "Paid";
@@ -410,17 +420,22 @@ export function paymentRowFor(event: CalendarEvent, amount: number): PaymentRow 
   };
 }
 
-export function professionalPayments(events: readonly CalendarEvent[], record: ProfessionalRecord): PaymentRow[] {
+export function professionalPayments(
+  events: readonly CalendarEvent[],
+  record: ProfessionalRecord,
+  refunds: ReadonlyMap<string, readonly OwnerRefund[]> = new Map(),
+): PaymentRow[] {
   return professionalSessions(events, record)
-    .map((event) => paymentRowFor(event, servicePrice(record, event.service)))
+    .map((event) => paymentRowFor(event, servicePrice(record, event.service), refunds.get(event.id)))
     .reverse();
 }
 
 export function useProfessionalStats(record: ProfessionalRecord | null, events: readonly CalendarEvent[]) {
+  const { state: paymentRecords } = usePaymentRecords();
   return useMemo(() => {
     if (!record) return null;
     const sessions = professionalSessions(events, record);
-    const payments = professionalPayments(events, record);
+    const payments = professionalPayments(events, record, ownerRefundsByBooking(paymentRecords));
     const live = sessions.filter((event) => event.status !== "Cancelled");
     return {
       sessions,
@@ -429,7 +444,7 @@ export function useProfessionalStats(record: ProfessionalRecord | null, events: 
       upcoming: live.filter((event) => event.date >= CALENDAR_TODAY),
       processed: payments.filter((row) => row.status === "Paid").reduce((sum, row) => sum + row.amount, 0) + record.pastBookings * (record.services[0]?.price ?? 0),
     };
-  }, [record, events]);
+  }, [record, events, paymentRecords]);
 }
 
 /** Bookings this professional has in the calendar store + historical count (for sorting/table). */

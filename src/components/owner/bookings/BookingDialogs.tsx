@@ -329,7 +329,8 @@ export function CancelBookingDialog({ view, onClose, onConfirm }: { view: Bookin
   const [reason, setReason] = useState("");
   const [acknowledged, setAcknowledged] = useState(false);
   const [errors, setErrors] = useState<BookingErrors>({});
-  const charged = view.payment.status === "Paid";
+  const balance = view.price - view.ownerRefunds.reduce((sum, item) => sum + item.amount, 0);
+  const charged = view.payment.status === "Paid" && balance > 0;
 
   const submit = () => {
     const found: BookingErrors = {};
@@ -364,7 +365,16 @@ export function CancelBookingDialog({ view, onClose, onConfirm }: { view: Bookin
           ["Appointment", `${view.service} · ${formatSlot(event)}`],
           ["Participants", `${event.client} with ${event.professional}`],
           ["Payment", `${formatUsd(view.price)} · ${view.payment.status} · ${view.chargeId}`],
-          ["Refund outcome", charged ? `Full refund of ${formatUsd(view.price)} to ${view.method}` : "No refund due · payment was not captured"],
+          [
+            "Refund outcome",
+            charged
+              ? balance < view.price
+                ? `Remaining balance of ${formatUsd(balance)} to ${view.method} (${formatUsd(view.price - balance)} already refunded)`
+                : `Full refund of ${formatUsd(view.price)} to ${view.method}`
+              : view.ownerRefunds.length
+                ? "No refund due · already refunded in full"
+                : "No refund due · payment was not captured",
+          ],
         ]}
       />
       <div className="grid gap-4 sm:grid-cols-2">

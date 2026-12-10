@@ -22,6 +22,8 @@ import { eventsOverlap, startOfWeek } from "@/components/owner/calendar/calendar
 import { useCalendarEvents, validateDraft, type EventDraft } from "@/components/owner/calendar/use-calendar-state";
 import type { ClientRecord } from "@/components/owner/clients/clients-data";
 import { OWNER_NAME, sessionInstant, useClients } from "@/components/owner/clients/use-clients";
+import type { OwnerRefund } from "@/components/owner/payments/payments-data";
+import { ownerRefundsByBooking, refundedTotal, usePaymentRecords } from "@/components/owner/payments/use-payment-records";
 import type { ProfessionalRecord } from "@/components/owner/professionals/professionals-data";
 import {
   paymentIdFor,
@@ -76,8 +78,13 @@ export interface BookingView {
   meta: BookingMeta;
   changes: BookingChange[];
   cancellation: ResolvedCancellation | null;
-  /** Refund only exists for cancelled bookings (platform policy: owner/pro cancellations refund in full). */
+  /**
+   * The cancellation refund (platform policy: cancellations refund in full). If the owner already
+   * refunded part of the payment from Payments & Refunds, only the remaining balance is refunded.
+   */
   refund: { id: string; amount: number; at: string } | null;
+  /** Refunds issued by the owner from Payments & Refunds (oldest first). */
+  ownerRefunds: readonly OwnerRefund[];
   audit: AuditItem[];
 }
 
@@ -149,8 +156,20 @@ function buildAudit(view: Omit<BookingView, "audit">): AuditItem[] {
     });
     items.push({ at: addMinutes(cancellation.at, 0.5), icon: "mail", title: "Cancellation confirmation sent", detail: `${clientName} and ${event.professional} notified.`, actor: "Platform" });
   }
+  let refundedSoFar = 0;
+  view.ownerRefunds.forEach((item) => {
+    refundedSoFar += item.amount;
+    items.push({
+      at: item.completedAt,
+      icon: "refund",
+      title: `${refundedSoFar >= view.price ? "Full" : "Partial"} refund completed · Owner`,
+      detail: `${usd(item.amount)} returned to ${view.method} · ${item.id} · ${item.category}`,
+      actor: item.actor,
+    });
+  });
   if (refund) {
-    items.push({ at: refund.at, icon: "refund", title: "Full refund completed · Platform", detail: `${usd(refund.amount)} returned to ${view.method} · ${refund.id}`, actor: "Payment processor" });
+    const title = refund.amount < view.price ? "Remaining balance refunded · Platform" : "Full refund completed · Platform";
+    items.push({ at: refund.at, icon: "refund", title, detail: `${usd(refund.amount)} returned to ${view.method} · ${refund.id}`, actor: "Payment processor" });
   }
   meta.notes.forEach((note) => items.push({ at: note.at, icon: "note", title: "Internal owner note", detail: note.text, actor: note.actor }));
   return items.sort((a, b) => b.at.localeCompare(a.at));
@@ -173,11 +192,13 @@ export function buildBookingView(
   meta: BookingMeta,
   professionals: readonly ProfessionalRecord[],
   clients: readonly ClientRecord[],
+  ownerRefunds: readonly OwnerRefund[] = [],
 ): BookingView {
   const professional = professionals.find((item) => item.name === event.professional);
   const client = clients.find((item) => item.name === event.client);
   const price = professional ? servicePrice(professional, event.service) : 0;
-  const payment = paymentRowFor(event, price);
+  const payment = paymentRowFor(event, price, ownerRefunds);
+  const balance = Math.round((price - refundedTotal(ownerRefunds)) * 100) / 100;
   const status = bookingStatus(event);
   const cancellation = resolveCancellation(event, meta);
   const changes = [...meta.changes].sort((a, b) => a.at.localeCompare(b.at));
@@ -209,7 +230,8 @@ export function buildBookingView(
     meta,
     changes,
     cancellation,
-    refund: cancellation && payment.kind === "refund" ? { id: payment.id, amount: price, at: cancellation.refundedAt } : null,
+    refund: cancellation && payment.kind === "refund" && balance > 0 ? { id: payment.id, amount: balance, at: cancellation.refundedAt } : null,
+    ownerRefunds,
   } satisfies Omit<BookingView, "audit">;
   return { ...base, audit: buildAudit(base) };
 }
@@ -267,14 +289,14 @@ export function useBookings() {
   const { records: professionals } = useProfessionals();
   const { records: clients } = useClients();
   const { meta, patchMeta } = useBookingMeta();
+  const { state: paymentRecords } = usePaymentRecords();
 
-  const views = useMemo(
-    () =>
-      events
-        .filter((event) => event.kind === "session")
-        .map((event) => buildBookingView(event, metaFor(meta, event.id), professionals, clients)),
-    [events, meta, professionals, clients],
-  );
+  const views = useMemo(() => {
+    const refunds = ownerRefundsByBooking(paymentRecords);
+    return events
+      .filter((event) => event.kind === "session")
+      .map((event) => buildBookingView(event, metaFor(meta, event.id), professionals, clients, refunds.get(event.id)));
+  }, [events, meta, professionals, clients, paymentRecords]);
 
   const reschedule = useCallback(
     (view: BookingView, input: RescheduleInput) => {

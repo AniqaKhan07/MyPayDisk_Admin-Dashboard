@@ -97,7 +97,7 @@ export function BookingCancellationTab() {
           <InfoGrid
             rows={[
               { label: "Original payment", value: `${formatUsd(view.price)} · ${view.chargeId}` },
-              { label: "Refund outcome", value: view.refund ? `Full refund · ${formatUsd(view.refund.amount)}` : "No refund" },
+              { label: "Refund outcome", value: view.refund ? `${view.refund.amount < view.price ? "Remaining balance" : "Full refund"} · ${formatUsd(view.refund.amount)}` : view.ownerRefunds.length ? "Already refunded by owner" : "No refund" },
               { label: "Refund reference", value: view.refund ? `${view.refund.id} · ${formatDate(view.refund.at)}` : "—" },
               { label: "Net payment / balance due", value: "$0.00 / $0.00" },
             ]}

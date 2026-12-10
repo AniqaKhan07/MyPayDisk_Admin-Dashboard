@@ -214,7 +214,8 @@ export function BookingDetailHeader() {
           onClose={close}
           onConfirm={(input) => {
             const record = store.cancel(view, input);
-            const refunded = view.payment.status === "Paid";
+            const balance = view.price - view.ownerRefunds.reduce((sum, item) => sum + item.amount, 0);
+            const refunded = view.payment.status === "Paid" && balance > 0;
             close();
             ui.setResult({
               title: "Booking cancelled",
@@ -223,7 +224,7 @@ export function BookingDetailHeader() {
                 ["Booking", `${view.id} · ${formatSlot(view.event)}`],
                 ["Cancelled by", `${record.actor} · ${record.role}`],
                 ["Reason", `${record.category} · ${record.reason}`],
-                ["Refund", refunded ? `Full refund ${formatUsd(view.price)} to ${view.method}` : "No refund due"],
+                ["Refund", refunded ? `${balance < view.price ? "Remaining balance" : "Full refund"} ${formatUsd(balance)} to ${view.method}` : "No refund due"],
                 ["Recorded", `${record.id} · ${formatDateTime(record.at)} ET · by ${OWNER_NAME}`],
               ],
               link: { href: `${value.base}/cancellation`, label: "View cancellation details" },

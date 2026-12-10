@@ -46,9 +46,11 @@ function toCrumbs(pathname: string, lookup: NameLookup): Crumb[] {
     const href = `/${segments.slice(0, index + 1).join("/")}`;
     const section = segments[1];
     const tabLabel = index === 3 ? detailTabs[section]?.find((tab) => tab.segment === segment)?.label : undefined;
+    // Payment and refund IDs (".../transactions/pay-8024") sit one level deeper than other records.
+    const paymentId = section === "payments" && index === 3 ? decodeURIComponent(segment).toUpperCase() : undefined;
     return {
       // Index 2 is the record ID of a dynamic route; index 3 a detail tab.
-      label: tabLabel ?? (index === 2 ? recordLabel(section, segment, lookup) : (segmentLabels[segment] ?? decodeURIComponent(segment))),
+      label: tabLabel ?? paymentId ?? (index === 2 && section !== "payments" ? recordLabel(section, segment, lookup) : (segmentLabels[segment] ?? decodeURIComponent(segment))),
       href,
       linkable: !pathsWithoutPage.has(href as OwnerHref),
     };

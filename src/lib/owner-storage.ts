@@ -155,4 +155,6 @@ export const storageKeys = {
   clientsDetailFilters: "clients.detailFilters",
   bookingsRecords: "booking-calendar.records",
   bookingsFilters: "booking-calendar.filters",
+  paymentsRecords: "payments-refunds.records",
+  paymentsFilters: "payments-refunds.filters",
 } as const;
