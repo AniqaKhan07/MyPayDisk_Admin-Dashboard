@@ -144,4 +144,7 @@ export const storageKeys = {
   authAccounts: "auth.accounts",
   authRememberedEmail: "auth.rememberedEmail",
   authPasswordReset: "auth.passwordReset",
+  calendarEvents: "calendar.events",
+  calendarView: "calendar.view",
+  calendarFilters: "calendar.filters",
 } as const;

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * "positive" and "primary" match Figma 67:128 exactly; "neutral" follows the Figma prototype;
  * the other tones are inferred.
  */
-export type PillTone = "positive" | "primary" | "lavender" | "success" | "warning" | "danger" | "neutral";
+export type PillTone = "positive" | "primary" | "lavender" | "success" | "warning" | "danger" | "info" | "neutral";
 
 const toneClasses: Record<PillTone, { pill: string; dot: string }> = {
   positive: { pill: "bg-primary-soft text-success", dot: "bg-success" },
@@ -15,6 +15,8 @@ const toneClasses: Record<PillTone, { pill: string; dot: string }> = {
   success: { pill: "bg-success-soft text-success", dot: "bg-success" },
   warning: { pill: "bg-warning-soft text-warning", dot: "bg-warning" },
   danger: { pill: "bg-danger-soft text-danger", dot: "bg-danger" },
+  /** Calendar "Rescheduled" (inferred: Figma styles were rate-limited). */
+  info: { pill: "bg-[#e0f2fe] text-[#075985]", dot: "bg-[#0284c7]" },
   neutral: { pill: "bg-surface text-[#4b5468] ring-1 ring-border", dot: "bg-[#8a93a6]" },
 };
 

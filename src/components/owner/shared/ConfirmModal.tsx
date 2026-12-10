@@ -7,6 +7,7 @@ export interface ConfirmModalProps {
   title: string;
   description?: string;
   confirmLabel?: string;
+  cancelLabel?: string;
   tone?: "default" | "danger";
   children?: ReactNode;
   onConfirm: () => void;
@@ -18,6 +19,7 @@ export function ConfirmModal({
   title,
   description,
   confirmLabel = "Confirm",
+  cancelLabel = "Cancel",
   tone = "default",
   children,
   onConfirm,
@@ -44,7 +46,7 @@ export function ConfirmModal({
             onClick={onCancel}
             className="rounded-lg border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
           >
-            Cancel
+            {cancelLabel}
           </button>
           <button
             type="button"
