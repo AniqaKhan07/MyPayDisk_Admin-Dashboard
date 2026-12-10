@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Placeholder values — replace with the Figma variables
- * once the visual pass starts; components only use these names.
+ * Design tokens from the Figma "Owner" page (frame 67:2 "Owner Dashboard").
+ * Verified against Figma design context: foreground, muted-foreground, border,
+ * surface, primary, primary-soft, success, card gradient, canvas.
+ * Inferred (no design context yet): warning / danger / *-soft tones, sidebar gradient.
  */
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
-  --surface: #f8fafc;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
-  --primary: #4f46e5;
-  --success: #16a34a;
+  --foreground: #1f2433;
+  --surface: #f5f7fa;
+  --muted: #eef1f7;
+  --muted-foreground: #68738a;
+  --border: #e6ebf5;
+  --primary: #7c3aed;
+  --primary-soft: #ede9fe;
+  --primary-strong: #6d28d9;
+  --success: #159a63;
+  --success-soft: #e3f5ec;
+  --warning: #b45309;
+  --warning-soft: #fdf1dc;
   --danger: #dc2626;
+  --danger-soft: #fdecec;
 
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-muted: #94a3b8;
-  --sidebar-border: #1e293b;
-  --sidebar-hover: #1e293b;
-  --sidebar-active: #4f46e5;
+  /* Workspace backdrop (lavender wash behind header and cards). */
+  --canvas-from: #e3daf2;
+  --canvas-to: #eeebf4;
+  /* Metric / panel card fill: white → slate-50, left to right, with a soft violet-tinted lift. */
+  --card-from: #ffffff;
+  --card-to: #f8fafc;
+  --card-shadow: 0 1px 2px rgb(76 29 149 / 0.04), 0 8px 24px -12px rgb(76 29 149 / 0.18);
+
+  /* Sidebar: vertical deep-violet gradient with white text and a white active pill. */
+  --sidebar: #4c1d95;
+  --sidebar-from: #5b21b6;
+  --sidebar-via: #4c1d95;
+  --sidebar-to: #2e1065;
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted: rgb(255 255 255 / 0.72);
+  --sidebar-border: rgb(255 255 255 / 0.16);
+  --sidebar-hover: rgb(255 255 255 / 0.1);
+  --sidebar-item: rgb(255 255 255 / 0.05);
+  --sidebar-active: rgb(255 255 255 / 0.15);
+  --sidebar-active-border: rgb(255 255 255 / 0.2);
   --sidebar-active-foreground: #ffffff;
 }
 
@@ -32,18 +54,34 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-strong: var(--primary-strong);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-canvas-from: var(--canvas-from);
+  --color-canvas-to: var(--canvas-to);
+  --color-card-from: var(--card-from);
+  --color-card-to: var(--card-to);
+  --shadow-card: var(--card-shadow);
 
   --color-sidebar: var(--sidebar);
+  --color-sidebar-from: var(--sidebar-from);
+  --color-sidebar-via: var(--sidebar-via);
+  --color-sidebar-to: var(--sidebar-to);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-item: var(--sidebar-item);
   --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-border: var(--sidebar-active-border);
   --color-sidebar-active-foreground: var(--sidebar-active-foreground);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 

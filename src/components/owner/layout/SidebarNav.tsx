@@ -32,7 +32,7 @@ function ActiveNavList() {
 export function SidebarNav() {
   return (
     <nav aria-label={ownerNav.label}>
-      <p className="px-3 pb-2 text-xs font-medium uppercase tracking-wide text-sidebar-muted">
+      <p className="px-3 pb-1.5 text-[9px] leading-[1.45] font-semibold tracking-[0.08em] text-sidebar-muted uppercase">
         {ownerNav.label}
       </p>
       <Suspense fallback={<NavList activeHref={null} />}>

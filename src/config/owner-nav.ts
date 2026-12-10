@@ -12,19 +12,23 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import type { NavSection, TabItem } from "@/types/owner";
+import type { NavSection, OwnerHref, TabItem } from "@/types/owner";
 
 export const BRAND_NAME = "MyPayDesk";
 
+/** Sidebar workspace header and account block (Figma 67:10 / 67:72). */
+export const ownerWorkspace = { name: "Owner Portal", scope: "Platform-wide access" } as const;
+export const ownerProfile = { name: "Alex Morgan", initials: "AM", role: "Platform owner" } as const;
+
 /** Sidebar navigation — order and icons follow the Figma "Owner navigation" frame. */
 export const ownerNav: NavSection = {
-  label: "Platform",
+  label: "Workspace",
   items: [
     { label: "Dashboard", href: "/owner/dashboard", icon: LayoutDashboard },
     { label: "Calendar", href: "/owner/calendar", icon: CalendarDays },
     { label: "Professionals", href: "/owner/professionals", icon: BriefcaseBusiness },
     { label: "Clients", href: "/owner/clients", icon: Users },
-    { label: "Bookings", href: "/owner/bookings", icon: CalendarCheck },
+    { label: "Booking & Calendar", href: "/owner/bookings", icon: CalendarCheck },
     { label: "Payments & Refunds", href: "/owner/payments", icon: CreditCard },
     { label: "Analytics & Reports", href: "/owner/analytics", icon: ChartNoAxesCombined },
     { label: "Subscriptions & Plans", href: "/owner/subscriptions", icon: Layers },
@@ -35,9 +39,15 @@ export const ownerNav: NavSection = {
   ],
 };
 
+/** Intermediate paths that have no page of their own: breadcrumbs show them as plain text. */
+export const pathsWithoutPage: ReadonlySet<OwnerHref> = new Set<OwnerHref>([
+  "/owner/payments/transactions",
+  "/owner/payments/refunds",
+]);
+
 /** Human labels for static URL segments, used by the breadcrumbs. */
 export const segmentLabels: Readonly<Record<string, string>> = {
-  owner: "Owner",
+  owner: "Owner Portal",
   dashboard: "Dashboard",
   calendar: "Calendar",
   professionals: "Professionals",
