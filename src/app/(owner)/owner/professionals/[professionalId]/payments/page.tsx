@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ProfessionalTabFrame } from "@/components/owner/professionals/ProfessionalTabFrame";
+import { PaymentsTab } from "@/components/owner/professionals/tabs/PaymentsTab";
 
-export const metadata: Metadata = { title: "Payments" };
+export const metadata: Metadata = { title: "Professional payments" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Payment summary", description: "Collected, refunded, pending payout" },
-  { title: "Transactions", description: "Payment history" },
-];
-
-export default function ProfessionalPaymentsPage() {
-  return <PlaceholderPanel frame={figmaFrames.professionalPayments} sections={sections} />;
+/** Figma "Professional Details — Payments (57:5520)". */
+export default function Page() {
+  return (
+    <ProfessionalTabFrame>
+      <PaymentsTab />
+    </ProfessionalTabFrame>
+  );
 }

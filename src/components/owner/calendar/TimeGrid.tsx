@@ -31,7 +31,7 @@ interface TimeGridProps {
   onSelect: (id: string) => void;
   onPickDay: (date: IsoDate) => void;
   /** Click on an empty slot: date + start minute rounded to 30 minutes. */
-  onCreateAt: (date: IsoDate, start: number) => void;
+  onCreateAt?: (date: IsoDate, start: number) => void;
   /** Rendered over the grid (Figma 57:512 "Empty calendar message"). */
   overlay?: ReactNode;
 }
@@ -45,7 +45,7 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
   const roomy = days.length === 1;
 
   const handleSlotClick = (date: IsoDate) => (mouse: MouseEvent<HTMLDivElement>) => {
-    if (mouse.target !== mouse.currentTarget) return;
+    if (!onCreateAt || mouse.target !== mouse.currentTarget) return;
     const offset = mouse.nativeEvent.offsetY;
     const minute = DAY_START + Math.floor(offset / (HOUR_HEIGHT / 2)) * 30;
     onCreateAt(date, Math.min(Math.max(minute, DAY_START), DAY_END - 30));
@@ -102,8 +102,8 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
             <div
               key={date}
               onClick={handleSlotClick(date)}
-              title="Click an empty slot to schedule"
-              className={`relative cursor-cell border-l border-border/80 ${date === CALENDAR_TODAY ? "bg-primary-soft/25" : ""}`}
+              title={onCreateAt ? "Click an empty slot to schedule" : undefined}
+              className={`relative border-l ${onCreateAt ? "cursor-cell" : ""} border-border/80 ${date === CALENDAR_TODAY ? "bg-primary-soft/25" : ""}`}
               style={{
                 backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${HOUR_HEIGHT - 1}px, var(--border) ${HOUR_HEIGHT - 1}px, var(--border) ${HOUR_HEIGHT}px)`,
               }}

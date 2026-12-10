@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ProfessionalTabFrame } from "@/components/owner/professionals/ProfessionalTabFrame";
+import { SubscriptionTab } from "@/components/owner/professionals/tabs/SubscriptionTab";
 
-export const metadata: Metadata = { title: "Subscription" };
+export const metadata: Metadata = { title: "Professional subscription" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Current plan", description: "Plan, billing cycle, renewal date" },
-  { title: "Billing history", description: "Invoices" },
-];
-
-export default function ProfessionalSubscriptionPage() {
-  return <PlaceholderPanel frame={figmaFrames.professionalSubscription} sections={sections} />;
+/** Figma "Professional Details — Subscription (57:5042)". */
+export default function Page() {
+  return (
+    <ProfessionalTabFrame>
+      <SubscriptionTab />
+    </ProfessionalTabFrame>
+  );
 }

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ProfessionalTabFrame } from "@/components/owner/professionals/ProfessionalTabFrame";
+import { CalendarTab } from "@/components/owner/professionals/tabs/CalendarTab";
 
-export const metadata: Metadata = { title: "Calendar" };
+export const metadata: Metadata = { title: "Professional calendar" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Availability", description: "Working hours and blocked time" },
-  { title: "Schedule", description: "Upcoming sessions" },
-];
-
-export default function ProfessionalCalendarPage() {
-  return <PlaceholderPanel frame={figmaFrames.professionalCalendar} sections={sections} />;
+/** Figma "Professional Details — Calendar (57:5786)". */
+export default function Page() {
+  return (
+    <ProfessionalTabFrame>
+      <CalendarTab />
+    </ProfessionalTabFrame>
+  );
 }

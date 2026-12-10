@@ -1,22 +1,25 @@
-import type { ReactNode } from "react";
-import { DetailShell } from "@/components/owner/shared/DetailShell";
-import { professionalTabs } from "@/config/owner-nav";
+import { Suspense, type ReactNode } from "react";
+import {
+  HeaderSkeleton,
+  ProfessionalDetailHeader,
+  ProfessionalUiProvider,
+} from "@/components/owner/professionals/ProfessionalDetail";
 
-export default function ProfessionalDetailLayout({
-  children,
-  params,
-}: {
-  children: ReactNode;
-  params: Promise<{ professionalId: string }>;
-}) {
+/**
+ * Shared header, tabs and account actions for every "Professional Details — …" frame.
+ * `{children}` is always rendered (never behind the header's Suspense or a hydration check),
+ * so Next.js can validate each tab segment for instant navigation. The header and each tab
+ * read the route param inside their own <Suspense> boundary.
+ */
+export default function ProfessionalDetailLayout({ children }: { children: ReactNode }) {
   return (
-    <DetailShell
-      title="Professional details"
-      recordId={params.then((p) => p.professionalId)}
-      rootPath="/owner/professionals"
-      tabs={professionalTabs}
-    >
-      {children}
-    </DetailShell>
+    <ProfessionalUiProvider>
+      <div className="space-y-6">
+        <Suspense fallback={<HeaderSkeleton />}>
+          <ProfessionalDetailHeader />
+        </Suspense>
+        {children}
+      </div>
+    </ProfessionalUiProvider>
   );
 }

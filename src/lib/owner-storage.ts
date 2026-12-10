@@ -147,4 +147,7 @@ export const storageKeys = {
   calendarEvents: "calendar.events",
   calendarView: "calendar.view",
   calendarFilters: "calendar.filters",
+  professionalsRecords: "professionals.records",
+  professionalsFilters: "professionals.filters",
+  professionalsDetailFilters: "professionals.detailFilters",
 } as const;

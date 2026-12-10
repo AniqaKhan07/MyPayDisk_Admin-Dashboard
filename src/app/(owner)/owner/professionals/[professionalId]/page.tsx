@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ProfessionalTabFrame } from "@/components/owner/professionals/ProfessionalTabFrame";
+import { OverviewTab } from "@/components/owner/professionals/tabs/OverviewTab";
 
-export const metadata: Metadata = { title: "Overview" };
+export const metadata: Metadata = { title: "Professional overview" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Profile summary", description: "Contact, business, verification" },
-  { title: "Key metrics", description: "Bookings, revenue, clients, rating" },
-  { title: "Account status", description: "Status and account actions" },
-];
-
-export default function ProfessionalOverviewPage() {
-  return <PlaceholderPanel frame={figmaFrames.professionalOverview} sections={sections} />;
+/** Figma "Professional Details — Overview (57:6590)". */
+export default function Page() {
+  return (
+    <ProfessionalTabFrame>
+      <OverviewTab />
+    </ProfessionalTabFrame>
+  );
 }

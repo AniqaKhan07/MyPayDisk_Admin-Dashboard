@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { ChevronRight } from "lucide-react";
-import { pathsWithoutPage, segmentLabels } from "@/config/owner-nav";
+import { bookingTabs, clientTabs, pathsWithoutPage, professionalTabs, segmentLabels } from "@/config/owner-nav";
 import type { OwnerHref } from "@/types/owner";
 
 interface Crumb {
@@ -14,13 +14,31 @@ interface Crumb {
   linkable: boolean;
 }
 
+/** Detail-page tab labels win over the global labels ("payments" is a tab, not the section). */
+const detailTabs: Readonly<Record<string, readonly { label: string; segment: string | null }[]>> = {
+  professionals: professionalTabs,
+  clients: clientTabs,
+  bookings: bookingTabs,
+};
+
+/** Slug-style person IDs ("amelia-hart") read better as names ("Amelia Hart"). */
+function recordLabel(section: string | undefined, segment: string) {
+  const id = decodeURIComponent(segment);
+  if ((section === "professionals" || section === "clients") && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(id)) {
+    return id.replace(/(^|-)([a-z])/g, (_, dash: string, letter: string) => `${dash ? " " : ""}${letter.toUpperCase()}`);
+  }
+  return id;
+}
+
 function toCrumbs(pathname: string): Crumb[] {
   const segments = pathname.split("/").filter(Boolean);
   return segments.map((segment, index) => {
     const href = `/${segments.slice(0, index + 1).join("/")}`;
+    const section = segments[1];
+    const tabLabel = index === 3 ? detailTabs[section]?.find((tab) => tab.segment === segment)?.label : undefined;
     return {
-      // Unknown segments are record IDs from dynamic routes.
-      label: segmentLabels[segment] ?? decodeURIComponent(segment),
+      // Index 2 is the record ID of a dynamic route; index 3 a detail tab.
+      label: tabLabel ?? (index === 2 ? recordLabel(section, segment) : (segmentLabels[segment] ?? decodeURIComponent(segment))),
       href,
       linkable: !pathsWithoutPage.has(href as OwnerHref),
     };

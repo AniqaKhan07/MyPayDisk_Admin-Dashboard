@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ProfessionalTabFrame } from "@/components/owner/professionals/ProfessionalTabFrame";
+import { ActivityTab } from "@/components/owner/professionals/tabs/ActivityTab";
 
-export const metadata: Metadata = { title: "Activity History" };
+export const metadata: Metadata = { title: "Activity history" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Activity history", description: "Account and booking events in time order" },
-];
-
-export default function ProfessionalActivityPage() {
-  return <PlaceholderPanel frame={figmaFrames.professionalActivity} sections={sections} />;
+/** Figma "Professional Details — Activity History (57:4780)". */
+export default function Page() {
+  return (
+    <ProfessionalTabFrame>
+      <ActivityTab />
+    </ProfessionalTabFrame>
+  );
 }

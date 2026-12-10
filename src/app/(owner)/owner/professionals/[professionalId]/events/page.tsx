@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ProfessionalTabFrame } from "@/components/owner/professionals/ProfessionalTabFrame";
+import { EventsTab } from "@/components/owner/professionals/tabs/EventsTab";
 
-export const metadata: Metadata = { title: "Events" };
+export const metadata: Metadata = { title: "Event types" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Event types", description: "Services the professional offers, duration and price" },
-];
-
-export default function ProfessionalEventsPage() {
-  return <PlaceholderPanel frame={figmaFrames.professionalEvents} sections={sections} />;
+/** Figma "Professional Details — Events (57:6346)". */
+export default function Page() {
+  return (
+    <ProfessionalTabFrame>
+      <EventsTab />
+    </ProfessionalTabFrame>
+  );
 }

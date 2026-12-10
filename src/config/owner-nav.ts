@@ -80,8 +80,8 @@ export const segmentLabels: Readonly<Record<string, string>> = {
 
 export const professionalTabs: readonly TabItem[] = [
   { label: "Overview", segment: null },
-  { label: "Bookings", segment: "bookings" },
   { label: "Events", segment: "events" },
+  { label: "Bookings", segment: "bookings" },
   { label: "Calendar", segment: "calendar" },
   { label: "Payments", segment: "payments" },
   { label: "Integrations", segment: "integrations" },
