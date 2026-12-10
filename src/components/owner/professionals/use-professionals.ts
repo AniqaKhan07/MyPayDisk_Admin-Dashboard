@@ -374,16 +374,31 @@ const failedPayments = new Set(["BK-10472"]);
 
 export const PLATFORM_FEE_RATE = 0.05;
 
+const bookingNumber = (bookingId: string) => Number(bookingId.replace(/^BK-/i, ""));
+
+/**
+ * The card charge for a booking. Dashboard IDs win; the rest are numbered from 8072 up (BK-10472 →
+ * PAY-8072) so they never collide with the Dashboard's PAY-8019 … PAY-8024.
+ */
+export function paymentIdFor(bookingId: string) {
+  const known = knownPayments[bookingId];
+  return known?.startsWith("PAY-") ? known : `PAY-${bookingNumber(bookingId) - 2400}`;
+}
+
+/** The refund issued when a booking is cancelled (Dashboard: BK-10479 → REF-0218). */
+export function refundIdFor(bookingId: string) {
+  const known = knownPayments[bookingId];
+  return known?.startsWith("REF-") ? known : `REF-${String(bookingNumber(bookingId) - 10260).padStart(4, "0")}`;
+}
+
 /** One booking → its payment (or refund) row. Shared by the Professional and Client payment tabs. */
 export function paymentRowFor(event: CalendarEvent, amount: number): PaymentRow {
   const cancelled = event.status === "Cancelled";
   // Clients pay at booking, so confirmed (and rescheduled) bookings are already paid.
   const failed = !cancelled && failedPayments.has(event.id);
   const status: PaymentStatus = cancelled ? "Refunded" : failed ? "Failed" : event.status === "Pending" ? "Pending" : "Paid";
-  const number = Number(event.id.replace("BK-", ""));
-  const id = knownPayments[event.id] ?? `${cancelled ? "REF" : "PAY"}-${cancelled ? String(number - 10260).padStart(4, "0") : number - 2458}`;
   return {
-    id,
+    id: cancelled ? refundIdFor(event.id) : paymentIdFor(event.id),
     bookingId: event.id,
     client: event.client ?? "",
     service: event.service ?? "",

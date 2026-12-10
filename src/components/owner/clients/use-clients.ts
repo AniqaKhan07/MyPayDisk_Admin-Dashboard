@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
+import { formatSlot, type BookingMetaMap } from "@/components/owner/bookings/bookings-data";
+import { metaFor, useBookingMeta } from "@/components/owner/bookings/use-booking-meta";
 import type { CalendarEvent } from "@/components/owner/calendar/calendar-data";
 import { formatLongDate, formatTimeRange } from "@/components/owner/calendar/calendar-utils";
 import {
@@ -367,20 +369,20 @@ export interface RescheduleRow {
   reason: string;
 }
 
-/** Original slots and reasons for the seeded reschedules/cancellations (the calendar keeps only the new slot). */
-const seededChanges: Record<string, { original?: string; changedBy: string; reason: string }> = {
-  "BK-10480": { original: "Oct 8, 2026 · 2:00 – 3:00 PM", changedBy: "Liam Martin (client)", reason: "Work travel moved; asked for a later slot" },
-  "BK-10489": { original: "Oct 12, 2026 · 4:00 – 4:45 PM", changedBy: "Noah Patel (professional)", reason: "Treatment room double-booked" },
-  "BK-10497": { original: "Oct 15, 2026 · 10:00 – 11:00 AM", changedBy: "Grace Kim (client)", reason: "Family commitment on the original day" },
-  "BK-10479": { changedBy: "Grace Kim (client)", reason: "Feeling unwell; cancelled inside the free window" },
-  "BK-10492": { changedBy: "Ethan Cole (professional)", reason: "Professional unavailable; full refund issued" },
-};
+/** Who changed a booking and why: the Booking & Calendar change records (`booking-calendar.records`). */
+function changeInfo(meta: BookingMetaMap, id: string) {
+  const item = metaFor(meta, id);
+  const last = item.changes.at(-1);
+  if (item.cancellation) return { changedBy: `${item.cancellation.actor} (${item.cancellation.role.toLowerCase()})`, reason: item.cancellation.reason, original: undefined };
+  if (last) return { changedBy: `${last.actor} (${last.role.toLowerCase()})`, reason: last.reason, original: formatSlot(last.from) };
+  return undefined;
+}
 
-export function clientReschedules(events: readonly CalendarEvent[], record: ClientRecord, payments: readonly ClientPaymentRow[]): RescheduleRow[] {
+export function clientReschedules(events: readonly CalendarEvent[], record: ClientRecord, payments: readonly ClientPaymentRow[], meta: BookingMetaMap): RescheduleRow[] {
   return clientSessions(events, record)
     .filter((event) => event.status === "Rescheduled" || event.status === "Cancelled" || event.history?.some((item) => item.action.startsWith("Moved to")))
     .map((event) => {
-      const seeded = seededChanges[event.id];
+      const seeded = changeInfo(meta, event.id);
       const moves = (event.history ?? []).filter((item) => item.action.startsWith("Moved to"));
       const lastAction = [...(event.history ?? [])].reverse().find((item) => !item.action.startsWith("Session created"));
       const slot = `${formatLongDate(event.date)} · ${formatTimeRange(event)}`;
@@ -421,7 +423,7 @@ export interface TimelineItem {
 }
 
 /** Owner log + booking/payment events → the Figma "Activity log" list, newest first. */
-export function clientTimeline(record: ClientRecord, sessions: readonly CalendarEvent[], payments: readonly ClientPaymentRow[]): TimelineItem[] {
+export function clientTimeline(record: ClientRecord, sessions: readonly CalendarEvent[], payments: readonly ClientPaymentRow[], meta: BookingMetaMap): TimelineItem[] {
   const items: TimelineItem[] = record.activity.map((item) => ({
     at: item.at,
     icon:
@@ -448,9 +450,9 @@ export function clientTimeline(record: ClientRecord, sessions: readonly Calendar
     const bookedOn = addDays(event.date, -6) < CLIENTS_TODAY ? addDays(event.date, -6) : CLIENTS_TODAY;
     items.push({ at: sessionInstant(bookedOn, 10 * 60), icon: "calendar-plus", title: "Booking created", detail: label, actor: record.name, status: "Booked", tone: "lavender", href });
     if (event.status === "Cancelled") {
-      items.push({ at: sessionInstant(event.date, Math.max(event.start - 120, 0)), icon: "calendar-x", title: "Booking cancelled", detail: label, actor: seededChanges[event.id]?.changedBy ?? OWNER_NAME, status: "Cancelled", tone: "danger", href });
+      items.push({ at: sessionInstant(event.date, Math.max(event.start - 120, 0)), icon: "calendar-x", title: "Booking cancelled", detail: label, actor: changeInfo(meta, event.id)?.changedBy ?? OWNER_NAME, status: "Cancelled", tone: "danger", href });
     } else if (event.status === "Rescheduled") {
-      items.push({ at: sessionInstant(bookedOn, 15 * 60), icon: "calendar-clock", title: "Booking rescheduled", detail: `${label} · now ${formatLongDate(event.date)}, ${formatTimeRange(event)}`, actor: seededChanges[event.id]?.changedBy ?? OWNER_NAME, status: "Rescheduled", tone: "info", href });
+      items.push({ at: sessionInstant(bookedOn, 15 * 60), icon: "calendar-clock", title: "Booking rescheduled", detail: `${label} · now ${formatLongDate(event.date)}, ${formatTimeRange(event)}`, actor: changeInfo(meta, event.id)?.changedBy ?? OWNER_NAME, status: "Rescheduled", tone: "info", href });
     }
     if (past && event.status !== "Cancelled" && event.status !== "Pending") {
       items.push({ at: sessionInstant(event.date, event.start + event.duration), icon: "calendar-check", title: "Session completed", detail: label, actor: event.professional, status: "Completed", tone: "success", href });
@@ -487,6 +489,7 @@ export function clientTimeline(record: ClientRecord, sessions: readonly Calendar
 }
 
 export function useClientStats(record: ClientRecord | null, events: readonly CalendarEvent[], professionals: readonly ProfessionalRecord[]) {
+  const { meta } = useBookingMeta();
   return useMemo(() => {
     if (!record) return null;
     const sessions = clientSessions(events, record);
@@ -497,8 +500,8 @@ export function useClientStats(record: ClientRecord | null, events: readonly Cal
     return {
       sessions,
       payments,
-      reschedules: clientReschedules(events, record, payments),
-      timeline: clientTimeline(record, sessions, payments),
+      reschedules: clientReschedules(events, record, payments, meta),
+      timeline: clientTimeline(record, sessions, payments, meta),
       upcoming: live.filter((event) => event.date >= CLIENTS_TODAY),
       totalBookings: record.pastBookings + live.length,
       totalPaid: record.pastSpend + sum(payments.filter((row) => row.status === "Paid")),
@@ -507,7 +510,7 @@ export function useClientStats(record: ClientRecord | null, events: readonly Cal
       outstanding: sum(outstandingRows),
       failed: payments.filter((row) => row.status === "Failed"),
     };
-  }, [record, events, professionals]);
+  }, [record, events, professionals, meta]);
 }
 
 export type ClientStats = NonNullable<ReturnType<typeof useClientStats>>;

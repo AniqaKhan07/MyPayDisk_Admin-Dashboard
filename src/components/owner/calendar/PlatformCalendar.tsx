@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarDays, CalendarX2, CheckCircle2, Download, LoaderCircle, Plus, RotateCcw, Ban } from "lucide-react";
+import { nextRecordId, useBookingMeta } from "@/components/owner/bookings/use-booking-meta";
+import { formatSlot } from "@/components/owner/bookings/use-bookings";
 import { AgendaList } from "@/components/owner/calendar/AgendaList";
 import { AppointmentInspector } from "@/components/owner/calendar/AppointmentInspector";
 import { CalendarFilterBar, CalendarNavigation } from "@/components/owner/calendar/CalendarControls";
@@ -12,6 +14,7 @@ import { MonthGrid } from "@/components/owner/calendar/MonthGrid";
 import { TimeGrid } from "@/components/owner/calendar/TimeGrid";
 import { matchesFilters, useCalendarEvents, useCalendarFilters, useCalendarView, type EventDraft } from "@/components/owner/calendar/use-calendar-state";
 import { downloadCsv } from "@/components/owner/dashboard/export-report";
+import { ownerProfile } from "@/config/owner-nav";
 import { ConfirmModal } from "@/components/owner/shared/ConfirmModal";
 import { cardClassName } from "@/components/owner/shared/Panel";
 import type { IsoDate } from "@/lib/date-range";
@@ -27,6 +30,8 @@ const actionClass =
 export function PlatformCalendar() {
   const hydrated = useHydrated();
   const { events, create, update, setStatus, remove } = useCalendarEvents();
+  // Reschedules and cancellations made here also land in Booking & Calendar's history.
+  const { meta, patchMeta } = useBookingMeta();
   const { view, anchor, selectedId, range, patch: patchView } = useCalendarView();
   const { filters, patch: patchFilters, reset: resetFilters, active: filtersActive } = useCalendarFilters();
   const [form, setForm] = useState<EventFormMode | null>(null);
@@ -71,7 +76,18 @@ export function PlatformCalendar() {
       });
     } else {
       const { event } = form;
-      update(event.id, { date: draft.date, start: draft.start, duration: draft.duration, status: draft.status }, `Moved to ${formatLongDate(draft.date)}, ${formatTimeRange(draft)}`);
+      update(event.id, { date: draft.date, start: draft.start, duration: draft.duration, status: draft.status }, `Moved to ${formatSlot(draft)} (from ${formatSlot(event)})`);
+      if (event.kind === "session") {
+        const from = { date: event.date, start: event.start, duration: event.duration };
+        const to = { date: draft.date, start: draft.start, duration: draft.duration };
+        patchMeta(event.id, (current) => ({
+          ...current,
+          changes: [
+            ...current.changes,
+            { id: nextRecordId(meta, "RS"), at: new Date().toISOString(), role: "Owner", actor: ownerProfile.name, source: "Platform Calendar", from, to, reason: "Rescheduled from the Platform Calendar" },
+          ],
+        }));
+      }
       patchView({ selectedId: event.id, anchor: draft.date });
       setToast({ tone: "success", message: `${event.id} moved to ${formatLongDate(draft.date)}, ${formatTimeRange(draft)}` });
     }
@@ -80,6 +96,7 @@ export function PlatformCalendar() {
 
   const confirmEvent = (event: CalendarEvent) => {
     setStatus(event.id, "Confirmed");
+    if (event.status === "Cancelled") patchMeta(event.id, (current) => ({ ...current, cancellation: undefined }));
     setToast({ tone: "success", message: event.status === "Cancelled" ? `${event.id} restored and confirmed` : `${event.id} confirmed` });
   };
 
@@ -87,6 +104,20 @@ export function PlatformCalendar() {
     if (!pending) return;
     if (pending.type === "cancel") {
       setStatus(pending.event.id, "Cancelled");
+      const at = new Date().toISOString();
+      patchMeta(pending.event.id, (current) => ({
+        ...current,
+        cancellation: {
+          id: nextRecordId(meta, "CAN"),
+          at,
+          role: "Owner",
+          actor: ownerProfile.name,
+          source: "Platform Calendar",
+          category: "Other",
+          reason: "Cancelled from the Platform Calendar",
+          refundedAt: new Date(Date.parse(at) + 120000).toISOString(),
+        },
+      }));
       setToast({ tone: "info", message: `${pending.event.id} cancelled · ${pending.event.client} and ${pending.event.professional} will be notified` });
     } else {
       remove(pending.event.id);

@@ -1,22 +1,21 @@
-import type { ReactNode } from "react";
-import { DetailShell } from "@/components/owner/shared/DetailShell";
-import { bookingTabs } from "@/config/owner-nav";
+import { Suspense, type ReactNode } from "react";
+import { BookingDetailHeader, BookingHeaderSkeleton, BookingUiProvider } from "@/components/owner/bookings/BookingDetail";
 
-export default function BookingDetailLayout({
-  children,
-  params,
-}: {
-  children: ReactNode;
-  params: Promise<{ bookingId: string }>;
-}) {
+/**
+ * Shared header, tabs and owner actions for every booking detail frame.
+ * `{children}` always renders (never behind the header's Suspense or a hydration check), so
+ * Next.js can validate each tab segment for instant navigation. The header and each tab read the
+ * route param inside their own <Suspense> boundary.
+ */
+export default function BookingDetailLayout({ children }: { children: ReactNode }) {
   return (
-    <DetailShell
-      title="Booking details"
-      recordId={params.then((p) => p.bookingId)}
-      rootPath="/owner/bookings"
-      tabs={bookingTabs}
-    >
-      {children}
-    </DetailShell>
+    <BookingUiProvider>
+      <div className="space-y-6">
+        <Suspense fallback={<BookingHeaderSkeleton />}>
+          <BookingDetailHeader />
+        </Suspense>
+        {children}
+      </div>
+    </BookingUiProvider>
   );
 }

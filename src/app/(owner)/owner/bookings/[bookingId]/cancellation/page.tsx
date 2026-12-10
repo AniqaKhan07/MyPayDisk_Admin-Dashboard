@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { BookingTabFrame } from "@/components/owner/bookings/BookingTabFrame";
+import { BookingCancellationTab } from "@/components/owner/bookings/tabs/BookingCancellationTab";
 
-export const metadata: Metadata = { title: "Cancellation" };
+export const metadata: Metadata = { title: "Cancellation details" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Cancellation details", description: "Who cancelled, when, reason, policy applied" },
-];
-
-export default function BookingCancellationPage() {
-  return <PlaceholderPanel frame={figmaFrames.bookingCancellation} sections={sections} />;
+/** Figma "Booking Cancellation Details (57:7360)". */
+export default function Page() {
+  return (
+    <BookingTabFrame>
+      <BookingCancellationTab />
+    </BookingTabFrame>
+  );
 }

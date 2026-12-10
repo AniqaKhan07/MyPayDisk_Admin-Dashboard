@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { ChevronRight } from "lucide-react";
+import { routeMatchesBooking } from "@/components/owner/bookings/bookings-data";
+import { useCalendarEvents } from "@/components/owner/calendar/use-calendar-state";
 import { matchesClientRoute } from "@/components/owner/clients/clients-data";
 import { useClients } from "@/components/owner/clients/use-clients";
 import { matchesRouteId } from "@/components/owner/professionals/professionals-data";
@@ -84,12 +86,15 @@ function CrumbList({ crumbs }: { crumbs: Crumb[] }) {
 function ActiveCrumbs() {
   const { records: clients } = useClients();
   const { records: professionals } = useProfessionals();
+  const { events } = useCalendarEvents();
   const lookup: NameLookup = (section, segment) =>
     section === "clients"
       ? clients.find((record) => matchesClientRoute(record, segment))?.name
       : section === "professionals"
         ? professionals.find((record) => matchesRouteId(record, segment))?.name
-        : undefined;
+        : section === "bookings"
+          ? events.find((event) => event.kind === "session" && routeMatchesBooking(event.id, segment))?.id
+          : undefined;
   // "/owner" is the "Owner Portal" root crumb (it redirects to the dashboard).
   return <CrumbList crumbs={toCrumbs(usePathname(), lookup)} />;
 }

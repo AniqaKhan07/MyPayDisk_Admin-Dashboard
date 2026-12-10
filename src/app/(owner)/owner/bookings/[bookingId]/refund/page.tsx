@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { BookingTabFrame } from "@/components/owner/bookings/BookingTabFrame";
+import { BookingRefundTab } from "@/components/owner/bookings/tabs/BookingRefundTab";
 
-export const metadata: Metadata = { title: "Refund Outcome" };
+export const metadata: Metadata = { title: "Refund outcome" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Refund outcome", description: "Amount, method, status, timeline" },
-];
-
-export default function BookingRefundPage() {
-  return <PlaceholderPanel frame={figmaFrames.bookingRefund} sections={sections} />;
+/** Figma "Booking Refund Outcome Details (57:7100)". */
+export default function Page() {
+  return (
+    <BookingTabFrame>
+      <BookingRefundTab />
+    </BookingTabFrame>
+  );
 }

@@ -99,8 +99,8 @@ export const clientTabs: readonly TabItem[] = [
 ];
 
 export const bookingTabs: readonly TabItem[] = [
-  { label: "Details", segment: null },
-  { label: "Reschedule History", segment: "reschedules" },
-  { label: "Cancellation", segment: "cancellation" },
-  { label: "Refund Outcome", segment: "refund" },
+  { label: "Overview", segment: null },
+  { label: "Reschedule history", segment: "reschedules" },
+  { label: "Cancellation details", segment: "cancellation" },
+  { label: "Refund outcome", segment: "refund" },
 ];

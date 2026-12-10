@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { BookingTabFrame } from "@/components/owner/bookings/BookingTabFrame";
+import { BookingOverviewTab } from "@/components/owner/bookings/tabs/BookingOverviewTab";
 
-export const metadata: Metadata = { title: "Details" };
+export const metadata: Metadata = { title: "Booking details" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Booking summary", description: "Service, time, location, status" },
-  { title: "Participants", description: "Professional and client" },
-  { title: "Payment", description: "Amount and payment status" },
-];
-
-export default function BookingDetailsPage() {
-  return <PlaceholderPanel frame={figmaFrames.bookingDetails} sections={sections} />;
+/** Figma "Owner Booking Details (57:7880)". */
+export default function Page() {
+  return (
+    <BookingTabFrame>
+      <BookingOverviewTab />
+    </BookingTabFrame>
+  );
 }
