@@ -2,83 +2,70 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { LoaderCircle } from "lucide-react";
-import { ResetLinkSent } from "@/components/owner/auth/ResetLinkSent";
+import { Mail } from "lucide-react";
+import { AuthCard } from "@/components/owner/auth/AuthCard";
+import { AuthField, AuthSubmit } from "@/components/owner/auth/AuthField";
+import { CheckInbox } from "@/components/owner/auth/CheckInbox";
+import { requestPasswordReset, validateEmail } from "@/lib/owner-accounts";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/** Request form → "Reset link sent". No email is actually sent until the auth backend exists. */
+/**
+ * Figma "Forgot your password?" (57:56) → "Check your inbox" (57:148).
+ * No email is sent yet: the request is saved locally and the inbox screen links to the reset page.
+ */
 export function ForgotPasswordFlow() {
   const [email, setEmail] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   if (sentTo) {
-    return <ResetLinkSent email={sentTo} onChangeEmail={() => setSentTo(null)} />;
+    return <CheckInbox email={sentTo} onChangeEmail={() => setSentTo(null)} />;
   }
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-semibold text-foreground">Reset your password</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Enter the email for your owner account and we&apos;ll send a reset link.
-        </p>
-      </div>
-
+    <AuthCard
+      title="Forgot your password?"
+      description="Enter the email linked to your owner account and we'll send you a reset link."
+      footer={
+        <>
+          Remembered it?{" "}
+          <Link href="/owner/login" className="font-semibold text-primary hover:underline">
+            Back to log in
+          </Link>
+        </>
+      }
+    >
       <form
         noValidate
-        className="space-y-4"
+        className="space-y-[18px]"
         onSubmit={(event) => {
           event.preventDefault();
-          const value = email.trim();
-          if (!EMAIL_PATTERN.test(value)) {
-            setError(value ? "Enter a valid email address." : "Enter your email address.");
-            return;
-          }
-          setError(null);
+          const nextError = validateEmail(email);
+          setError(nextError);
+          if (nextError) return;
           setSubmitting(true);
           window.setTimeout(() => {
+            // Saved for any address so the screen never reveals which emails are registered.
+            requestPasswordReset(email);
             setSubmitting(false);
-            setSentTo(value.toLowerCase());
+            setSentTo(email.trim().toLowerCase());
           }, 600);
         }}
       >
-        <label className="block text-sm font-medium text-foreground">
-          Email
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? "reset-email-error" : undefined}
-            className="mt-1 h-10 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-primary aria-invalid:border-danger"
-          />
-          {error && (
-            <span id="reset-email-error" className="mt-1 block text-xs font-normal text-danger">
-              {error}
-            </span>
-          )}
-        </label>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-70"
-        >
-          {submitting && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
-          {submitting ? "Sending…" : "Send reset link"}
-        </button>
-
-        <p className="text-center text-sm">
-          <Link href="/owner/login" className="font-medium text-primary hover:underline">
-            Back to sign in
-          </Link>
-        </p>
+        <AuthField
+          label="Email address"
+          name="email"
+          type="email"
+          icon={Mail}
+          value={email}
+          onChange={setEmail}
+          placeholder="you@company.com"
+          autoComplete="email"
+          error={error}
+          autoFocus
+        />
+        <AuthSubmit label="Send reset link" loadingLabel="Sending…" loading={submitting} />
       </form>
-    </div>
+    </AuthCard>
   );
 }

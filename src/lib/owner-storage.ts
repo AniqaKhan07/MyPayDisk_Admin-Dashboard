@@ -128,10 +128,20 @@ export function usePersistentState<T>(key: string, fallback: T, isValid?: Valida
   return [value, setValue, reset] as const;
 }
 
+const subscribeNever = () => () => {};
+
+/** False during the server render and hydration pass, true once stored values can be read. */
+export function useHydrated() {
+  return useSyncExternalStore(subscribeNever, () => true, () => false);
+}
+
 /** Storage keys in one place, so it is easy to see what the portal persists. */
 export const storageKeys = {
   session: "session",
   dashboardDateRange: "dashboard.dateRange",
   dashboardExports: "dashboard.exports",
   searchRecent: "search.recent",
+  authAccounts: "auth.accounts",
+  authRememberedEmail: "auth.rememberedEmail",
+  authPasswordReset: "auth.passwordReset",
 } as const;

@@ -3,139 +3,151 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { LockOpen, Mail } from "lucide-react";
+import { AuthAlert, AuthCard } from "@/components/owner/auth/AuthCard";
+import { AuthField, AuthSubmit } from "@/components/owner/auth/AuthField";
+import {
+  DEMO_ACCOUNT,
+  setRememberedEmail,
+  useRememberedEmail,
+  validateEmail,
+  verifyCredentials,
+} from "@/lib/owner-accounts";
 import { signIn, signOut, useOwnerSession } from "@/lib/owner-session";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MIN_PASSWORD = 8;
-
-const inputClass =
-  "mt-1 h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-primary aria-invalid:border-danger";
 
 interface FieldErrors {
   email?: string;
   password?: string;
 }
 
-function validate(email: string, password: string): FieldErrors {
-  const errors: FieldErrors = {};
-  if (!email.trim()) errors.email = "Enter your email address.";
-  else if (!EMAIL_PATTERN.test(email.trim())) errors.email = "Enter a valid email address.";
-  if (!password) errors.password = "Enter your password.";
-  else if (password.length < MIN_PASSWORD) errors.password = `Password must be at least ${MIN_PASSWORD} characters.`;
-  return errors;
-}
-
 /**
- * Figma "Welcome back screen" (57:2, 57:56, 57:97): default, validation error and submitting states.
- * Demo auth only — any valid email and 8+ character password signs in and is kept in localStorage.
+ * Figma "Welcome back screen" (57:2): Owner / Admin login with remember me, forgot password,
+ * loading and error states. Checks credentials against the demo accounts in localStorage.
  */
 export function LoginForm() {
   const router = useRouter();
   const session = useOwnerSession();
-  const [email, setEmail] = useState("");
+  const rememberedEmail = useRememberedEmail();
+
+  // `null` = untouched, so the remembered email (read after hydration) shows through.
+  const [emailInput, setEmailInput] = useState<string | null>(null);
+  const [rememberInput, setRememberInput] = useState<boolean | null>(null);
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const email = emailInput ?? rememberedEmail;
+  const remember = rememberInput ?? rememberedEmail !== "";
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors = validate(email, password);
+    const nextErrors: FieldErrors = {
+      email: validateEmail(email),
+      password: password ? undefined : "Enter your password.",
+    };
     setErrors(nextErrors);
+    setFormError(null);
     if (nextErrors.email || nextErrors.password) return;
 
     setSubmitting(true);
     // Simulated network round trip so the loading state is visible.
     window.setTimeout(() => {
-      signIn(email.trim().toLowerCase());
+      const result = verifyCredentials(email, password);
+      if (!result.ok) {
+        setFormError(result.error);
+        setSubmitting(false);
+        return;
+      }
+      setRememberedEmail(remember ? result.account.email : null);
+      signIn(result.account.email, result.account.name);
       router.push("/owner/dashboard");
     }, 600);
   };
 
   return (
-    <div className="space-y-4">
+    <AuthCard
+      title="Owner / Admin login"
+      description="Sign in to manage professionals, clients, bookings and payments across the platform."
+      footer={
+        <>
+          New to MyPayDesk?{" "}
+          <Link href="/owner/signup" className="font-semibold text-primary hover:underline">
+            Create an owner account
+          </Link>
+          <span className="mt-1 block text-[13px]">
+            Demo: {DEMO_ACCOUNT.email} ·{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setEmailInput(DEMO_ACCOUNT.email);
+                setPassword(DEMO_ACCOUNT.password);
+                setErrors({});
+                setFormError(null);
+              }}
+              className="font-medium text-primary hover:underline"
+            >
+              Use demo account
+            </button>
+          </span>
+        </>
+      }
+    >
       {session && (
-        <div role="status" className="rounded-lg border border-border bg-primary-soft px-3 py-2.5 text-xs text-foreground">
+        <AuthAlert tone="info">
           Signed in as <span className="font-semibold">{session.email}</span>.{" "}
-          <Link href="/owner/dashboard" className="font-medium text-primary hover:underline">
+          <Link href="/owner/dashboard" className="font-semibold underline-offset-2 hover:underline">
             Continue to dashboard
           </Link>{" "}
           ·{" "}
-          <button type="button" onClick={signOut} className="font-medium text-primary hover:underline">
+          <button type="button" onClick={signOut} className="font-semibold underline-offset-2 hover:underline">
             Sign out
           </button>
-        </div>
+        </AuthAlert>
       )}
+      {formError && <AuthAlert>{formError}</AuthAlert>}
 
-      <form className="space-y-4" noValidate onSubmit={onSubmit}>
-        <label className="block text-sm font-medium text-foreground">
-          Email
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={errors.email ? "login-email-error" : undefined}
-            className={`${inputClass} border-border`}
-          />
-          {errors.email && (
-            <span id="login-email-error" className="mt-1 block text-xs font-normal text-danger">
-              {errors.email}
-            </span>
-          )}
-        </label>
+      <form className="space-y-[18px]" noValidate onSubmit={onSubmit}>
+        <AuthField
+          label="Email address"
+          name="email"
+          type="email"
+          icon={Mail}
+          value={email}
+          onChange={setEmailInput}
+          placeholder="you@company.com"
+          autoComplete="email"
+          error={errors.email}
+        />
+        <AuthField
+          label="Password"
+          name="password"
+          type="password"
+          icon={LockOpen}
+          value={password}
+          onChange={setPassword}
+          placeholder="Enter your password"
+          autoComplete="current-password"
+          error={errors.password}
+        />
 
-        <label className="block text-sm font-medium text-foreground">
-          Password
-          <span className="relative block">
+        <div className="flex items-center justify-between gap-3 text-[15px] leading-[1.45]">
+          <label className="flex cursor-pointer items-center gap-2.5 text-foreground">
             <input
-              type={showPassword ? "text" : "password"}
-              name="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              aria-invalid={errors.password ? true : undefined}
-              aria-describedby={errors.password ? "login-password-error" : undefined}
-              className={`${inputClass} border-border pr-10`}
+              type="checkbox"
+              checked={remember}
+              onChange={(event) => setRememberInput(event.target.checked)}
+              className="size-[17px] rounded accent-primary"
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword((value) => !value)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute top-1/2 right-2 mt-0.5 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
-            >
-              {showPassword ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
-            </button>
-          </span>
-          {errors.password && (
-            <span id="login-password-error" className="mt-1 block text-xs font-normal text-danger">
-              {errors.password}
-            </span>
-          )}
-        </label>
-
-        <div className="flex justify-end">
-          <Link href="/owner/forgot-password" className="text-sm font-medium text-primary hover:underline">
+            Remember me
+          </label>
+          <Link href="/owner/forgot-password" className="font-semibold text-primary hover:underline">
             Forgot password?
           </Link>
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-70"
-        >
-          {submitting && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
-          {submitting ? "Signing in…" : "Sign in"}
-        </button>
-
-        <p className="text-center text-xs text-muted-foreground">
-          Demo mode: any valid email and a password of {MIN_PASSWORD}+ characters.
-        </p>
+        <AuthSubmit label="Log in" loadingLabel="Logging in…" loading={submitting} />
       </form>
-    </div>
+    </AuthCard>
   );
 }

@@ -32,7 +32,7 @@ export function WorkspaceFooter() {
       <InfoDialog open={dialog === "privacy"} title="Privacy" onClose={close}>
         <p>
           This owner workspace is in demo mode. Nothing you do here is sent to a server: date filters, search history,
-          the export log and the demo sign-in are saved only in this browser&apos;s local storage.
+          the export log, demo owner accounts and the sign-in are saved only in this browser&apos;s local storage.
         </p>
         <p>
           You can clear all of it at any time from <span className="font-medium text-foreground">Help (?) → Reset demo

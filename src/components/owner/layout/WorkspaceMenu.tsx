@@ -1,18 +1,17 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Building2, Check, ChevronsUpDown, LogOut } from "lucide-react";
 import { ownerWorkspace } from "@/config/owner-nav";
-import { signOut } from "@/lib/owner-session";
+import { useSignOut } from "@/lib/owner-session";
 import { useDismiss } from "@/lib/use-dismiss";
 
 /** Figma "Workspace" (67:10): "Owner Portal / Platform-wide access" with a switcher menu. */
 export function WorkspaceMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const close = useCallback(() => setOpen(false), []);
+  const handleSignOut = useSignOut(close);
   useDismiss(ref, open, close);
 
   return (
@@ -57,10 +56,7 @@ export function WorkspaceMenu() {
           <button
             type="button"
             role="menuitem"
-            onClick={() => {
-              signOut();
-              router.push("/owner/login");
-            }}
+            onClick={handleSignOut}
             className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-xs text-danger hover:bg-danger-soft"
           >
             <LogOut className="size-3.5" aria-hidden />

@@ -54,7 +54,7 @@ export function HelpMenu() {
           <div className="mt-3 border-t border-border pt-3">
             <p className="text-xs font-semibold">Demo data</p>
             <p className="mt-1 text-[11px] text-muted-foreground">
-              Filters, search history, exports and sign-in are saved in this browser until the backend is ready.
+              Filters, search history, exports, demo accounts and sign-in are saved in this browser until the backend is ready.
             </p>
             <button
               type="button"
@@ -76,7 +76,7 @@ export function HelpMenu() {
       <ConfirmModal
         open={confirming}
         title="Reset demo data?"
-        description="This clears saved filters, search history, the export log and the demo sign-in from this browser."
+        description="This clears saved filters, search history, the export log, registered demo accounts and the sign-in from this browser."
         confirmLabel="Reset"
         tone="danger"
         onCancel={() => setConfirming(false)}

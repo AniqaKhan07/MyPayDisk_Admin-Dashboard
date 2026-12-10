@@ -5,8 +5,12 @@ export const FIGMA_FILE_KEY = "DRHe9qfgP5CIUwxc9jsXjj";
 
 export const figmaFrames = {
   // Login / Signup
-  login: { name: "Welcome back screen", nodeId: "57:2" },
-  resetLinkSent: { name: "Reset link sent screen", nodeId: "57:148" },
+  loginSection: { name: "Login/Singnup", nodeId: "159:1213" },
+  login: { name: "Welcome back screen — Owner / Admin login", nodeId: "57:2" },
+  forgotPassword: { name: "Welcome back screen — Forgot your password?", nodeId: "57:56" },
+  resetLinkSent: { name: "Reset link sent screen — Check your inbox", nodeId: "57:148" },
+  setNewPassword: { name: "Welcome back screen — Set a new password", nodeId: "57:97" },
+  passwordUpdated: { name: "Reset link sent screen — You're all set", nodeId: "57:190" },
 
   // Dashboard
   dashboard: { name: "Owner Dashboard", nodeId: "67:2" },
