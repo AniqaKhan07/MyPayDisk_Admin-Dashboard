@@ -1,17 +1,30 @@
-import Link from "next/link";
-import { ShieldX } from "lucide-react";
+"use client";
 
-export function AccessDenied() {
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
+
+type Props = { title?: string; message?: string; dashboardHref?: string };
+
+export function AccessDenied({
+  title = "You don’t have access",
+  message = "Your current account doesn’t have permission to view this page or perform this action. You can return to the previous page or go to your Dashboard.",
+  dashboardHref = "/owner/dashboard",
+}: Props) {
+  const router = useRouter();
+  const goBack = () => (window.history.length > 1 ? router.back() : router.push(dashboardHref));
+
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-surface px-6 py-20 text-center">
-      <ShieldX className="size-10 text-danger" aria-hidden />
-      <h1 className="mt-4 text-xl font-semibold text-foreground">Access denied</h1>
-      <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-        Your admin role does not include this area. Ask a super admin to update your access.
-      </p>
-      <Link href="/owner/dashboard" className="mt-6 text-sm font-medium text-primary hover:underline">
-        Back to dashboard
+    <section className="flex min-h-[28rem] flex-col items-center justify-center rounded-xl border border-border bg-linear-to-br from-card-from to-card-to px-6 py-12 text-center shadow-card">
+      <span className="rounded-full bg-surface p-4 text-primary"><Lock className="size-6" /></span>
+      <h2 className="mt-5 text-lg font-semibold">{title}</h2>
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">{message}</p>
+      <button type="button" onClick={goBack} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-strong">
+        <ArrowLeft className="size-4" /> Back to Previous Page
+      </button>
+      <Link href={dashboardHref} className="mt-4 inline-flex items-center gap-1 text-sm text-primary hover:underline">
+        Dashboard <ArrowRight className="size-4" />
       </Link>
-    </div>
+    </section>
   );
 }

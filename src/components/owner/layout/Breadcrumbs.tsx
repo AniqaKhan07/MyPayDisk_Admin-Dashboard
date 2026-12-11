@@ -37,6 +37,7 @@ function recordLabel(section: string | undefined, segment: string, lookup: NameL
   if ((section === "professionals" || section === "clients") && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(id)) {
     return id.replace(/(^|-)([a-z])/g, (_, dash: string, letter: string) => `${dash ? " " : ""}${letter.toUpperCase()}`);
   }
+    if (/^[a-z]+$/.test(id)) return id.charAt(0).toUpperCase() + id.slice(1);
   return id;
 }
 
@@ -50,7 +51,7 @@ function toCrumbs(pathname: string, lookup: NameLookup): Crumb[] {
     const paymentId = section === "payments" && index === 3 ? decodeURIComponent(segment).toUpperCase() : undefined;
     return {
       // Index 2 is the record ID of a dynamic route; index 3 a detail tab.
-      label: tabLabel ?? paymentId ?? (index === 2 && section !== "payments" ? recordLabel(section, segment, lookup) : (segmentLabels[segment] ?? decodeURIComponent(segment))),
+      label: tabLabel ?? paymentId ?? segmentLabels[segment] ?? (index === 2 && section !== "payments" ? recordLabel(section, segment, lookup) : decodeURIComponent(segment)),
       href,
       linkable: !pathsWithoutPage.has(href as OwnerHref),
     };

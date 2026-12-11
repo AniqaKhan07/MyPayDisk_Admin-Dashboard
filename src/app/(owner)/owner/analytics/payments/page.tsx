@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/owner/layout/PageHeader";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ReportShell } from "@/components/owner/analytics/ReportShell";
+import { PaymentsReport } from "@/components/owner/analytics/payments/PaymentReport";
 
 export const metadata: Metadata = { title: "Payments & Refunds Report" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Revenue trend", description: "Gross and net by period" },
-  { title: "Refunds", description: "Refund rate and reasons" },
-];
-
-export default function PaymentsRefundsReportPage() {
+export default function PaymentsReportPage() {
   return (
-    <div className="space-y-6">
-      <PageHeader title="Payments & Refunds Report" description="Revenue, refunds and disputes." />
-      <PlaceholderPanel frame={figmaFrames.paymentsRefundsReport} sections={sections} />
-    </div>
+    <ReportShell
+      title="Payments & Refunds Report"
+      description="Review professional service payments, transaction outcomes and completed refunds for the selected period."
+    >
+      <PaymentsReport />
+    </ReportShell>
   );
 }

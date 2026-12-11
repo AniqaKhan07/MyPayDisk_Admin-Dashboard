@@ -1,11 +1,7 @@
+
 @import "tailwindcss";
 
-/*
- * Design tokens from the Figma "Owner" page (frame 67:2 "Owner Dashboard").
- * Verified against Figma design context: foreground, muted-foreground, border,
- * surface, primary, primary-soft, success, card gradient, canvas.
- * Inferred (no design context yet): warning / danger / *-soft tones, sidebar gradient.
- */
+/* Combined design tokens from both developers */
 :root {
   --background: #ffffff;
   --foreground: #1f2433;
@@ -23,15 +19,25 @@
   --danger: #dc2626;
   --danger-soft: #fdecec;
 
-  /* Workspace backdrop (lavender wash behind header and cards). */
+  /* Canvas */
   --canvas-from: #e3daf2;
   --canvas-to: #eeebf4;
-  /* Metric / panel card fill: white → slate-50, left to right, with a soft violet-tinted lift. */
+
+  /* Cards */
   --card-from: #ffffff;
   --card-to: #f8fafc;
   --card-shadow: 0 1px 2px rgb(76 29 149 / 0.04), 0 8px 24px -12px rgb(76 29 149 / 0.18);
 
-  /* Sidebar: vertical deep-violet gradient with white text and a white active pill. */
+  /* Charts */
+  --chart-1: #7c3aed;
+  --chart-2: #b455f2;
+  --chart-3: #d9cdf3;
+  --chart-neutral: #9ca3af;
+  --chart-soft: #c4a8ef;
+  --chart-panel: #f6f9fd;
+  --chart-panel-border: #e4eaf4;
+
+  /* Sidebar */
   --sidebar: #4c1d95;
   --sidebar-from: #5b21b6;
   --sidebar-via: #4c1d95;
@@ -53,20 +59,31 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+
   --color-primary: var(--primary);
   --color-primary-soft: var(--primary-soft);
   --color-primary-strong: var(--primary-strong);
+
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+
   --color-canvas-from: var(--canvas-from);
   --color-canvas-to: var(--canvas-to);
   --color-card-from: var(--card-from);
   --color-card-to: var(--card-to);
   --shadow-card: var(--card-shadow);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-soft: var(--chart-soft);
+  --color-chart-panel: var(--chart-panel);
+  --color-chart-panel-border: var(--chart-panel-border);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-from: var(--sidebar-from);
@@ -85,7 +102,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@utility bg-canvas {
+  background:
+    radial-gradient(60rem 28rem at 0% 100%, rgb(216 180 254 / 0.55), transparent 70%),
+    radial-gradient(50rem 24rem at 100% 0%, rgb(233 213 255 / 0.6), transparent 70%),
+    var(--background);
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

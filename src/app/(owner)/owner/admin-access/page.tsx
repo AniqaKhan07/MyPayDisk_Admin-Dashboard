@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/owner/layout/PageHeader";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { Suspense } from "react";
+import { AccessHeader } from "@/components/owner/admin-access/AccessHeader";
+import { OwnerAccountCard } from "@/components/owner/admin-access/OwnerAccountCard";
+import { PermissionTable } from "@/components/owner/admin-access/PermissionTable";
+import { getOwnerAccount, getPermissions } from "@/lib/admin-access";
 
-export const metadata: Metadata = { title: "Admin & Access" };
+export const metadata: Metadata = { title: "Admin Access" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Admins table", description: "Name, role, last active, status" },
-  { title: "Roles", description: "Permissions per role" },
-];
+async function AdminAccessContent() {
+  const [account, permissions] = await Promise.all([getOwnerAccount(), getPermissions()]);
+  return (
+    <>
+      <OwnerAccountCard account={account} />
+      <PermissionTable permissions={permissions} />
+    </>
+  );
+}
 
 export default function AdminAccessPage() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Admin & Access" description="Owner team members and their roles." />
-      <PlaceholderPanel frame={figmaFrames.adminAccess} sections={sections} />
+      <AccessHeader title="Admin Access" description="Your Owner account and platform access, in one place." />
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading access details…</p>}>
+        <AdminAccessContent />
+      </Suspense>
     </div>
   );
 }

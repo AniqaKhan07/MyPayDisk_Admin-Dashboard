@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { usePathname } from "next/navigation";
 import { InfoDialog } from "@/components/owner/shared/InfoDialog";
 import { BRAND_NAME } from "@/config/owner-nav";
 
@@ -8,13 +9,30 @@ type FooterDialog = "privacy" | "help" | null;
 
 const linkClass = "hover:text-foreground hover:underline";
 
+/* In pages (aur sub-pages) par page ka apna ReportFooter hai, is liye yahan kuch nahi dikhana. */
+const REPORT_PAGES = [
+  "/owner/analytics",
+  "/owner/reports",
+  "/owner/subscriptions",
+  "/owner/plans",
+  "/owner/activity-logs",
+  "/owner/settings",
+  "/owner/admin-access",
+  "/owner/access-denied",
+];
+
 /**
  * Figma "Workspace footer" (67:667). There are no Privacy / Help center pages yet, so both
  * open an in-place dialog instead of linking to a route that would 404.
  */
 export function WorkspaceFooter() {
+  const pathname = usePathname();
   const [dialog, setDialog] = useState<FooterDialog>(null);
   const close = useCallback(() => setDialog(null), []);
+
+  if (!pathname || REPORT_PAGES.some((path) => pathname.startsWith(path))) {
+  return null;
+}
 
   return (
     <footer className="flex flex-wrap items-center justify-between gap-2 px-8 pt-1 pb-6 text-[10px] leading-[1.45] text-muted-foreground">
@@ -32,7 +50,7 @@ export function WorkspaceFooter() {
       <InfoDialog open={dialog === "privacy"} title="Privacy" onClose={close}>
         <p>
           This owner workspace is in demo mode. Nothing you do here is sent to a server: date filters, search history,
-          the export log, demo owner accounts and the sign-in are saved only in this browser&apos;s local storage.
+          the export log and the demo sign-in are saved only in this browser&apos;s local storage.
         </p>
         <p>
           You can clear all of it at any time from <span className="font-medium text-foreground">Help (?) → Reset demo

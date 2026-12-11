@@ -1,7 +1,3 @@
-/**
- * Date-range helpers for the dashboard filters. Dates are ISO `yyyy-mm-dd` strings handled
- * in UTC so a range never shifts with the viewer's timezone.
- */
 
 export type IsoDate = `${number}-${number}-${number}`;
 

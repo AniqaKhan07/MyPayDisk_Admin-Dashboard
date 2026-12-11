@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/owner/layout/PageHeader";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { SettingsSection } from "@/components/owner/settings/SettingsSection";
 
-export const metadata: Metadata = { title: "General Settings" };
-
-const sections: readonly PlaceholderSection[] = [
-  { title: "Platform profile", description: "Name, logo, support contact" },
-  { title: "Regional", description: "Timezone, currency, locale" },
-];
+export const metadata: Metadata = { title: "General Platform Settings" };
 
 export default function GeneralSettingsPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader title="General Settings" description="Platform-wide defaults." />
-      <PlaceholderPanel frame={figmaFrames.generalSettings} sections={sections} />
-    </div>
-  );
+  return <SettingsSection section="general" title="General Platform Settings" description="General platform configuration and existing supported settings." />;
 }

@@ -1,22 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/owner/layout/PageHeader";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { SettingsSection } from "@/components/owner/settings/SettingsSection";
 
-export const metadata: Metadata = { title: "Integration Settings" };
-
-const sections: readonly PlaceholderSection[] = [
-  { title: "Payments", description: "Payment provider connection" },
-  { title: "Calendar", description: "Calendar sync providers" },
-  { title: "Messaging", description: "Email and SMS providers" },
-];
+export const metadata: Metadata = { title: "Platform Integration Settings" };
 
 export default function IntegrationSettingsPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader title="Integration Settings" description="Platform-level providers." />
-      <PlaceholderPanel frame={figmaFrames.integrationSettings} sections={sections} />
-    </div>
-  );
+  return <SettingsSection section="integrations" title="Platform Integration Settings" description="Integration information and statuses for the platform." />;
 }

@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/owner/layout/PageHeader";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { ReportShell } from "@/components/owner/analytics/ReportShell";
+import { ClientsReport } from "@/components/owner/analytics/clients/ClientsReport";
 
 export const metadata: Metadata = { title: "Client Activity Report" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Engagement", description: "Active and returning clients" },
-  { title: "Retention", description: "Repeat-booking rate" },
-];
-
-export default function ClientActivityReportPage() {
+export default function ClientsReportPage() {
   return (
-    <div className="space-y-6">
-      <PageHeader title="Client Activity Report" description="Client engagement and retention." />
-      <PlaceholderPanel frame={figmaFrames.clientActivityReport} sections={sections} />
-    </div>
+    <ReportShell
+      title="Client Activity Report"
+      description="Track client registrations, booking activity and engagement trends for the selected reporting period."
+    >
+      <ClientsReport />
+    </ReportShell>
   );
 }

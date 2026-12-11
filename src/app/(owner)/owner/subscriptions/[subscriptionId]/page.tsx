@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/owner/layout/PageHeader";
-import { RecordIdLabel } from "@/components/owner/shared/RecordIdLabel";
-import { PlaceholderPanel } from "@/components/owner/shared/PlaceholderPanel";
-import { figmaFrames } from "@/config/figma-frames";
-import type { PlaceholderSection } from "@/types/owner";
+import { Suspense } from "react";
+import { Shell } from "@/components/owner/subscriptionplans/Shared";
+import { SubscriptionDetails } from "@/components/owner/subscriptionplans/SubscriptionDetails";
 
 export const metadata: Metadata = { title: "Subscription details" };
 
-const sections: readonly PlaceholderSection[] = [
-  { title: "Plan", description: "Plan, price, billing cycle" },
-  { title: "Billing history", description: "Invoices and payments" },
-];
-
 export default function SubscriptionDetailsPage({ params }: { params: Promise<{ subscriptionId: string }> }) {
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Subscription details"
-        description={<RecordIdLabel id={params.then((p) => p.subscriptionId)} />}
-      />
-      <PlaceholderPanel frame={figmaFrames.subscriptionDetails} sections={sections} />
-    </div>
+    <Shell tab="list" title="Subscription details" description="Professional information and the associated subscription record.">
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading record…</p>}>
+        <SubscriptionDetails params={params} />
+      </Suspense>
+    </Shell>
   );
 }

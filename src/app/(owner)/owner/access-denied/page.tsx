@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { AccessDenied } from "@/components/owner/admin-access/AccessDenied";
+import { AccessHeader } from "@/components/owner/admin-access/AccessHeader";
 
-export const metadata: Metadata = { title: "Access denied" };
+export const metadata: Metadata = { title: "Access Denied" };
 
-/** Figma: "53. Access Denied" (57:12756). */
 export default function AccessDeniedPage() {
-  return <AccessDenied />;
+  return (
+    <div className="space-y-6">
+      <AccessHeader title="Access Denied" description="This page or action is restricted." />
+      <AccessDenied />
+    </div>
+  );
 }
