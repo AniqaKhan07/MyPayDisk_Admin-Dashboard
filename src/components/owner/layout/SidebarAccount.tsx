@@ -19,18 +19,18 @@ export function SidebarAccount() {
   const handleSignOut = useSignOut();
 
   return (
-    <div className="space-y-2.5 border-t border-sidebar-border px-4 pt-2 pb-4">
-      <p className="flex h-8 items-center gap-2 px-2 text-[11px] leading-[1.45] text-sidebar-muted">
+    <div className="space-y-4 px-4 pt-3 pb-6">
+      <p className="flex h-10 items-center gap-1.75 rounded-lg bg-sidebar-item px-3 text-[11px] leading-[1.45] text-sidebar-muted">
         <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
         All systems operational
       </p>
 
-      <div className="flex items-center gap-3 px-2">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-[11px] font-semibold text-primary-strong">
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-[11px] font-bold text-primary">
           {session?.name ? initialsOf(session.name) : ownerProfile.initials}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs leading-[1.45] font-medium">{session?.name ?? ownerProfile.name}</p>
+          <p className="truncate text-xs leading-[1.45] font-semibold">{session?.name ?? ownerProfile.name}</p>
           <p className="truncate text-[10px] leading-[1.45] text-sidebar-muted" title={session?.email}>
             {session?.email ?? ownerProfile.role}
           </p>

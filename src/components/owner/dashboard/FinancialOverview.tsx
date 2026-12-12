@@ -16,7 +16,7 @@ export function FinancialOverview() {
           <h2 id="financial-overview" className="text-lg leading-[1.45] font-semibold text-foreground">
             Financial overview
           </h2>
-          <p className="text-[11px] leading-[1.45] text-muted-foreground">{financialSummary}</p>
+          <p className="text-[11px] leading-[1.45] text-subtle-foreground">{financialSummary}</p>
         </div>
         <div className="pt-2.5">
           <StatusPill tone="neutral">Unavailable</StatusPill>

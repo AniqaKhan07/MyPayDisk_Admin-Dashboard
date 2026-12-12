@@ -7,7 +7,7 @@ import { ownerNav } from "@/config/owner-nav";
 
 function NavList({ activeHref }: { activeHref: string | null }) {
   return (
-    <ul className="space-y-1">
+    <ul className="space-y-[5px]">
       {ownerNav.items.map((item) => (
         <li key={item.href}>
           <SidebarNavItem item={item} active={item.href === activeHref} />
@@ -32,7 +32,7 @@ function ActiveNavList() {
 export function SidebarNav() {
   return (
     <nav aria-label={ownerNav.label}>
-      <p className="px-3 pb-1.5 text-[9px] leading-[1.45] font-semibold tracking-[0.08em] text-sidebar-muted uppercase">
+      <p className="pb-[5px] text-[10px] leading-[1.2] font-semibold text-sidebar-muted uppercase">
         {ownerNav.label}
       </p>
       <Suspense fallback={<NavList activeHref={null} />}>

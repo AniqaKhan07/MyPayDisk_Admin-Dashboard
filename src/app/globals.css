@@ -1,13 +1,21 @@
-
 @import "tailwindcss";
 
-/* Combined design tokens from both developers */
+/*
+ * Design tokens from the Figma "Owner" page (frame 67:2 "Owner Dashboard").
+ * Verified against Figma design context (67:3 navigation, 67:80 workspace, 67:81 header,
+ * 67:129 / 67:201 metric cards, 67:117 presets, 67:230 / 67:611 pills):
+ * foreground, muted-foreground, border, surface, primary, primary-soft, success, danger,
+ * card fill + shadow, canvas glows, and every sidebar colour.
+ * Inferred (no Figma usage on the Owner frames): warning / *-soft tones, sidebar hover.
+ */
 :root {
   --background: #ffffff;
   --foreground: #1f2433;
   --surface: #f5f7fa;
   --muted: #eef1f7;
   --muted-foreground: #68738a;
+  /* Figma secondary copy (snapshot line, financial description, footer). */
+  --subtle-foreground: #384259;
   --border: #e6ebf5;
   --primary: #7c3aed;
   --primary-soft: #ede9fe;
@@ -16,39 +24,55 @@
   --success-soft: #e3f5ec;
   --warning: #b45309;
   --warning-soft: #fdf1dc;
-  --danger: #dc2626;
-  --danger-soft: #fdecec;
+  /* Figma "Failed" transaction status (67:613). */
+  --danger: #d34b55;
+  --danger-soft: #fcebec;
 
-  /* Canvas */
-  --canvas-from: #e3daf2;
-  --canvas-to: #eeebf4;
+  /*
+   * Workspace canvas (67:80): white base under three violet radial glows —
+   * top-right, left-middle and bottom-right. Layer order matches Figma (first = topmost).
+   */
+  --canvas-base: #ffffff;
+  --canvas-glows:
+    radial-gradient(
+      83.3% 100% at 66.7% -40%,
+      rgb(109 40 217 / 0.35) 0%,
+      rgb(76 29 149 / 0.12) 50%,
+      rgb(15 5 32 / 0) 100%
+    ),
+    radial-gradient(
+      71.4% 62.5% at 0% 31.25%,
+      rgb(168 85 247 / 0.45) 0%,
+      rgb(124 58 237 / 0.18) 35%,
+      rgb(15 5 32 / 0) 100%
+    ),
+    radial-gradient(
+      62% 71.4% at 75% 78.6%,
+      rgb(124 58 237 / 0.55) 0%,
+      rgb(91 33 182 / 0.25) 40%,
+      rgb(15 5 32 / 0) 100%
+    );
 
-  /* Cards */
+  /* Metric / panel card fill (67:129): white → slate-50 left to right, #e6ebf5 border, hairline shadow. */
   --card-from: #ffffff;
   --card-to: #f8fafc;
-  --card-shadow: 0 1px 2px rgb(76 29 149 / 0.04), 0 8px 24px -12px rgb(76 29 149 / 0.18);
+  --card-shadow: 0 2px 6px 0 rgb(31 36 51 / 0.02);
 
-  /* Charts */
-  --chart-1: #7c3aed;
-  --chart-2: #b455f2;
-  --chart-3: #d9cdf3;
-  --chart-neutral: #9ca3af;
-  --chart-soft: #c4a8ef;
-  --chart-panel: #f6f9fd;
-  --chart-panel-border: #e4eaf4;
-
-  /* Sidebar */
-  --sidebar: #4c1d95;
-  --sidebar-from: #5b21b6;
-  --sidebar-via: #4c1d95;
-  --sidebar-to: #2e1065;
+  /* Sidebar (67:3): horizontal deep-violet gradient, #8b5cf6 right edge. */
+  --sidebar: #4a1080;
+  --sidebar-from: #2d0a6b;
+  --sidebar-via: #4a1080;
+  --sidebar-to: #3b0a6f;
+  --sidebar-edge: #8b5cf6;
   --sidebar-foreground: #ffffff;
-  --sidebar-muted: rgb(255 255 255 / 0.72);
-  --sidebar-border: rgb(255 255 255 / 0.16);
-  --sidebar-hover: rgb(255 255 255 / 0.1);
-  --sidebar-item: rgb(255 255 255 / 0.05);
-  --sidebar-active: rgb(255 255 255 / 0.15);
-  --sidebar-active-border: rgb(255 255 255 / 0.2);
+  --sidebar-muted: #ddd6fe;
+  --sidebar-border: rgb(139 92 246 / 0.35);
+  /* Inactive nav item / workspace / system-health tile fill: #4a1580 @ 85%. */
+  --sidebar-item: rgb(74 21 128 / 0.85);
+  --sidebar-hover: rgb(98 34 168 / 0.9);
+  /* Active nav pill: vertical #a855f7 → #7c3aed (also the brand symbol). */
+  --sidebar-active-from: #a855f7;
+  --sidebar-active-to: #7c3aed;
   --sidebar-active-foreground: #ffffff;
 }
 
@@ -58,6 +82,7 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
   --color-border: var(--border);
 
   --color-primary: var(--primary);
@@ -73,6 +98,7 @@
 
   --color-canvas-from: var(--canvas-from);
   --color-canvas-to: var(--canvas-to);
+  --color-canvas-base: var(--canvas-base);
   --color-card-from: var(--card-from);
   --color-card-to: var(--card-to);
   --shadow-card: var(--card-shadow);
@@ -89,13 +115,14 @@
   --color-sidebar-from: var(--sidebar-from);
   --color-sidebar-via: var(--sidebar-via);
   --color-sidebar-to: var(--sidebar-to);
+  --color-sidebar-edge: var(--sidebar-edge);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-hover: var(--sidebar-hover);
   --color-sidebar-item: var(--sidebar-item);
-  --color-sidebar-active: var(--sidebar-active);
-  --color-sidebar-active-border: var(--sidebar-active-border);
+  --color-sidebar-active-from: var(--sidebar-active-from);
+  --color-sidebar-active-to: var(--sidebar-active-to);
   --color-sidebar-active-foreground: var(--sidebar-active-foreground);
 
   --font-sans: var(--font-inter);
@@ -104,17 +131,30 @@
 
 @utility bg-canvas {
   background:
-    radial-gradient(60rem 28rem at 0% 100%, rgb(216 180 254 / 0.55), transparent 70%),
-    radial-gradient(50rem 24rem at 100% 0%, rgb(233 213 255 / 0.6), transparent 70%),
+    radial-gradient(
+      60rem 28rem at 0% 100%,
+      rgb(216 180 254 / 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 24rem at 100% 0%,
+      rgb(233 213 255 / 0.6),
+      transparent 70%
+    ),
     var(--background);
-}
+  /* Owner workspace backdrop: Figma 67:80 radial glows over white. */
+  @utility bg-owner-canvas {
+    background-color: var(--canvas-base);
+    background-image: var(--canvas-glows);
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-}
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 }

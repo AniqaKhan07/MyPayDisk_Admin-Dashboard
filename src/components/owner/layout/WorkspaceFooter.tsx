@@ -35,7 +35,7 @@ export function WorkspaceFooter() {
 }
 
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-2 px-8 pt-1 pb-6 text-[10px] leading-[1.45] text-muted-foreground">
+    <footer className="flex flex-wrap items-center justify-between gap-2 px-8 pt-1 pb-6 text-[10px] leading-[1.45] text-subtle-foreground">
       <p>© 2026 {BRAND_NAME} · Owner-only workspace · All amounts in USD</p>
       <p className="flex items-center gap-1">
         <button type="button" onClick={() => setDialog("privacy")} className={linkClass}>

@@ -44,7 +44,7 @@ export function DashboardHeading() {
         <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">
           Business performance &amp; financial position
         </h1>
-        <p className="mt-1.5 text-xs leading-[1.45] text-muted-foreground">
+        <p className="mt-1.5 text-xs leading-[1.45] text-subtle-foreground">
           Snapshot: {label} · Last updated Oct 11, 2026 at 10:45 AM · America/New_York
         </p>
       </div>
@@ -57,7 +57,7 @@ export function DashboardHeading() {
               aria-haspopup="dialog"
               aria-expanded={pickerOpen}
               onClick={() => setPickerOpen((open) => !open)}
-              className="flex h-10 items-center gap-2 rounded-lg border border-white/80 bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card hover:border-primary/40"
+              className="flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card hover:border-primary/40"
             >
               {label}
               <ChevronsUpDown className="size-3.5 text-foreground" aria-hidden />
@@ -81,7 +81,7 @@ export function DashboardHeading() {
           <button
             type="button"
             onClick={exportReport}
-            className="flex h-10 items-center gap-2 rounded-lg border border-white/80 bg-background px-4 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card hover:border-primary/40 hover:text-primary-strong"
+            className="flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-4 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card hover:border-primary/40 hover:text-primary-strong"
           >
             <Download className="size-4" aria-hidden />
             Export report

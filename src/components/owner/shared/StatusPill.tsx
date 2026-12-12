@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 /**
  * Dot + label chip used across the Owner screens.
- * "positive" and "primary" match Figma 67:128 exactly; "neutral" follows the Figma prototype;
- * the other tones are inferred.
+ * Figma-verified: "positive" + "primary" (67:136 / 67:208, #ede9fe fill), "neutral" (67:230,
+ * #f5f7fa fill, #68738a text + dot) and the danger text/dot #d34b55 (67:611). Other tones are inferred.
  */
 export type PillTone = "positive" | "primary" | "lavender" | "success" | "warning" | "danger" | "info" | "neutral";
 
@@ -17,7 +17,7 @@ const toneClasses: Record<PillTone, { pill: string; dot: string }> = {
   danger: { pill: "bg-danger-soft text-danger", dot: "bg-danger" },
   /** Calendar "Rescheduled" (inferred: Figma styles were rate-limited). */
   info: { pill: "bg-[#e0f2fe] text-[#075985]", dot: "bg-[#0284c7]" },
-  neutral: { pill: "bg-surface text-[#4b5468] ring-1 ring-border", dot: "bg-[#8a93a6]" },
+  neutral: { pill: "bg-surface text-muted-foreground", dot: "bg-muted-foreground" },
 };
 
 interface StatusPillProps {

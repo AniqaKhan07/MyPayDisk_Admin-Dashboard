@@ -30,8 +30,8 @@ export function DatePresets() {
               onClick={() => (isCustom ? setCustomOpen((open) => !open) : (selectPreset(preset), close()))}
               className={`rounded-full border px-2.5 py-1.5 text-[11px] leading-[1.45] whitespace-nowrap transition-colors ${
                 active
-                  ? "border-primary-soft bg-primary-soft font-semibold text-primary-strong"
-                  : "border-border bg-background font-medium text-muted-foreground shadow-xs hover:border-primary/30 hover:bg-primary-soft/40 hover:text-primary-strong"
+                  ? "border-primary-soft bg-primary-soft font-semibold text-primary"
+                  : "border-border bg-background font-medium text-muted-foreground hover:border-primary/30 hover:bg-primary-soft/40 hover:text-primary"
               }`}
             >
               {preset}

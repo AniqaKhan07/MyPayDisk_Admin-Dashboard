@@ -21,9 +21,9 @@ export function WorkspaceMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-12 w-full items-center gap-2 rounded-[10px] border border-sidebar-border bg-white/10 px-2.5 text-left transition-colors hover:bg-white/15"
+        className="flex h-[52px] w-full items-center gap-2 rounded-lg bg-sidebar-item px-2.5 text-left transition-colors hover:bg-sidebar-hover"
       >
-        <Building2 className="size-4 shrink-0 text-sidebar-muted" aria-hidden />
+        <Building2 className="size-4 shrink-0" aria-hidden />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-xs leading-[1.45] font-semibold">{ownerWorkspace.name}</span>
           <span className="block truncate text-[10px] leading-[1.45] text-sidebar-muted">{ownerWorkspace.scope}</span>
