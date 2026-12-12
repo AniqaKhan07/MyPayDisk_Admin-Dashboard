@@ -142,19 +142,20 @@
       transparent 70%
     ),
     var(--background);
-  /* Owner workspace backdrop: Figma 67:80 radial glows over white. */
-  @utility bg-owner-canvas {
-    background-color: var(--canvas-base);
-    background-image: var(--canvas-glows);
-  }
+}
 
-  body {
-    background: var(--background);
-    color: var(--foreground);
-  }
+/* Owner workspace backdrop: Figma 67:80 radial glows over white. */
+@utility bg-owner-canvas {
+  background-color: var(--canvas-base);
+  background-image: var(--canvas-glows);
+}
 
-  :focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
