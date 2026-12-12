@@ -194,7 +194,7 @@ export function ClientsDirectory() {
                         if ((event.target as HTMLElement).closest("a,button")) return;
                         router.push(href);
                       }}
-                      className="h-16 cursor-pointer border-b border-border/60 transition last:border-0 hover:bg-primary-soft/30"
+                      className="h-16 cursor-pointer border-b border-border transition last:border-0 hover:bg-primary-soft/30"
                     >
                       <td className="pl-5">
                         <div className="flex items-center gap-3">

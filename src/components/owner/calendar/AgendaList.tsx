@@ -23,7 +23,7 @@ export function AgendaList({ events, selectedId, onSelect }: AgendaListProps) {
     <div className="divide-y divide-border/80">
       {[...byDay].map(([date, dayEvents]) => (
         <section key={date} aria-label={formatLongDate(date)}>
-          <h3 className="flex items-center gap-2 bg-surface/70 px-5 py-2 text-[11px] leading-[1.45] font-semibold text-muted-foreground">
+          <h3 className="flex items-center gap-2 bg-surface px-5 py-2 text-[11px] leading-[1.45] font-semibold text-muted-foreground">
             {formatLongDate(date)}
             {date === CALENDAR_TODAY && <span className="rounded bg-primary px-1.5 py-px text-[9px] text-white">Today</span>}
             <span className="ml-auto font-medium">{dayEvents.length} scheduled</span>

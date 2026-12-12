@@ -325,7 +325,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
         </button>
       </div>
 
-      <dl className="space-y-2 rounded-xl bg-surface/70 p-4 text-[12px] leading-[1.45]">
+      <dl className="space-y-2 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
         {[
           ["Professional", `${record.name} · ${record.id}`],
           ["Status change", `${result.from} → ${result.to}`],
@@ -345,7 +345,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
           Booking history, payments, the {record.plan} subscription and connected integrations are unchanged.
         </p>
       </div>
-      <div className="rounded-xl border border-border/80 p-4">
+      <div className="rounded-xl border border-border p-4">
         <p className="text-[12px] font-semibold text-foreground">Next steps</p>
         <p className="mt-0.5 text-[11px] leading-[1.45] text-muted-foreground">
           {restrictive

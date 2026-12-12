@@ -59,7 +59,7 @@ export function ClientIntakeTab() {
               { label: "Access request", value: requested ? <StatusPill tone="warning">Pending</StatusPill> : "None" },
             ]}
           />
-          <p className="mt-auto flex items-start gap-2 border-t border-border/80 px-5 py-3 text-[11px] leading-[1.45] text-muted-foreground">
+          <p className="mt-auto flex items-start gap-2 border-t border-border px-5 py-3 text-[11px] leading-[1.45] text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
             Permission boundary: owners can see form status and dates, never the answers, unless a professional shares them.
           </p>
@@ -69,7 +69,7 @@ export function ClientIntakeTab() {
       <Panel title="How intake access works">
         <ol className="grid gap-4 p-5 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="rounded-xl bg-surface/70 p-4 ring-1 ring-border/70">
+            <li key={step.title} className="rounded-xl bg-surface p-4 ring-1 ring-border/70">
               <span className="flex size-7 items-center justify-center rounded-full bg-primary text-[12px] font-semibold text-white">{index + 1}</span>
               <p className="mt-3 text-[13px] font-semibold text-foreground">{step.title}</p>
               <p className="mt-1 text-[11px] leading-[1.45] text-muted-foreground">{step.detail}</p>

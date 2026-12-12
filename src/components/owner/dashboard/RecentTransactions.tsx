@@ -11,7 +11,7 @@ import { StatusPill, type PillTone } from "@/components/owner/shared/StatusPill"
 
 const statusTone: Record<TransactionStatus, PillTone> = {
   Paid: "success",
-  Pending: "warning",
+  Pending: "neutral",
   Refunded: "primary",
   Failed: "danger",
 };

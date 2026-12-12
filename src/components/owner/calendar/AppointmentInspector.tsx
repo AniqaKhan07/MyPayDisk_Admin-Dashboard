@@ -114,7 +114,7 @@ function SelectedEvent({
         </p>
       </div>
 
-      <div className="space-y-2 border-y border-border/80 py-4 text-[11px] leading-[1.45] text-foreground">
+      <div className="space-y-2 border-y border-border py-4 text-[11px] leading-[1.45] text-foreground">
         <p className="flex items-center gap-2">
           <CalendarDays className="size-[15px] text-muted-foreground" aria-hidden />
           {formatLongDate(event.date)}

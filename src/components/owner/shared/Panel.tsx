@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** White → slate-50 gradient card, #e6ebf5 border, hairline shadow (Figma 67:129 / 67:297). */
+/**
+ * White → slate-50 gradient card, #e6ebf5 border, 12px radius, hairline shadow
+ * (Figma 67:129, 57:718, 57:6960 — shared by every Owner section from Dashboard to Payments).
+ */
 export const cardClassName =
-  "rounded-2xl border border-border bg-linear-to-r from-card-from to-card-to shadow-card";
+  "rounded-xl border border-border bg-linear-to-r from-card-from to-card-to shadow-card";
 
 interface PanelProps {
   title: string;

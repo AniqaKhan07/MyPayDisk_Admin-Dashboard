@@ -120,7 +120,7 @@ export function BookingOverviewTab() {
             <div className="mt-4">
               <ArrowLink href={transactionLink(view)}>Transaction Details · {view.chargeId}</ArrowLink>
             </div>
-            <div className="my-5 border-t border-border/80" />
+            <div className="my-5 border-t border-border" />
             <InfoGrid
               rows={[
                 { label: "Refunded amount", value: usd(refunded) },

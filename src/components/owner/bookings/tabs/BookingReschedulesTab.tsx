@@ -14,7 +14,7 @@ import { formatUsd } from "@/lib/currency";
 
 function SlotPanel({ label, slot, location, current }: { label: string; slot: BookingSlot; location: string; current?: boolean }) {
   return (
-    <div className={`flex-1 rounded-xl p-5 ${current ? "bg-primary-soft/80 ring-1 ring-primary/20" : "bg-surface/80"}`}>
+    <div className={`flex-1 rounded-xl p-5 ${current ? "bg-primary-soft/80 ring-1 ring-primary/20" : "bg-surface"}`}>
       <div className="flex items-center justify-between gap-2">
         <p className={`text-[13px] leading-[1.45] ${current ? "font-semibold text-primary" : "text-[#4b5468]"}`}>{label}</p>
         {current && <StatusPill tone="primary">Current</StatusPill>}

@@ -27,7 +27,7 @@ export function MonthGrid({ anchor, events, selectedId, onSelect, onPickDay }: M
 
   return (
     <div>
-      <div className="grid grid-cols-7 border-b border-border/80">
+      <div className="grid grid-cols-7 border-b border-border">
         {weekdayNames.map((name) => (
           <div key={name} className="py-2.5 text-center text-[9px] leading-[1.45] font-semibold tracking-wider text-muted-foreground uppercase">
             {name}
@@ -42,8 +42,8 @@ export function MonthGrid({ anchor, events, selectedId, onSelect, onPickDay }: M
           return (
             <div
               key={date}
-              className={`min-h-[118px] border-r border-b border-border/80 p-1.5 [&:nth-child(7n)]:border-r-0 ${
-                inMonth ? "" : "bg-surface/60"
+              className={`min-h-[118px] border-r border-b border-border p-1.5 [&:nth-child(7n)]:border-r-0 ${
+                inMonth ? "" : "bg-surface"
               } ${date === CALENDAR_TODAY ? "bg-primary-soft/30" : ""}`}
             >
               <button

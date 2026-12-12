@@ -77,7 +77,7 @@ export function ClientBookingsTab() {
                 {rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((event) => {
                   const pay = payment(event.id);
                   return (
-                    <tr key={event.id} className="h-16 border-b border-border/60 last:border-0 hover:bg-primary-soft/30">
+                    <tr key={event.id} className="h-16 border-b border-border last:border-0 hover:bg-primary-soft/30">
                       <td className="pl-5">
                         <Link href={`/owner/bookings/${event.id}`} className="text-[13px] font-semibold text-primary hover:underline">
                           {event.id}

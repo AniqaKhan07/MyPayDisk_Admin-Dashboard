@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { Suspense, useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
 import { InfoDialog } from "@/components/owner/shared/InfoDialog";
 import { BRAND_NAME } from "@/config/owner-nav";
@@ -26,13 +26,26 @@ const REPORT_PAGES = [
  * open an in-place dialog instead of linking to a route that would 404.
  */
 export function WorkspaceFooter() {
+  return (
+    <Suspense fallback={null}>
+      <RoutedFooter />
+    </Suspense>
+  );
+}
+
+/**
+ * Pathname is unknown while prerendering dynamic detail routes (Cache Components), so it is read
+ * inside Suspense — same pattern as SidebarNav — instead of blocking the whole layout.
+ */
+function RoutedFooter() {
   const pathname = usePathname();
+  if (!pathname || REPORT_PAGES.some((path) => pathname.startsWith(path))) return null;
+  return <FooterContent />;
+}
+
+function FooterContent() {
   const [dialog, setDialog] = useState<FooterDialog>(null);
   const close = useCallback(() => setDialog(null), []);
-
-  if (!pathname || REPORT_PAGES.some((path) => pathname.startsWith(path))) {
-  return null;
-}
 
   return (
     <footer className="flex flex-wrap items-center justify-between gap-2 px-8 pt-1 pb-6 text-[10px] leading-[1.45] text-subtle-foreground">

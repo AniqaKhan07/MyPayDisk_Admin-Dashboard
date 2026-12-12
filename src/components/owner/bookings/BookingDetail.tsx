@@ -405,7 +405,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
           <X className="size-4" aria-hidden />
         </button>
       </div>
-      <dl className="space-y-2 rounded-xl bg-surface/70 p-4 text-[12px] leading-[1.45]">
+      <dl className="space-y-2 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
         {result.rows.map(([label, text]) => (
           <div key={label} className="flex gap-4">
             <dt className="w-[140px] shrink-0 text-muted-foreground">{label}</dt>

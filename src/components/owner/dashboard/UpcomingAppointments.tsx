@@ -10,7 +10,7 @@ import { StatusPill, type PillTone } from "@/components/owner/shared/StatusPill"
 
 const statusTone: Record<BookingStatus, PillTone> = {
   Confirmed: "lavender",
-  Pending: "warning",
+  Pending: "neutral",
 };
 
 /** Column template from Figma 67:480: 72 / 132 / 179 / 179 / 113 + 13px action. */

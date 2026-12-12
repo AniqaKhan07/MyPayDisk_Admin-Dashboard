@@ -23,7 +23,7 @@ function Reconciliation({ rows, links }: { rows: readonly { label: string; value
           </div>
         ))}
       </dl>
-      <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border/80 pt-4">{links}</div>
+      <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border pt-4">{links}</div>
     </InfoCard>
   );
 }

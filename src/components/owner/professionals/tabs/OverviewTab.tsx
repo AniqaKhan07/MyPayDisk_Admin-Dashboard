@@ -46,7 +46,7 @@ export function OverviewTab() {
               { label: "Timezone", value: record.timezone },
             ]}
           />
-          <div className="flex items-center justify-between gap-4 border-t border-border/70 px-5 py-3">
+          <div className="flex items-center justify-between gap-4 border-t border-border px-5 py-3">
             <div className="min-w-0 text-[12px] leading-[1.45]">
               <p className="text-muted-foreground">Email &amp; phone</p>
               <p className="truncate font-medium text-foreground">
@@ -118,7 +118,7 @@ export function OverviewTab() {
               </li>
             ))}
           </ul>
-          <p className="border-t border-border/70 px-5 py-3 text-[10px] leading-[1.45] text-muted-foreground">
+          <p className="border-t border-border px-5 py-3 text-[10px] leading-[1.45] text-muted-foreground">
             Last change {formatDateTime(record.activity[0]?.at ?? record.lastActiveAt)} ET · {record.activity.length} events logged
           </p>
         </Panel>

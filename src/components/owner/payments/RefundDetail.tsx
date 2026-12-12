@@ -141,7 +141,7 @@ export function RefundDetail() {
                 ],
               ]}
             />
-            <p className="border-t border-border/80 pt-[18px] text-[12px] leading-[1.45] text-muted-foreground">
+            <p className="border-t border-border pt-[18px] text-[12px] leading-[1.45] text-muted-foreground">
               Processor status: succeeded. No failure or rejection was reported. Bank posting times may vary after processor completion.
             </p>
           </SectionCard>
@@ -163,7 +163,7 @@ export function RefundDetail() {
                 ],
               ]}
             />
-            <div className="space-y-1.5 border-t border-border/80 pt-[18px]">
+            <div className="space-y-1.5 border-t border-border pt-[18px]">
               <p className="text-[12px] leading-[1.45] text-muted-foreground">Reason</p>
               <p className="text-[13px] leading-[1.45] font-medium text-foreground">{refund.category}</p>
               <p className="text-[12px] leading-[1.45] break-words text-muted-foreground">{refund.reason}</p>
@@ -186,7 +186,7 @@ export function RefundDetail() {
             <SectionCard title="Owner notes" aside={`${notes.length} note${notes.length === 1 ? "" : "s"}`}>
               <ul className="space-y-3">
                 {[...notes].reverse().map((note) => (
-                  <li key={note.at} className="rounded-xl bg-surface/70 px-4 py-3">
+                  <li key={note.at} className="rounded-xl bg-surface px-4 py-3">
                     <p className="flex flex-wrap justify-between gap-2 text-[12px] leading-[1.45] font-semibold text-foreground">
                       {note.actor}
                       <time dateTime={note.at} className="font-normal text-muted-foreground">
@@ -223,7 +223,7 @@ export function RefundDetail() {
 
           <SectionCard title="Refund status history" aside="ET">
             <Timeline items={refundHistory(refund)} />
-            <div className="flex items-center justify-between gap-3 border-t border-border/80 pt-[18px]">
+            <div className="flex items-center justify-between gap-3 border-t border-border pt-[18px]">
               <p className="text-[11px] leading-[1.45] text-primary">Latest processor status</p>
               <StatusPill tone="primary">Succeeded</StatusPill>
             </div>

@@ -9,7 +9,7 @@ import { isIsoDate, type IsoDate } from "@/lib/date-range";
 import { useDismiss } from "@/lib/use-dismiss";
 
 const actionClass =
-  "flex h-10 items-center gap-2 rounded-lg border border-white/80 bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card transition hover:border-primary/40 hover:text-primary-strong";
+  "flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card transition hover:border-primary/40 hover:text-primary-strong";
 
 interface NavigationProps {
   view: CalendarView;
@@ -105,15 +105,17 @@ export function CalendarNavigation({ view, anchor, onToday, onStep, onJump, onVi
         </div>
       </div>
 
-      <div role="group" aria-label="Calendar view" className="flex rounded-xl border border-white/80 bg-background/70 p-1 shadow-card">
+      <div role="group" aria-label="Calendar view" className="flex gap-0.5 rounded-lg bg-divider p-1">
         {calendarViews.map((option) => (
           <button
             key={option}
             type="button"
             aria-pressed={view === option}
             onClick={() => onView(option)}
-            className={`h-[30px] rounded-lg px-4 text-[11px] leading-[1.45] font-semibold transition ${
-              view === option ? "bg-primary-soft text-primary-strong" : "text-muted-foreground hover:text-foreground"
+            className={`h-[30px] rounded-[5px] px-4 text-[11px] leading-[1.45] transition ${
+              view === option
+                ? "bg-linear-to-r from-card-from to-card-to font-semibold text-primary"
+                : "font-normal text-muted-foreground hover:text-foreground"
             }`}
           >
             {option}
@@ -155,7 +157,7 @@ export function CalendarFilterBar({ filters, active, onChange, onReset }: Filter
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           placeholder="Search ID, client, service…"
-          className="h-10 w-56 rounded-lg border border-white/80 bg-background pr-3 pl-8 text-[12px] text-foreground shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="h-10 w-56 rounded-lg border border-border bg-background pr-3 pl-8 text-[12px] text-foreground shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </label>
       {active && (
@@ -204,7 +206,7 @@ function FilterSelect({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={`h-10 appearance-none rounded-lg border bg-background pr-9 pl-3.5 text-[13px] leading-[1.45] font-semibold shadow-card outline-none transition focus:ring-2 focus:ring-primary/20 ${
-          isActive ? "border-primary/40 text-primary-strong" : "border-white/80 text-foreground hover:border-primary/40"
+          isActive ? "border-primary/40 text-primary-strong" : "border-border text-foreground hover:border-primary/40"
         }`}
       >
         <option value={ALL}>{allLabel}</option>

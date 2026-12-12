@@ -44,7 +44,7 @@ export function RefundStateCell({ tx }: { tx: TransactionView }) {
 export function SectionCard({ title, aside, children, className = "" }: { title: string; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`overflow-hidden ${cardClassName} ${className}`}>
-      <div className="flex min-h-[56px] items-center justify-between gap-3 border-b border-border/80 px-[22px] py-3.5">
+      <div className="flex min-h-[56px] items-center justify-between gap-3 border-b border-border px-[22px] py-3.5">
         <h2 className="text-[15px] leading-[1.45] font-semibold text-foreground">{title}</h2>
         {aside && <div className="text-[12px] leading-[1.45] text-muted-foreground">{aside}</div>}
       </div>
@@ -98,7 +98,7 @@ export function AmountRows({ rows, total, note }: { rows: readonly { label: stri
           <span className="text-[13px] font-medium text-foreground tabular-nums">{row.value}</span>
         </div>
       ))}
-      <div className="flex items-center justify-between gap-4 border-t border-border/80 pt-[18px] font-semibold text-foreground">
+      <div className="flex items-center justify-between gap-4 border-t border-border pt-[18px] font-semibold text-foreground">
         <span className="text-[12px] leading-[1.45]">{total.label}</span>
         <span className="text-[18px] leading-[1.3] tabular-nums">{total.value}</span>
       </div>

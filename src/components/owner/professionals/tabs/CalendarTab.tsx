@@ -64,14 +64,14 @@ export function CalendarTab() {
           </button>
           <h2 className="text-[19px] leading-[1.45] font-semibold text-foreground">{rangeLabel(view, anchor)}</h2>
         </div>
-        <div role="group" aria-label="Calendar view" className="flex rounded-xl border border-white/80 bg-background/70 p-1 shadow-card">
+        <div role="group" aria-label="Calendar view" className="flex gap-0.5 rounded-lg bg-divider p-1">
           {calendarViews.map((option) => (
             <button
               key={option}
               type="button"
               aria-pressed={view === option}
               onClick={() => setView(option)}
-              className={`h-[30px] rounded-lg px-4 text-[11px] font-semibold transition ${view === option ? "bg-primary-soft text-primary-strong" : "text-muted-foreground hover:text-foreground"}`}
+              className={`h-[30px] rounded-[5px] px-4 text-[11px] transition ${view === option ? "bg-linear-to-r from-card-from to-card-to font-semibold text-primary" : "font-normal text-muted-foreground hover:text-foreground"}`}
             >
               {option}
             </button>
@@ -110,7 +110,7 @@ export function CalendarTab() {
               }
             />
           )}
-          <div className="flex h-[43px] items-center justify-between border-t border-border/80 px-5 text-[10px] text-muted-foreground">
+          <div className="flex h-[43px] items-center justify-between border-t border-border px-5 text-[10px] text-muted-foreground">
             <span>Read-only view · schedule, reschedule or cancel from the Platform Calendar</span>
             <Link href="/owner/calendar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
               Open platform calendar
@@ -131,7 +131,7 @@ export function CalendarTab() {
                   <p className="text-[20px] leading-[1.45] font-semibold text-foreground">{selected.kind === "block" ? selected.note : selected.service}</p>
                   <p className="text-[12px] text-muted-foreground">{selected.kind === "block" ? "Unavailable for bookings" : selected.mode}</p>
                 </div>
-                <div className="space-y-2 border-y border-border/80 py-3 text-[12px]">
+                <div className="space-y-2 border-y border-border py-3 text-[12px]">
                   <p className="flex items-center gap-2">
                     <CalendarDays className="size-4 text-muted-foreground" aria-hidden />
                     {formatLongDate(selected.date)}
@@ -143,7 +143,7 @@ export function CalendarTab() {
                 </div>
                 {selected.client && (
                   <p className="text-[12px]">
-                    <span className="block text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">Client</span>
+                    <span className="block text-[10px] font-medium text-muted-foreground uppercase">Client</span>
                     <Link href={clientHref(selected.client)} className="font-semibold text-foreground hover:text-primary">
                       {selected.client}
                     </Link>

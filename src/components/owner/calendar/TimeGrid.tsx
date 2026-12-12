@@ -53,7 +53,7 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
 
   return (
     <div className="relative">
-      <div className="grid border-b border-border/80" style={{ gridTemplateColumns: columns }}>
+      <div className="grid border-b border-border" style={{ gridTemplateColumns: columns }}>
         <div className="flex h-[58px] items-end justify-center pb-2 text-[10px] leading-[1.2] font-medium text-muted-foreground">
           {CALENDAR_TIMEZONE_SHORT}
         </div>
@@ -66,7 +66,7 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
               type="button"
               onClick={() => onPickDay(date)}
               aria-label={`Open ${date} in day view`}
-              className={`flex h-[58px] flex-col items-center justify-center gap-0.5 border-l border-border/80 transition hover:bg-primary-soft/50 ${
+              className={`flex h-[58px] flex-col items-center justify-center gap-0.5 border-l border-border transition hover:bg-primary-soft/50 ${
                 isFocus && !roomy ? "bg-primary-soft/60" : ""
               }`}
             >
@@ -103,7 +103,7 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
               key={date}
               onClick={handleSlotClick(date)}
               title={onCreateAt ? "Click an empty slot to schedule" : undefined}
-              className={`relative border-l ${onCreateAt ? "cursor-cell" : ""} border-border/80 ${date === CALENDAR_TODAY ? "bg-primary-soft/25" : ""}`}
+              className={`relative border-l ${onCreateAt ? "cursor-cell" : ""} border-border ${date === CALENDAR_TODAY ? "bg-primary-soft/25" : ""}`}
               style={{
                 backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${HOUR_HEIGHT - 1}px, var(--border) ${HOUR_HEIGHT - 1}px, var(--border) ${HOUR_HEIGHT}px)`,
               }}

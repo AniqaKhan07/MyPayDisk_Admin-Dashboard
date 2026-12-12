@@ -42,7 +42,7 @@ export function ClientReschedulesTab() {
       </div>
 
       <Panel title="Change history" aside={{ label: `${rows.length} of ${all.length} changes` }}>
-        <div className="border-b border-border/80 px-5 py-3">
+        <div className="border-b border-border px-5 py-3">
           <SearchInput
             label="Search changes"
             value={filters.reschedulesQuery}
@@ -73,7 +73,7 @@ export function ClientReschedulesTab() {
               />
               <tbody>
                 {rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((row) => (
-                  <tr key={row.bookingId} className="h-[72px] border-b border-border/60 last:border-0 hover:bg-primary-soft/30">
+                  <tr key={row.bookingId} className="h-[72px] border-b border-border last:border-0 hover:bg-primary-soft/30">
                     <td className="pl-5">
                       <Link href={`/owner/bookings/${row.bookingId}`} className="text-[13px] font-semibold text-primary hover:underline">
                         {row.bookingId}

@@ -92,7 +92,7 @@ export function ClientActivityTab() {
           </ol>
         )}
         {rows.length > 0 && <Pagination page={current} pageSize={PAGE_SIZE} total={rows.length} noun="events" onPage={setPage} />}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-3">
           <p className="text-[11px] text-muted-foreground">Owner actions and notes are kept permanently · times in ET</p>
           <button type="button" onClick={exportCsv} className={actionClass}>
             <Download className="size-4" aria-hidden />

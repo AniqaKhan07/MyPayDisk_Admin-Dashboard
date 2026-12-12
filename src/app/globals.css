@@ -17,6 +17,8 @@
   /* Figma secondary copy (snapshot line, financial description, footer). */
   --subtle-foreground: #384259;
   --border: #e6ebf5;
+  /* Figma hour dividers, view-switcher track and cancelled appointment fill (57:676, 57:762, 57:800). */
+  --divider: #e4e9f2;
   --primary: #7c3aed;
   --primary-soft: #ede9fe;
   --primary-strong: #6d28d9;
@@ -53,6 +55,22 @@
       rgb(15 5 32 / 0) 100%
     );
 
+  /*
+   * Flat lavender wash used by the Analytics report shell (bg-canvas-from) and the auth screens.
+   * Restored here: the theme maps --color-canvas-from/to to these, and they were missing.
+   */
+  --canvas-from: #e3daf2;
+  --canvas-to: #eeebf4;
+
+  /* Analytics chart palette (consumed via bg-chart-* / var(--chart-*) in the Analytics section). */
+  --chart-1: #7c3aed;
+  --chart-2: #b455f2;
+  --chart-3: #d9cdf3;
+  --chart-neutral: #9ca3af;
+  --chart-soft: #c4a8ef;
+  --chart-panel: #f6f9fd;
+  --chart-panel-border: #e4eaf4;
+
   /* Metric / panel card fill (67:129): white → slate-50 left to right, #e6ebf5 border, hairline shadow. */
   --card-from: #ffffff;
   --card-to: #f8fafc;
@@ -84,6 +102,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-subtle-foreground: var(--subtle-foreground);
   --color-border: var(--border);
+  --color-divider: var(--divider);
 
   --color-primary: var(--primary);
   --color-primary-soft: var(--primary-soft);

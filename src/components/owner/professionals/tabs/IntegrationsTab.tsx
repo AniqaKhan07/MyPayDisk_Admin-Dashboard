@@ -56,7 +56,7 @@ export function IntegrationsTab() {
                   </div>
                   <p className="text-[12px] font-medium text-foreground">{item.connected ? item.account : "No account linked"}</p>
                   <p className="text-[12px] leading-[1.45] text-muted-foreground">{meta[item.provider].purpose}</p>
-                  <dl className="grid grid-cols-2 gap-3 rounded-xl bg-surface/70 p-3 text-[12px]">
+                  <dl className="grid grid-cols-2 gap-3 rounded-xl bg-surface p-3 text-[12px]">
                     <div>
                       <dt className="text-[10px] text-muted-foreground">Connected on</dt>
                       <dd className="font-medium text-foreground">{item.connectedAt ? formatDate(item.connectedAt) : "—"}</dd>
@@ -95,7 +95,7 @@ export function IntegrationsTab() {
         </section>
       ))}
 
-      <p className="rounded-xl border border-border/80 bg-background/60 px-4 py-3.5 text-[11px] leading-[1.45] text-muted-foreground">
+      <p className="rounded-xl border border-border bg-background/60 px-4 py-3.5 text-[11px] leading-[1.45] text-muted-foreground">
         Disconnecting stops new meeting links or calendar checks immediately. Existing bookings keep their links. The professional is emailed
         and can reconnect from their own settings.
       </p>

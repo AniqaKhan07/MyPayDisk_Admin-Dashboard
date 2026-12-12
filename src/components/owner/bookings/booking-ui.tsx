@@ -26,7 +26,7 @@ import { StatusPill, type PillTone } from "@/components/owner/shared/StatusPill"
 
 export const bookingStatusTone: Record<BookingStatus, PillTone> = {
   Confirmed: "lavender",
-  Pending: "warning",
+  Pending: "neutral",
   Rescheduled: "info",
   Completed: "success",
   Cancelled: "neutral",

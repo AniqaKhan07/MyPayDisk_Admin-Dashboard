@@ -337,7 +337,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
           <X className="size-4" aria-hidden />
         </button>
       </div>
-      <dl className="space-y-2 rounded-xl bg-surface/70 p-4 text-[12px] leading-[1.45]">
+      <dl className="space-y-2 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
         {[
           ["Client", `${record.name} · ${record.id}`],
           ["Status change", `${result.from} → ${result.to}`],

@@ -22,7 +22,7 @@ type Errors = Partial<Record<"amount" | "category" | "reason" | "acknowledge" | 
 
 function Summary({ rows }: { rows: readonly [string, string][] }) {
   return (
-    <dl className="space-y-2 rounded-xl bg-surface/70 p-4 text-[12px] leading-[1.45]">
+    <dl className="space-y-2 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
       {rows.map(([label, text]) => (
         <div key={label} className="flex gap-4">
           <dt className="w-[130px] shrink-0 text-muted-foreground">{label}</dt>

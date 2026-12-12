@@ -82,7 +82,7 @@ export function ClientOverviewTab() {
                   {upcoming.map((event) => {
                     const payment = paymentFor(event.id);
                     return (
-                      <tr key={event.id} className="h-16 border-b border-border/60 last:border-0 hover:bg-primary-soft/30">
+                      <tr key={event.id} className="h-16 border-b border-border last:border-0 hover:bg-primary-soft/30">
                         <td className="pl-5">
                           <Link href={`/owner/bookings/${event.id}`} className="text-[13px] font-semibold text-foreground hover:text-primary">
                             {event.service}
@@ -103,7 +103,7 @@ export function ClientOverviewTab() {
               </table>
             </div>
           )}
-          <p className="mt-auto flex items-center gap-2 border-t border-border/80 px-5 py-3 text-[11px] text-muted-foreground">
+          <p className="mt-auto flex items-center gap-2 border-t border-border px-5 py-3 text-[11px] text-muted-foreground">
             <CalendarCheck className="size-3.5 text-primary" aria-hidden />
             {stats.totalBookings} bookings in total · {record.pastBookings} before Oct 2026 · times shown in ET
           </p>

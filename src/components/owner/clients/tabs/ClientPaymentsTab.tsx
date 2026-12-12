@@ -81,7 +81,7 @@ export function ClientPaymentsTab() {
       )}
 
       <Panel title="Transactions" aside={{ label: `${rows.length} of ${stats.payments.length} transactions` }}>
-        <div className="border-b border-border/80 px-5 py-3">
+        <div className="border-b border-border px-5 py-3">
           <SearchInput
             label="Search payments"
             value={filters.paymentsQuery}
@@ -103,7 +103,7 @@ export function ClientPaymentsTab() {
               <TableHead columns={[{ label: "Transaction ID" }, { label: "Date" }, { label: "Amount" }, { label: "Method" }, { label: "Booking" }, { label: "Status" }]} />
               <tbody>
                 {rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((row) => (
-                  <tr key={`${row.id}-${row.bookingId}`} className="h-16 border-b border-border/60 last:border-0 hover:bg-primary-soft/30">
+                  <tr key={`${row.id}-${row.bookingId}`} className="h-16 border-b border-border last:border-0 hover:bg-primary-soft/30">
                     <td className="pl-5">
                       {row.status === "Pending" ? (
                         <span className="text-[13px] font-semibold text-muted-foreground">Not charged yet</span>

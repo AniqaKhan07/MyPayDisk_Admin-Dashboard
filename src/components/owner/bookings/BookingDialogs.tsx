@@ -81,7 +81,7 @@ function SlotFields({
 }
 
 const Summary = ({ rows }: { rows: readonly [string, string][] }) => (
-  <dl className="space-y-1.5 rounded-xl bg-surface/80 p-4 text-[12px] leading-[1.45]">
+  <dl className="space-y-1.5 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
     {rows.map(([label, value]) => (
       <div key={label} className="flex gap-4">
         <dt className="w-[130px] shrink-0 text-muted-foreground">{label}</dt>
@@ -289,7 +289,7 @@ export function RescheduleDialog({
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface/80 p-4 text-[12px] leading-[1.45]">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
         <div>
           <p className="text-muted-foreground">Current schedule</p>
           <p className="font-semibold text-foreground">{formatSlot(event)}</p>

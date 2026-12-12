@@ -190,7 +190,7 @@ export function ProfessionalsDirectory() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[960px] text-left">
               <thead>
-                <tr className="h-[38px] border-b border-border/80 bg-surface/60 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+                <tr className="h-[38px] border-b border-border bg-surface text-[10px] font-medium text-muted-foreground uppercase">
                   <th className="w-[285px] pl-5 font-semibold">Professional</th>
                   <th className="w-[161px] font-semibold">Status</th>
                   <th className="font-semibold">Plan</th>
@@ -212,7 +212,7 @@ export function ProfessionalsDirectory() {
                         if ((event.target as HTMLElement).closest("a,button")) return;
                         router.push(href);
                       }}
-                      className="h-16 cursor-pointer border-b border-border/60 transition last:border-0 hover:bg-primary-soft/30"
+                      className="h-16 cursor-pointer border-b border-border transition last:border-0 hover:bg-primary-soft/30"
                     >
                       <td className="pl-5">
                         <div className="flex items-center gap-3">

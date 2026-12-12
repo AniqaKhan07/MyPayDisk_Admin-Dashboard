@@ -74,7 +74,7 @@ function RecordRow({ href, selected, onOpen, children }: { href: string; selecte
         onOpen();
         router.push(href);
       }}
-      className={`h-[62px] cursor-pointer border-b border-border/60 align-middle transition last:border-0 ${
+      className={`h-[62px] cursor-pointer border-b border-border align-middle transition last:border-0 ${
         selected ? "bg-primary-soft/70 shadow-[inset_3px_0_0_var(--primary)]" : "hover:bg-primary-soft/30"
       }`}
     >
@@ -220,7 +220,7 @@ export function PaymentsOverview() {
 
       {/* Figma "Transaction list" */}
       <section className={`overflow-hidden ${cardClassName}`}>
-        <div className="flex min-h-[54px] flex-wrap items-center justify-between gap-x-6 border-b border-border/80 px-5">
+        <div className="flex min-h-[54px] flex-wrap items-center justify-between gap-x-6 border-b border-border px-5">
           <div role="tablist" aria-label="Record type" className="flex h-[54px] gap-6">
             {tabs.map((tab) => {
               const selected = filters.tab === tab.id;
@@ -247,7 +247,7 @@ export function PaymentsOverview() {
         </div>
 
         {/* Figma "Search and filters" */}
-        <div className="space-y-3 border-b border-border/80 px-5 py-4">
+        <div className="space-y-3 border-b border-border px-5 py-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <SearchInput
               label={onRefunds ? "Search refunds" : "Search transactions"}

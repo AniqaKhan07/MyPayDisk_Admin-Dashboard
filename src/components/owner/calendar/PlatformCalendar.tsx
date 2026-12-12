@@ -24,7 +24,7 @@ type Toast = { tone: "success" | "info"; message: string };
 type PendingConfirm = { type: "cancel" | "remove"; event: CalendarEvent } | null;
 
 const actionClass =
-  "flex h-10 items-center gap-2 rounded-lg border border-white/80 bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card transition hover:border-primary/40 hover:text-primary-strong";
+  "flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card transition hover:border-primary/40 hover:text-primary-strong";
 
 /** Owner "Platform Calendar" (Figma 57:543) with its empty-week state (57:231). */
 export function PlatformCalendar() {
@@ -249,7 +249,7 @@ export function PlatformCalendar() {
           )}
 
           {/* Figma "Calendar footer" (57:938) */}
-          <div className="flex h-[39px] items-center justify-between border-t border-border/80 px-5 text-[9px] leading-[1.45] text-muted-foreground">
+          <div className="flex h-[39px] items-center justify-between border-t border-border px-5 text-[9px] leading-[1.45] text-muted-foreground">
             <span>
               {sessionsShown.length} {sessionsShown.length === 1 ? "appointment" : "appointments"} across {prosShown}{" "}
               {prosShown === 1 ? "professional" : "professionals"}

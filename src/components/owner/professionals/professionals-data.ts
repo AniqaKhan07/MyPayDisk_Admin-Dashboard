@@ -92,7 +92,7 @@ export const plans: Record<PlanName, { price: number; eventTypes: number; bookin
 
 export const statusTone: Record<ProfessionalStatus, PillTone> = {
   Active: "lavender",
-  "Pending verification": "warning",
+  "Pending verification": "neutral",
   Suspended: "danger",
   Inactive: "neutral",
 };

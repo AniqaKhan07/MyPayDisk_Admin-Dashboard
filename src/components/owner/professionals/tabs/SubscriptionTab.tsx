@@ -81,7 +81,7 @@ export function SubscriptionTab() {
       <Panel title="Billing history" aside={{ label: "Subscription invoices · USD" }}>
         <table className="w-full text-left">
           <thead>
-            <tr className="h-[38px] border-b border-border/80 bg-surface/60 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+            <tr className="h-[38px] border-b border-border bg-surface text-[10px] font-medium text-muted-foreground uppercase">
               <th className="pl-5 font-semibold">Invoice</th>
               <th className="font-semibold">Description</th>
               <th className="font-semibold">Date</th>
@@ -91,7 +91,7 @@ export function SubscriptionTab() {
           </thead>
           <tbody>
             {invoices.map((invoice) => (
-              <tr key={invoice.id} className="h-16 border-b border-border/60 last:border-0">
+              <tr key={invoice.id} className="h-16 border-b border-border last:border-0">
                 <td className="pl-5 text-[13px] font-semibold text-foreground">{invoice.id}</td>
                 <td>
                   <p className="text-[13px] text-foreground">{record.plan} plan · monthly</p>

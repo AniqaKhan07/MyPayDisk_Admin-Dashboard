@@ -225,7 +225,7 @@ export function BookingsDirectory() {
                           if ((event.target as HTMLElement).closest("a,button")) return;
                           router.push(href);
                         }}
-                        className="h-[68px] cursor-pointer border-b border-border/60 align-middle transition last:border-0 hover:bg-primary-soft/30"
+                        className="h-[68px] cursor-pointer border-b border-border align-middle transition last:border-0 hover:bg-primary-soft/30"
                       >
                         <td className="pl-5">
                           <Link href={href} className="text-[13px] leading-[1.45] font-semibold text-primary hover:underline">

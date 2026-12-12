@@ -138,12 +138,16 @@ export function initials(name: string) {
     .join("");
 }
 
-/** Visual treatment per status (Confirmed keeps the dashboard's lavender pill). */
-export const statusStyles: Record<CalendarStatus, { card: string; mark: string; pill: "lavender" | "warning" | "info" | "neutral" }> = {
-  Confirmed: { card: "border-primary bg-primary-soft text-primary-strong", mark: "bg-primary", pill: "lavender" },
-  Pending: { card: "border-warning bg-warning-soft text-warning", mark: "bg-warning", pill: "warning" },
-  Rescheduled: { card: "border-[#0284c7] bg-[#e0f2fe] text-[#075985]", mark: "bg-[#0284c7]", pill: "info" },
-  Cancelled: { card: "border-[#a3abbd] bg-surface text-muted-foreground", mark: "bg-[#a3abbd]", pill: "neutral" },
+/**
+ * Visual treatment per status — Figma "Platform appointment" cards and legend (57:704, 57:770–57:800):
+ * Confirmed / Rescheduled = #ede9fe fill, #7c3aed edge + text; Pending = #f5f7fa fill, #68738a edge + text;
+ * Cancelled = #e4e9f2 fill, #68738a edge + text.
+ */
+export const statusStyles: Record<CalendarStatus, { card: string; mark: string; pill: "lavender" | "info" | "neutral" }> = {
+  Confirmed: { card: "border-primary bg-primary-soft text-primary", mark: "bg-primary", pill: "lavender" },
+  Pending: { card: "border-muted-foreground bg-surface text-muted-foreground", mark: "bg-muted-foreground", pill: "neutral" },
+  Rescheduled: { card: "border-primary bg-primary-soft text-primary", mark: "bg-primary", pill: "info" },
+  Cancelled: { card: "border-muted-foreground bg-divider text-muted-foreground", mark: "bg-muted-foreground", pill: "neutral" },
 };
 
 export const blockStyle =

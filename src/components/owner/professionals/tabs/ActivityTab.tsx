@@ -60,7 +60,7 @@ export function ActivityTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[860px] text-left">
                 <thead>
-                  <tr className="h-9 border-b border-border/80 bg-surface/60 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+                  <tr className="h-9 border-b border-border bg-surface text-[10px] font-medium text-muted-foreground uppercase">
                     <th className="pl-5 font-semibold">Activity</th>
                     <th className="font-semibold">Performed by</th>
                     <th className="font-semibold">Date</th>
@@ -71,7 +71,7 @@ export function ActivityTab() {
                   {rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((item, index) => {
                     const Icon = iconFor(item.title);
                     return (
-                      <tr key={`${item.at}-${index}`} className="h-[68px] border-b border-border/60 last:border-0">
+                      <tr key={`${item.at}-${index}`} className="h-[68px] border-b border-border last:border-0">
                         <td className="pl-5">
                           <div className="flex items-center gap-3">
                             <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">

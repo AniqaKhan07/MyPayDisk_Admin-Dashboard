@@ -86,7 +86,7 @@ export function BookingsTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left">
                 <thead>
-                  <tr className="h-[38px] border-b border-border/80 bg-surface/60 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+                  <tr className="h-[38px] border-b border-border bg-surface text-[10px] font-medium text-muted-foreground uppercase">
                     <th className="pl-5 font-semibold">Booking</th>
                     <th className="font-semibold">Client</th>
                     <th className="font-semibold">Service</th>
@@ -100,7 +100,7 @@ export function BookingsTab() {
                 </thead>
                 <tbody>
                   {rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((event) => (
-                    <tr key={event.id} className="h-16 border-b border-border/60 last:border-0 hover:bg-primary-soft/30">
+                    <tr key={event.id} className="h-16 border-b border-border last:border-0 hover:bg-primary-soft/30">
                       <td className="pl-5">
                         <p className="text-[13px] font-semibold text-foreground">{event.id}</p>
                         <p className="text-[11px] text-muted-foreground">{formatLongDate(event.date)}</p>

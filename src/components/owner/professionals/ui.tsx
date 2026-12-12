@@ -7,7 +7,7 @@ import { cardClassName } from "@/components/owner/shared/Panel";
 /** Building blocks repeated across the Professionals frames (Figma 57:6808 … 57:4144). */
 
 export const actionClass =
-  "inline-flex h-[38px] items-center justify-center gap-2 rounded-lg border border-white/80 bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card transition hover:border-primary/40 hover:text-primary-strong disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-[38px] items-center justify-center gap-2 rounded-lg border border-border bg-background px-3.5 text-[13px] leading-[1.45] font-semibold text-foreground shadow-card transition hover:border-primary/40 hover:text-primary-strong disabled:cursor-not-allowed disabled:opacity-50";
 export const primaryClass =
   "inline-flex h-[38px] items-center justify-center gap-2 rounded-lg bg-primary px-3.5 text-[13px] leading-[1.45] font-semibold text-white shadow-card transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-50";
 export const dangerClass =
@@ -84,7 +84,7 @@ export function SearchInput({ value, onChange, placeholder, label }: { value: st
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-[38px] w-full rounded-lg border border-white/80 bg-background pr-3 pl-10 text-[13px] text-foreground shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+        className="h-[38px] w-full rounded-lg border border-border bg-background pr-3 pl-10 text-[13px] text-foreground shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
       />
     </label>
   );
@@ -110,7 +110,7 @@ export function FilterSelect({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={`h-[38px] appearance-none rounded-lg border bg-background pr-9 pl-3.5 text-[13px] leading-[1.45] font-semibold shadow-card outline-none transition focus:ring-2 focus:ring-primary/20 ${
-          highlight ? "border-primary/40 text-primary-strong" : "border-white/80 text-foreground hover:border-primary/40"
+          highlight ? "border-primary/40 text-primary-strong" : "border-border text-foreground hover:border-primary/40"
         }`}
       >
         {options.map((option) => (
@@ -142,7 +142,7 @@ export function Pagination({
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 px-5 py-3.5">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-3.5">
       <p className="text-[11px] leading-[1.45] text-muted-foreground">
         Showing {from}–{to} of {total} {noun}
       </p>
@@ -221,7 +221,7 @@ export function DialogShell({
         style={{ maxWidth: width }}
         className="flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl bg-background shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border/80 p-6">
+        <div className="flex items-start justify-between gap-4 border-b border-border p-6">
           <div>
             <h2 id={titleId} className="text-[20px] leading-[1.45] font-semibold text-foreground">
               {title}
@@ -233,7 +233,7 @@ export function DialogShell({
           </button>
         </div>
         <div className="flex-1 space-y-5 overflow-y-auto p-6">{children}</div>
-        <div className="flex justify-end gap-2 border-t border-border/80 px-6 py-[18px]">{actions}</div>
+        <div className="flex justify-end gap-2 border-t border-border px-6 py-[18px]">{actions}</div>
       </form>
     </div>
   );

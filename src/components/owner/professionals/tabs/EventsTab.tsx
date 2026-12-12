@@ -64,7 +64,7 @@ export function EventsTab() {
                     {service.mode === "In person" ? `In-person session at ${record.location}` : "Online session with an auto-generated meeting link"} · {record.specialty}
                   </p>
                 </div>
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-xl bg-surface/70 p-3 text-[12px] leading-[1.45] text-foreground">
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-xl bg-surface p-3 text-[12px] leading-[1.45] text-foreground">
                   <li className="flex items-center gap-1.5">
                     <Clock3 className="size-3.5 text-muted-foreground" aria-hidden />
                     {service.duration} min
