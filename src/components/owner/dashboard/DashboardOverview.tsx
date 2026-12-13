@@ -29,17 +29,17 @@ export function DashboardOverview() {
 
       <FinancialOverview />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,420fr)_minmax(0,704fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,420fr)_minmax(0,704fr)]">
         <SubscriptionsPanel />
         <BookingTrendPanel />
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,360fr)_minmax(0,764fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,360fr)_minmax(0,764fr)]">
         <RecentSignups />
         <RecentActivity />
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,764fr)_minmax(0,360fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,764fr)_minmax(0,360fr)]">
         <UpcomingAppointments />
         <RecentTransactions />
       </div>

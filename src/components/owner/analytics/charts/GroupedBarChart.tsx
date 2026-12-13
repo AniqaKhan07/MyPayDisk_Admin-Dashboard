@@ -23,7 +23,7 @@ export function GroupedBarChart({ groups, formatY, intervals = 4, ariaLabel }: P
               <div
                 key={b.label}
                 className="relative rounded-t-[3px]"
-                style={{ height: `${(b.value / max) * 100}%`, width: b.width ?? 24, background: b.color }}
+             style={{ height: `${(b.value / max) * 100}%`, width: b.width ?? 24, background: b.color }}
               >
                 <span
                   className={`absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap text-[11px] ${

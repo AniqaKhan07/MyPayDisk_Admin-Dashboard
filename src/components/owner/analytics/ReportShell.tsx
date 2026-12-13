@@ -12,7 +12,7 @@ interface Props {
 export function ReportShell({ title, description, children }: Props) {
   return (
    
-    <div className="-m-8 min-h-full bg-canvas-from p-8">
+   <div className="-mx-4 -my-6 min-h-full bg-canvas-from p-4 sm:-m-8 sm:p-8">
       <div className="space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <PageHeader title={title} description={description} />

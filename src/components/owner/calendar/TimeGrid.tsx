@@ -52,8 +52,8 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
   };
 
   return (
-    <div className="relative">
-      <div className="grid border-b border-border" style={{ gridTemplateColumns: columns }}>
+    <div className="relative overflow-x-auto">
+      <div className="grid border-b border-border" style={{ gridTemplateColumns: columns, minWidth: days.length > 1 ? 720 : undefined }}>
         <div className="flex h-[58px] items-end justify-center pb-2 text-[10px] leading-[1.2] font-medium text-muted-foreground">
           {CALENDAR_TIMEZONE_SHORT}
         </div>
@@ -85,7 +85,7 @@ export function TimeGrid({ days, events, focusDate, selectedId, onSelect, onPick
         })}
       </div>
 
-      <div className="relative grid" style={{ gridTemplateColumns: columns, height: GRID_HEIGHT }}>
+      <div className="relative grid" style={{ gridTemplateColumns: columns, height: GRID_HEIGHT, minWidth: days.length > 1 ? 720 : undefined }}>
         <div aria-hidden>
           {hours.map((hour) => (
             <div key={hour} className="relative" style={{ height: HOUR_HEIGHT }}>

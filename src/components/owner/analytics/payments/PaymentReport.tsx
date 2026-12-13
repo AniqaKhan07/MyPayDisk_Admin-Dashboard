@@ -62,7 +62,7 @@ export function PaymentsReport() {
         payout or profit. Pending and failed amounts are excluded from successful gross volume.
       </InfoNote>
 
-      <div className="grid gap-5 lg:grid-cols-[1.9fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[1.9fr_1fr]">
         <ChartCard
           title="Service payments & refunds"
           subtitle="Successful gross service payments and completed refunds · Five-day totals"

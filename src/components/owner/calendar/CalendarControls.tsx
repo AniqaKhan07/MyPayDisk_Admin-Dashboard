@@ -75,7 +75,7 @@ export function CalendarNavigation({ view, anchor, onToday, onStep, onJump, onVi
                 onJump(draft);
                 close();
               }}
-              className="absolute left-0 z-30 mt-2 w-64 rounded-xl border border-border bg-background p-3 shadow-lg"
+            className="fixed inset-x-4 top-40 z-30 rounded-xl border border-border bg-background p-3 shadow-lg sm:absolute sm:inset-x-auto sm:top-auto sm:left-0 sm:mt-2 sm:w-64"
             >
               <label htmlFor="calendar-jump" className="text-xs font-semibold text-foreground">
                 Go to date
@@ -149,7 +149,7 @@ export function CalendarFilterBar({ filters, active, onChange, onReset }: Filter
         options={["session", "block"]}
         format={(value) => (value === "session" ? "Sessions" : "Time blocks")}
       />
-      <label className="relative">
+      <label className="relative w-full sm:w-auto">
         <span className="sr-only">Search appointments</span>
         <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden />
         <input
@@ -157,7 +157,7 @@ export function CalendarFilterBar({ filters, active, onChange, onReset }: Filter
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           placeholder="Search ID, client, service…"
-          className="h-10 w-56 rounded-lg border border-border bg-background pr-3 pl-8 text-[12px] text-foreground shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="h-10 w-full rounded-lg sm:w-56 border border-border bg-background pr-3 pl-8 text-[12px] text-foreground shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </label>
       {active && (
@@ -167,7 +167,7 @@ export function CalendarFilterBar({ filters, active, onChange, onReset }: Filter
         </button>
       )}
 
-      <ul aria-label="Status legend" className="ml-auto flex items-center gap-3.5">
+      <ul aria-label="Status legend" className="flex w-full flex-wrap items-center gap-x-3.5 gap-y-1 sm:ml-auto sm:w-auto">
         {calendarStatuses.map((status) => (
           <li key={status} className="flex items-center gap-1 text-[9px] leading-[1.35] font-medium text-muted-foreground">
             <span className={`size-[5px] rounded-[1px] ${statusStyles[status].mark}`} aria-hidden />

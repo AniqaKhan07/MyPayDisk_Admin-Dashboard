@@ -20,7 +20,7 @@ export function ClientOverviewTab() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile
           label="Total bookings"
           value={stats.totalBookings}
@@ -42,7 +42,7 @@ export function ClientOverviewTab() {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[365px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[365px_minmax(0,1fr)]">
         <Panel title="Account summary">
           <FieldRows
             rows={[
@@ -51,7 +51,7 @@ export function ClientOverviewTab() {
               {
                 label: "Phone",
                 value: (
-                  <span className="inline-flex items-center gap-2">
+                  <span className="inline-flex flex-wrap items-center gap-2">
                     {record.phone}
                     {record.phone !== "Not provided" && (
                       <a href={`tel:${record.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1 rounded-md bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary-strong hover:bg-primary hover:text-white">

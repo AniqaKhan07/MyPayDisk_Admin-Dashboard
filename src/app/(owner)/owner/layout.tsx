@@ -10,7 +10,7 @@ export default function OwnerLayout({ children }: { children: ReactNode }) {
       <OwnerSidebar />
       <div className="flex min-w-0 flex-1 flex-col bg-owner-canvas">
         <UtilityHeader />
-        <main className="flex-1 px-8 py-8">{children}</main>
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
         <WorkspaceFooter />
       </div>
       <ToastViewport />

@@ -84,7 +84,7 @@ const Summary = ({ rows }: { rows: readonly [string, string][] }) => (
   <dl className="space-y-1.5 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
     {rows.map(([label, value]) => (
       <div key={label} className="flex gap-4">
-        <dt className="w-[130px] shrink-0 text-muted-foreground">{label}</dt>
+      <dt className="w-24 shrink-0 text-muted-foreground sm:w-[130px]">{label}</dt>
         <dd className="min-w-0 font-medium break-words text-foreground">{value}</dd>
       </div>
     ))}

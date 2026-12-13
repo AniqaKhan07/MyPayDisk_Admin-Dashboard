@@ -32,7 +32,7 @@ export function MetricTile({ label, value, context, icon }: { label: string; val
 /** Figma "Permission notice": one-line explanation + access level on the right. */
 export function PermissionNotice({ children, level = "Full access" }: { children: ReactNode; level?: string }) {
   return (
-    <div className="flex min-h-[38px] items-center justify-between gap-4 rounded-xl border border-primary/15 bg-primary-soft/60 px-4 py-2">
+    <div className="flex min-h-[38px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl border border-primary/15 bg-primary-soft/60 px-4 py-2">
       <p className="flex items-center gap-2 text-[11px] leading-[1.45] text-[#4b5468]">
         <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden />
         {children}
@@ -221,7 +221,7 @@ export function DialogShell({
         style={{ maxWidth: width }}
         className="flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl bg-background shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border p-6">
+        <div className="flex items-start justify-between gap-4 border-b border-border p-4 sm:p-6">
           <div>
             <h2 id={titleId} className="text-[20px] leading-[1.45] font-semibold text-foreground">
               {title}
@@ -232,8 +232,8 @@ export function DialogShell({
             <X className="size-4" aria-hidden />
           </button>
         </div>
-        <div className="flex-1 space-y-5 overflow-y-auto p-6">{children}</div>
-        <div className="flex justify-end gap-2 border-t border-border px-6 py-[18px]">{actions}</div>
+       <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-6">{children}</div>
+    <div className="flex flex-wrap justify-end gap-2 border-t border-border px-4 py-4 sm:px-6 sm:py-[18px]">{actions}</div>
       </form>
     </div>
   );

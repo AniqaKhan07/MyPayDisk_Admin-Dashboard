@@ -39,8 +39,8 @@ export function NotificationFilters({ value, onChange }: NotificationFiltersProp
     onChange({ ...value, [key]: v });
 
   return (
-    <div className="grid gap-4 px-5 py-5 sm:px-6 md:grid-cols-[minmax(0,1fr)_14rem_14rem]">
-      <Field label="Search" htmlFor="notif-search">
+    <div className="grid grid-cols-1 gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6 xl:grid-cols-[minmax(0,1fr)_14rem_14rem]">
+      <Field label="Search" htmlFor="notif-search" className="sm:col-span-2 xl:col-span-1">
         <div className={fieldShell}>
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <input

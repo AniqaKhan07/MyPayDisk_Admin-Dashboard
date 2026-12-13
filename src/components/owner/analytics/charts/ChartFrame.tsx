@@ -25,7 +25,7 @@ export function ChartFrame({ yLabels, xLabels, label, bare = false, children }: 
 
   return (
     <div role="img" aria-label={label}>
-      <div className={`relative ml-10 h-52 ${bare ? "" : "rounded-xl border border-chart-panel-border bg-chart-panel"}`}>
+      <div className={`relative ml-10 h-44 sm:h-52 ${bare ? "" : "rounded-xl border border-chart-panel-border bg-chart-panel"}`}>
         {yLabels.map((text, i) => (
           <Fragment key={i}>
             <span
@@ -51,7 +51,7 @@ export function ChartFrame({ yLabels, xLabels, label, bare = false, children }: 
         {xLabels.map((l) => (
           <span
             key={l.text}
-            className="absolute -translate-x-1/2 whitespace-nowrap text-[11px] text-muted-foreground"
+            className="absolute -translate-x-1/2 whitespace-nowrap text-[10px] sm:text-[11px] text-muted-foreground"
             style={{ left: posX(l.at) }}
           >
             {l.text}

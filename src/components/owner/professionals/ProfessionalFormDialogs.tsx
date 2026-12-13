@@ -59,7 +59,7 @@ export function InviteProfessionalDialog({
         </>
       }
     >
-      <div className="grid grid-cols-2 gap-4">
+     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <FormField label="Full name" error={errors.name} className="col-span-2">
           {(field) => <input {...field} autoFocus value={draft.name} onChange={(event) => set("name", event.target.value)} placeholder="e.g. Riley Carter" className={inputClass} />}
         </FormField>
@@ -153,7 +153,7 @@ export function EditProfileDialog({
         </>
       }
     >
-      <div className="grid grid-cols-2 gap-4">
+     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <FormField label="Email" error={errors.email}>
           {(field) => <input {...field} type="email" value={draft.email} onChange={(event) => set("email", event.target.value)} className={inputClass} />}
         </FormField>

@@ -39,9 +39,9 @@ export function BookingStatusBadge({ status }: { status: BookingStatus }) {
 /** Figma "Authority notice": lock icon, title + explanation, access label on the right. */
 export function AuthorityNotice({ title, level, icon, children }: { title: string; level: string; icon?: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-primary/15 bg-primary-soft/70 px-4 py-3.5">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-primary/15 bg-primary-soft/70 px-4 py-3.5">
       <span className="shrink-0 text-[#4b5468]">{icon ?? <Lock className="size-[18px]" aria-hidden />}</span>
-      <div className="min-w-0 flex-1">
+     <div className="min-w-[12rem] flex-1">
         <p className="text-[13px] leading-[1.45] font-semibold text-foreground">{title}</p>
         <p className="text-[12px] leading-[1.45] text-[#4b5468]">{children}</p>
       </div>
@@ -66,7 +66,7 @@ export function InfoCard({ title, aside, className = "", children }: { title: st
 /** Two-column label / value grid ("Booking reference / BK-1071"). */
 export function InfoGrid({ rows, columns = 2 }: { rows: readonly { label: string; value: ReactNode }[]; columns?: 2 | 4 }) {
   return (
-    <dl className={`grid gap-x-6 gap-y-4 ${columns === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"}`}>
+    <dl className={`grid gap-x-6 gap-y-4 ${columns === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2"}`}>
       {rows.map((row) => (
         <div key={row.label} className="min-w-0">
           <dt className="text-[12px] leading-[1.45] text-muted-foreground">{row.label}</dt>
@@ -107,13 +107,13 @@ export function AuditList({ items, empty = "No activity recorded yet." }: { item
       {items.map((item, index) => {
         const Icon = auditIcons[item.icon];
         return (
-          <li key={`${item.at}-${index}`} className="flex items-start gap-3">
+          <li key={`${item.at}-${index}`} className="flex flex-wrap items-start gap-x-3 gap-y-1">
             <Icon className="mt-0.5 size-[18px] shrink-0 text-[#4b5468]" aria-hidden />
-            <div className="min-w-0 flex-1">
+           <div className="min-w-[12rem] flex-1">
               <p className="text-[13px] leading-[1.45] font-semibold text-foreground">{item.title}</p>
               <p className="text-[12px] leading-[1.45] break-words text-muted-foreground">{item.detail}</p>
             </div>
-            <time dateTime={item.at} className="shrink-0 text-[12px] leading-[1.45] text-muted-foreground">
+            <time dateTime={item.at} className="shrink-0 text-[12px] leading-[1.45] text-muted-foreground max-sm:pl-[30px]">
               {formatDateTime(item.at)}
             </time>
           </li>

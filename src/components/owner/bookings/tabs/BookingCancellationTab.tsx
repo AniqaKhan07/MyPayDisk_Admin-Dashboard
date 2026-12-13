@@ -48,7 +48,7 @@ export function BookingCancellationTab() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-2">
         <InfoCard title="Cancellation information">
           <InfoGrid
             rows={[
@@ -91,7 +91,7 @@ export function BookingCancellationTab() {
         </InfoCard>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-2">
         <PeopleCard view={view} />
         <InfoCard title="Payment & refund outcome">
           <InfoGrid

@@ -54,7 +54,7 @@ export function UserGrowthReport() {
       <SampleDataBanner rangeLabel={meta.rangeLabel} currency={meta.currency} />
       <StatGrid stats={userGrowthStats} columns={5} />
 
-      <div className="grid gap-5 lg:grid-cols-[1.85fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[1.85fr_1fr]">
         <ChartCard
           title="Registration trends"
           subtitle="Professional and client registrations over time"

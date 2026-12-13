@@ -173,7 +173,7 @@ export function PlatformCalendar() {
       {/* Figma "Page heading" (57:644) */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">Platform calendar</h1>
+          <h1 className="text-2xl leading-[1.45] sm:text-[28px] font-semibold tracking-tight text-foreground">Platform calendar</h1>
           <p className="mt-1.5 text-xs leading-[1.45] text-muted-foreground">
             Every booking and time block across MyPayDesk professionals. Select an appointment to review, confirm, reschedule or cancel it.
           </p>
@@ -291,7 +291,7 @@ export function PlatformCalendar() {
       />
 
       {toast && (
-        <div role="status" className="fixed right-6 bottom-6 z-50 flex max-w-md items-center gap-2 rounded-lg bg-foreground px-4 py-3 text-xs text-white shadow-lg">
+        <div role="status" className="fixed right-4 bottom-4 left-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex max-w-md items-center gap-2 rounded-lg bg-foreground px-4 py-3 text-xs text-white shadow-lg">
           <CheckCircle2 className={`size-4 shrink-0 ${toast.tone === "success" ? "text-emerald-400" : "text-violet-300"}`} aria-hidden />
           {toast.message}
         </div>

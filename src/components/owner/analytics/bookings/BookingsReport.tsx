@@ -48,7 +48,7 @@ export function BookingsReport() {
       <SampleDataBanner rangeLabel={meta.rangeLabel} currency={meta.currency} />
       <StatGrid stats={bookingStats} columns={4} />
 
-      <div className="grid gap-5 lg:grid-cols-[1.85fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[1.85fr_1fr]">
         <ChartCard
           title="Booking trends"
           subtitle="Booking counts over time, grouped by status"

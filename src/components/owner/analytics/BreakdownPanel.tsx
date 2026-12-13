@@ -11,7 +11,7 @@ interface Props {
 
 export function BreakdownPanel({ title, rows, footnote, mutedTitle = false }: Props) {
   return (
-    <section className="rounded-2xl border border-border/70 bg-surface p-5 shadow-card">
+    <section className="rounded-2xl border border-border/70 bg-surface p-4 shadow-card sm:p-5">
       <h2 className={`text-sm font-semibold ${mutedTitle ? "text-muted-foreground" : ""}`}>{title}</h2>
 
       <dl className="mt-6 space-y-5">

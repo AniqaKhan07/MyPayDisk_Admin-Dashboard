@@ -90,7 +90,7 @@ export function BookingsDirectory() {
       {/* Figma "Page heading" */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">All Bookings</h1>
+          <h1 className="text-2xl leading-[1.45] sm:text-[28px]font-semibold tracking-tight text-foreground">All Bookings</h1>
           <p className="mt-1 text-xs leading-[1.45] text-muted-foreground">Platform-wide bookings, appointment activity and payment status.</p>
         </div>
         <div className="flex flex-wrap gap-2">

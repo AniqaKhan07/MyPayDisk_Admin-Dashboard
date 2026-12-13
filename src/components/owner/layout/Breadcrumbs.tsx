@@ -37,7 +37,7 @@ function recordLabel(section: string | undefined, segment: string, lookup: NameL
   if ((section === "professionals" || section === "clients") && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(id)) {
     return id.replace(/(^|-)([a-z])/g, (_, dash: string, letter: string) => `${dash ? " " : ""}${letter.toUpperCase()}`);
   }
-    if (/^[a-z]+$/.test(id)) return id.charAt(0).toUpperCase() + id.slice(1);
+  if (/^[a-z]+$/.test(id)) return id.charAt(0).toUpperCase() + id.slice(1);
   return id;
 }
 
@@ -51,7 +51,11 @@ function toCrumbs(pathname: string, lookup: NameLookup): Crumb[] {
     const paymentId = section === "payments" && index === 3 ? decodeURIComponent(segment).toUpperCase() : undefined;
     return {
       // Index 2 is the record ID of a dynamic route; index 3 a detail tab.
-      label: tabLabel ?? paymentId ?? segmentLabels[segment] ?? (index === 2 && section !== "payments" ? recordLabel(section, segment, lookup) : decodeURIComponent(segment)),
+      label:
+        tabLabel ??
+        paymentId ??
+        segmentLabels[segment] ??
+        (index === 2 && section !== "payments" ? recordLabel(section, segment, lookup) : decodeURIComponent(segment)),
       href,
       linkable: !pathsWithoutPage.has(href as OwnerHref),
     };
@@ -60,13 +64,13 @@ function toCrumbs(pathname: string, lookup: NameLookup): Crumb[] {
 
 function CrumbList({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <ol className="flex items-center gap-[10px] text-xs leading-[1.45]">
+    <ol className="flex items-center gap-[10px] overflow-x-auto text-xs leading-[1.45] whitespace-nowrap [scrollbar-width:none]">
       {crumbs.map((crumb, index) => {
         const last = index === crumbs.length - 1;
         return (
           <Fragment key={crumb.href}>
-            {index > 0 && <ChevronRight className="size-[13px] text-muted-foreground" aria-hidden />}
-            <li>
+            {index > 0 && <ChevronRight className="size-[13px] shrink-0 text-muted-foreground" aria-hidden />}
+            <li className="shrink-0">
               {last ? (
                 <span aria-current="page" className="font-medium text-foreground">
                   {crumb.label}
@@ -104,7 +108,7 @@ function ActiveCrumbs() {
 
 export function Breadcrumbs() {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label="Breadcrumb" className="min-w-0">
       <Suspense fallback={<CrumbList crumbs={[]} />}>
         <ActiveCrumbs />
       </Suspense>

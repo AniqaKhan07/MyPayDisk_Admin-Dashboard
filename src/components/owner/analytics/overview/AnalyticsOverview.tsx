@@ -59,7 +59,7 @@ export function AnalyticsOverview() {
       <SampleDataBanner rangeLabel={meta.rangeLabel} currency={meta.currency} />
       <StatGrid stats={overviewStats} />
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <ChartCard
           title="User growth chart"
           subtitle={`New professional and client registrations · ${meta.rangeLabel}`}

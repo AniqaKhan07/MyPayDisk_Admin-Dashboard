@@ -7,7 +7,7 @@ import { BRAND_NAME } from "@/config/owner-nav";
  */
 export function AuthBrandPanel() {
   return (
-    <aside className="relative hidden w-[610px] shrink-0 overflow-hidden bg-linear-to-b from-sidebar-from via-sidebar-via to-sidebar-to text-sidebar-foreground lg:block">
+   <aside className="relative hidden shrink-0 overflow-hidden bg-linear-to-b from-sidebar-from via-sidebar-via to-sidebar-to text-sidebar-foreground lg:block lg:w-[420px] xl:w-[610px]">
       {/* Decorative orbs and shapes (positions from Figma). */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <span className="absolute -top-20 -left-30 size-[420px] rounded-full bg-violet-400/25 blur-3xl" />
@@ -18,8 +18,7 @@ export function AuthBrandPanel() {
         <span className="absolute top-[120px] left-[380px] size-[213px] -rotate-12 rounded-[40px] border border-white/10 bg-white/[0.05]" />
         <span className="absolute top-[620px] -left-5 size-[271px] rotate-6 rounded-[48px] border border-white/10 bg-white/[0.04]" />
       </div>
-
-      <div className="relative flex h-full min-h-dvh flex-col px-14 py-14">
+<div className="relative flex h-full min-h-dvh flex-col px-10 py-12 xl:px-14 xl:py-14">
         <div className="flex items-center gap-2.5">
           <span className="grid size-9 place-items-center rounded-[10px] bg-linear-to-br from-violet-400 to-purple-600 shadow-md shadow-violet-950/40 ring-1 ring-white/25">
             <WalletCards className="size-5" aria-hidden />

@@ -12,7 +12,7 @@ export function BookingTrendPanel() {
   return (
     <Panel title="Booking trend" aside={{ label: "Last 7 days" }}>
       <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <p className="text-2xl leading-[1.45] font-semibold text-foreground">{bookingTrend.total}</p>
           <p className="text-[11px] leading-[1.45] text-muted-foreground">total bookings</p>
           <StatusPill tone="positive">{bookingTrend.change}</StatusPill>
@@ -44,7 +44,7 @@ export function BookingTrendPanel() {
               ))}
             </div>
 
-            <ol className="absolute inset-0 flex items-end justify-between gap-3" aria-label="Bookings per day">
+           <ol className="absolute inset-0 flex items-end justify-between gap-1.5 sm:gap-3" aria-label="Bookings per day">
               {bookingTrend.days.map((day) => (
                 <li key={day.label} className="flex max-w-[76px] flex-1 flex-col items-center gap-[5px]">
                   <span className="text-[10px] leading-[1.45] font-semibold text-foreground">{day.value}</span>

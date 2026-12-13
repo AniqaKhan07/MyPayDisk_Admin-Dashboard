@@ -35,11 +35,11 @@ export function AgendaList({ events, selectedId, onSelect }: AgendaListProps) {
                   type="button"
                   onClick={() => onSelect(event.id)}
                   aria-pressed={event.id === selectedId}
-                  className={`grid w-full grid-cols-[150px_minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 text-left transition hover:bg-primary-soft/40 ${
+                  className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 sm:grid-cols-[150px_minmax(0,1fr)_auto] px-5 py-3 text-left transition hover:bg-primary-soft/40 ${
                     event.id === selectedId ? "bg-primary-soft/60" : ""
                   }`}
                 >
-                  <span className="text-xs leading-[1.45] font-semibold text-foreground">{formatTimeRange(event)}</span>
+                 <span className="col-span-2 text-xs leading-[1.45] font-semibold text-foreground sm:col-span-1">{formatTimeRange(event)}</span>
                   <span className="min-w-0">
                     <span className={`block truncate text-[13px] leading-[1.45] font-semibold text-foreground ${event.status === "Cancelled" ? "line-through opacity-70" : ""}`}>
                       {event.kind === "block" ? (

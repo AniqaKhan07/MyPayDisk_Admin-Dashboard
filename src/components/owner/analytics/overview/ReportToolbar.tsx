@@ -60,14 +60,14 @@ export function ReportToolbar({ currency, dataset, period, onPeriodChange, varia
         )}
       </div>
 
-      <div role="group" aria-label="Group by" className="flex rounded-xl border border-border bg-card-from p-1 shadow-card">
+     <div role="group" aria-label="Group by" className="flex w-full rounded-xl border border-border bg-card-from p-1 shadow-card sm:w-auto">
         {periods.map((p) => (
           <button
             key={p.value}
             type="button"
             aria-pressed={period === p.value}
             onClick={() => onPeriodChange(p.value)}
-            className={`rounded-lg px-4 py-1.5 text-sm transition-colors ${
+          className={`flex-1 rounded-lg px-3 py-1.5 text-sm transition-colors sm:flex-none sm:px-4 ${
               period === p.value ? "bg-primary-soft font-medium text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >

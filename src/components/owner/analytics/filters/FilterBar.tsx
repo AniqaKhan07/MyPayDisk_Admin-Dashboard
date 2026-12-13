@@ -39,14 +39,14 @@ function FilterSelect({ field }: { field: FilterField }) {
 export function FilterBar({ currency, fields }: Props) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="flex items-center gap-3">
-          <span className="text-sm text-muted-foreground">Date range</span>
+    <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:w-auto">
+        <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start">
+  <span className="text-sm text-muted-foreground">Date range</span>
           <DateRangePicker />
         </div>
 
         {fields.map((f) => (
-          <div key={f.id} className="flex items-center gap-3">
+         <div key={f.id} className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start">
             <label htmlFor={f.id} className="text-sm text-muted-foreground">
               {f.label}
             </label>

@@ -26,7 +26,7 @@ export function TablePagination({ page, pageSize, total, noun, onPageChange, pre
   const previousClass = previousStyle === "outline" ? outline : atStart ? mutedOff : enabled;
 
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-chart-panel-border px-6 py-4">
+   <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-chart-panel-border px-4 py-4 sm:px-6">
       <p className="text-xs text-muted-foreground">
         Showing {formatNumber(from)}–{formatNumber(to)} of {formatNumber(total)} {noun}
       </p>

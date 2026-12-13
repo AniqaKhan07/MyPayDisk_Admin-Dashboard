@@ -14,7 +14,7 @@ import { formatUsd } from "@/lib/currency";
 function Reconciliation({ rows, links }: { rows: readonly { label: string; value: string; note: string }[]; links: ReactNode }) {
   return (
     <InfoCard title="Payment reconciliation">
-      <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {rows.map((row) => (
           <div key={row.label}>
             <dt className="text-[12px] text-muted-foreground">{row.label}</dt>
@@ -101,7 +101,7 @@ export function BookingRefundTab() {
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-2">
         <InfoCard title="Refund information">
           <InfoGrid
             rows={[

@@ -290,7 +290,7 @@ export function ClientStatusDialog({
       <ClientChip record={record} />
       <div>
         <p className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">Proposed action</p>
-        <p className="mt-1 flex items-center gap-2 text-[18px] leading-[1.45] font-semibold text-foreground">
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-[18px] leading-[1.45] font-semibold text-foreground">
           {config.label}
           <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
           <StatusPill tone={clientStatusTone[config.target]}>{config.target}</StatusPill>

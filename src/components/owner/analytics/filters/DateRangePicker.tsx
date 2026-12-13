@@ -73,7 +73,7 @@ export function DateRangePicker() {
           id={panelId}
           role="dialog"
           aria-label="Choose date range"
-          className="absolute left-0 top-full z-30 mt-2 w-72 rounded-xl border border-border bg-card-from p-3 shadow-card"
+          className="fixed inset-x-4 z-30 mt-2 rounded-xl border border-border bg-card-from p-3 shadow-card sm:absolute sm:inset-x-auto sm:top-full sm:left-0 sm:w-72"
         >
           <ul className="space-y-1">
             {rangePresets.map((p) => {

@@ -328,15 +328,15 @@ function BookingHeader() {
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[28px] leading-[1.3] font-semibold tracking-tight text-primary-strong">{title}</h1>
+              <h1 className="text-[22px] leading-[1.3] sm:text-[28px] font-semibold tracking-tight text-primary-strong">{title}</h1>
               {current === "refund" && view.refund ? <StatusPill tone="neutral">Refunded</StatusPill> : <BookingStatusBadge status={view.status} />}
             </div>
             <p className="mt-1 text-[13px] leading-[1.45] text-[#4b5468]">{subtitle}</p>
           </div>
         </div>
 
-        <div className="flex flex-col items-end gap-1.5">
-          <div className="flex flex-wrap justify-end gap-2">
+       <div className="flex flex-col items-start gap-1.5 sm:items-end">
+         <div className="flex flex-wrap justify-start gap-2 sm:justify-end">
             <button type="button" onClick={openInCalendar} className={actionClass}>
               <CalendarDays className="size-4" aria-hidden />
               View in calendar
@@ -408,7 +408,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
       <dl className="space-y-2 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
         {result.rows.map(([label, text]) => (
           <div key={label} className="flex gap-4">
-            <dt className="w-[140px] shrink-0 text-muted-foreground">{label}</dt>
+        <dt className="w-[100px] shrink-0 text-muted-foreground sm:w-[140px]">{label}</dt>
             <dd className="font-medium break-words text-foreground">{text}</dd>
           </div>
         ))}

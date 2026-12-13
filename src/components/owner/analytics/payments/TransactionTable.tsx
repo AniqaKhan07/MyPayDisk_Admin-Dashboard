@@ -41,7 +41,7 @@ interface Props {
 export function TransactionTable({ title, subtitle, badge, rows, page, pageSize, total, onPageChange }: Props) {
   return (
     <section className="overflow-hidden rounded-2xl border border-border/70 bg-surface shadow-card">
-      <header className="flex items-start justify-between gap-3 px-6 pb-4 pt-5">
+     <header className="flex flex-wrap items-start justify-between gap-3 px-4 pb-4 pt-5 sm:px-6">
         <div>
           <h2 className="text-sm font-semibold">{title}</h2>
           <p className="mt-1.5 text-xs text-muted-foreground">{subtitle}</p>

@@ -68,7 +68,7 @@ export function SubscriptionsReport() {
         service payments. This sample assumes no other actual platform revenue sources; no profit is calculated.
       </InfoNote>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <ChartCard
           title="Active subscriptions by plan"
           subtitle="Ending active base · Sep 30 2026 · Sample plan catalog"

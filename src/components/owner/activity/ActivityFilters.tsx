@@ -30,10 +30,10 @@ export function ActivityFilters({ value, onChange }: { value: Filters; onChange:
           {categories.map((c) => <option key={c}>{c}</option>)}
         </select>
       </Field>
-      <Field label="Date range">
-        <div className="flex items-center gap-1.5">
+      <Field label="Date range" className="sm:col-span-2 xl:col-span-1">
+        <div className="grid grid-cols-1 items-center gap-1.5 min-[420px]:grid-cols-[1fr_auto_1fr]">
           <input type="date" aria-label="From date" className={control} max={value.to} value={value.from} onChange={(e) => set("from", e.target.value)} />
-          <span className="text-muted-foreground">–</span>
+          <span className="hidden text-center text-muted-foreground min-[420px]:block">–</span>
           <input type="date" aria-label="To date" className={control} min={value.from} value={value.to} onChange={(e) => set("to", e.target.value)} />
         </div>
       </Field>

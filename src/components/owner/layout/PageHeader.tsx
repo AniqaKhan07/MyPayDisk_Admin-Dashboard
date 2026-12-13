@@ -1,4 +1,3 @@
-// components/owner/layout/PageHeader.tsx
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -12,14 +11,7 @@ interface PageHeaderProps {
   backLabel?: string;
 }
 
-export function PageHeader({
-  title,
-  description,
-  actions,
-  eyebrow,
-  backHref,
-  backLabel = "Back",
-}: PageHeaderProps) {
+export function PageHeader({ title, description, actions, eyebrow, backHref, backLabel = "Back" }: PageHeaderProps) {
   return (
     <div className="space-y-3">
       {backHref && (
@@ -32,17 +24,15 @@ export function PageHeader({
         </Link>
       )}
 
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
           {eyebrow && (
-            <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              {eyebrow}
-            </p>
+            <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{eyebrow}</p>
           )}
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground first-letter:uppercase sm:text-2xl">{title}</h1>
           {description && <div className="mt-1 text-sm text-muted-foreground">{description}</div>}
         </div>
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
     </div>
   );

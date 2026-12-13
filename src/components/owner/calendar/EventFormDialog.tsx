@@ -141,9 +141,9 @@ export function EventFormDialog({ mode, events, onCancel, onSubmit }: EventFormD
           </div>
         )}
 
-        <div className="mt-5 grid grid-cols-2 gap-4">
+       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {!source && (
-            <Field label="Professional" error={errors.professional} className="col-span-2">
+            <Field label="Professional" error={errors.professional} className="sm:col-span-2">
               {(id, describedBy) => (
                 <select
                   ref={firstFieldRef}
@@ -224,7 +224,7 @@ export function EventFormDialog({ mode, events, onCancel, onSubmit }: EventFormD
           )}
 
           {!source && kind === "block" && (
-            <Field label="Reason" error={errors.note} className="col-span-2">
+            <Field label="Reason" error={errors.note} className="sm:col-span-2">
               {(id, describedBy) => (
                 <input
                   id={id}
@@ -270,7 +270,7 @@ export function EventFormDialog({ mode, events, onCancel, onSubmit }: EventFormD
               />
             )}
           </Field>
-          <Field label="Duration" className="col-span-2">
+          <Field label="Duration" className="sm:col-span-2">
             {(id) => (
               <select id={id} value={duration} onChange={(event) => setDuration(Number(event.target.value))} className={fieldClass}>
                 {durationOptions.map((minutes) => (

@@ -26,15 +26,15 @@ export function MonthGrid({ anchor, events, selectedId, onSelect, onPickDay }: M
   const days = monthGrid(anchor);
 
   return (
-    <div>
-      <div className="grid grid-cols-7 border-b border-border">
+    <div className="overflow-x-auto">
+      <div className="grid min-w-[560px] grid-cols-7 border-b border-border">
         {weekdayNames.map((name) => (
           <div key={name} className="py-2.5 text-center text-[9px] leading-[1.45] font-semibold tracking-wider text-muted-foreground uppercase">
             {name}
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-7">
+     <div className="grid min-w-[560px] grid-cols-7">
         {days.map((date) => {
           const dayEvents = events.filter((event) => event.date === date).sort((a, b) => a.start - b.start);
           const inMonth = sameMonth(date, anchor);

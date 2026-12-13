@@ -54,7 +54,7 @@ export function ProfessionalsReport() {
           <SampleDataBanner rangeLabel={meta.rangeLabel} currency={meta.currency} />
       <StatGrid stats={professionalStats} columns={4} />
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <ChartCard
           title="Professional booking trends"
           subtitle="Bookings linked to professional profiles over time"

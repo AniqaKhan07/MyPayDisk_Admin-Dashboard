@@ -35,7 +35,7 @@ export function ClientReschedulesTab() {
         description={`Every time one of ${record.name}'s bookings moved or was cancelled, who changed it and why.`}
       />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <MetricTile label="Reschedules" value={rescheduled} context="Moved to a new time" icon={<CalendarClock className="size-4" aria-hidden />} />
         <MetricTile label="Cancellations" value={cancelled} context="Cancelled by client, professional or owner" icon={<CalendarX className="size-4" aria-hidden />} />
         <MetricTile label="Refunded on cancellation" value={formatUsd(stats.refunded)} context="Returned to the original payment method" icon={<RotateCcw className="size-4" aria-hidden />} />

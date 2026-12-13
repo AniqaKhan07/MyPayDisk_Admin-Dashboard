@@ -20,7 +20,7 @@ interface Props {
 export function ClientTable({ title, subtitle, rows, page, pageSize, total, onPageChange }: Props) {
   return (
     <section className="overflow-hidden rounded-2xl border border-border/70 bg-card-from shadow-card">
-      <header className="px-6 pb-4 pt-5">
+     <header className="px-4 pb-4 pt-5 sm:px-6">
         <h2 className="text-sm font-semibold">{title}</h2>
         <p className="mt-1.5 text-xs text-muted-foreground">{subtitle}</p>
       </header>

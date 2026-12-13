@@ -131,7 +131,7 @@ export function LoginForm() {
           error={errors.password}
         />
 
-        <div className="flex items-center justify-between gap-3 text-[15px] leading-[1.45]">
+       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[15px] leading-[1.45]">
           <label className="flex cursor-pointer items-center gap-2.5 text-foreground">
             <input
               type="checkbox"

@@ -22,7 +22,7 @@ export function UpcomingAppointments() {
 
   return (
     <Panel title="Upcoming appointments" aside={{ label: "View calendar →", href: "/owner/calendar" }}>
-      <div className="flex items-center justify-between gap-3 px-5 pt-3 text-[11px] leading-[1.45] text-muted-foreground">
+     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 pt-3 text-[11px] leading-[1.45] text-muted-foreground">
         <p>{caption}</p>
         <p className="font-medium text-foreground">{scheduled} scheduled</p>
       </div>
@@ -80,7 +80,7 @@ export function UpcomingAppointments() {
         </table>
       </div>
 
-      <div className="flex h-10 items-center justify-between border-t border-border px-5">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border px-5 py-2">
         <p className="text-[10px] leading-[1.45] text-muted-foreground">
           Showing the next {rows.length} of {scheduled} appointments
         </p>

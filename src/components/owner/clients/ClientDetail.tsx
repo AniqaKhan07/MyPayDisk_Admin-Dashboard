@@ -249,7 +249,7 @@ function ClientHeader() {
           <Avatar name={record.name} size={64} />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[24px] leading-[1.45] font-semibold tracking-tight text-foreground">{record.name}</h1>
+             <h1 className="text-xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[24px]">{record.name}</h1>
               <StatusPill tone={clientStatusTone[record.status]}>{record.status}</StatusPill>
               {record.segments.map((segment) => (
                 <StatusPill key={segment} tone="primary">
@@ -257,7 +257,7 @@ function ClientHeader() {
                 </StatusPill>
               ))}
             </div>
-            <p className="text-[12px] leading-[1.45] text-[#4b5468]">
+            <p className="text-[12px] leading-[1.45] break-words text-[#4b5468]">
               {record.email} · {record.phone}
             </p>
             <p className="text-[11px] leading-[1.45] text-muted-foreground">
@@ -265,9 +265,8 @@ function ClientHeader() {
             </p>
           </div>
         </div>
-
-        <div className="flex flex-col items-end gap-1.5">
-          <div className="flex flex-wrap justify-end gap-2">
+<div className="flex flex-col items-start gap-1.5 sm:items-end">
+       <div className="flex flex-wrap justify-start gap-2 sm:justify-end">
             <button type="button" onClick={() => openDialog({ type: "note" })} className={actionClass}>
               <NotebookPen className="size-4" aria-hidden />
               Add note
@@ -345,7 +344,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
           ["Recorded", `${formatDateTime(result.at)} ET · by ${OWNER_NAME}`],
         ].map(([label, text]) => (
           <div key={label} className="flex gap-4">
-            <dt className="w-[140px] shrink-0 text-muted-foreground">{label}</dt>
+           <dt className="w-[100px] shrink-0 text-muted-foreground sm:w-[140px]">{label}</dt>
             <dd className="font-medium break-words text-foreground">{text}</dd>
           </div>
         ))}

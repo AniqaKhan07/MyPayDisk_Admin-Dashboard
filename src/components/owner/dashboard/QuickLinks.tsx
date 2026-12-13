@@ -28,14 +28,14 @@ export function QuickLinks() {
       <h2 id="quick-links" className="text-sm leading-[1.45] font-semibold text-foreground">
         Quick links
       </h2>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
         {quickLinks.map((link) => {
           const Icon = icons[link.icon];
           return (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`group flex h-[98px] flex-col justify-between p-4 transition-colors hover:border-primary ${cardClassName}`}
+                className={`group flex min-h-[98px] flex-col justify-between gap-2 p-4 transition-colors hover:border-primary ${cardClassName}`}
               >
                 <span className="flex items-center justify-between">
                   <Icon className="size-[18px] text-primary" aria-hidden />

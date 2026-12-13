@@ -56,7 +56,7 @@ export function ClientsReport() {
       <SampleDataBanner rangeLabel={meta.rangeLabel} currency={meta.currency} />
       <StatGrid stats={clientStats} columns={4} />
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <ChartCard
           title="Registration trends"
           subtitle={`New client registrations · ${meta.rangeLabel}`}

@@ -60,8 +60,8 @@ export function ClientActivityTab() {
         ) : (
           <ol className="relative px-5 py-2">
             {rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((item, index) => (
-              <li key={`${item.at}-${item.title}-${index}`} className="relative flex gap-4 py-3">
-                <div className="w-[92px] shrink-0 pt-1 text-right">
+              <li key={`${item.at}-${item.title}-${index}`} className="relative flex gap-3 py-3 sm:gap-4">
+                <div className="w-[76px] shrink-0 pt-1 text-right sm:w-[92px]">
                   <p className="text-[12px] font-semibold text-foreground">{formatDate(item.at)}</p>
                   <p className="text-[11px] text-muted-foreground">{formatClock(item.at)} ET</p>
                 </div>

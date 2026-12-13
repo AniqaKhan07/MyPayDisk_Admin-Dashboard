@@ -114,7 +114,7 @@ export function BookingReschedulesTab() {
         changes.map((change, index) => <ChangeCard key={change.id} change={change} view={view} current={index === 0} />)
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-2">
         <InfoCard title="Booking & payment">
           <InfoGrid
             rows={[

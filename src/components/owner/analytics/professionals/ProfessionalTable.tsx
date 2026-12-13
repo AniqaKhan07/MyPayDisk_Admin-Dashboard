@@ -26,7 +26,7 @@ interface Props {
 export function ProfessionalTable({ title, subtitle, rows, total, note }: Props) {
   return (
     <section className="overflow-hidden rounded-2xl border border-border/70 bg-card-from shadow-card">
-      <header className="px-6 pb-4 pt-5">
+      <header className="px-4 pb-4 pt-5 sm:px-6">
         <h2 className="text-sm font-semibold">{title}</h2>
         <p className="mt-1.5 text-xs text-muted-foreground">{subtitle}</p>
       </header>
@@ -98,7 +98,7 @@ export function ProfessionalTable({ title, subtitle, rows, total, note }: Props)
         </table>
       </div>
 
-      <p className="border-t border-chart-panel-border px-6 py-4 text-[11px] text-muted-foreground">
+      <p className="border-t border-chart-panel-border px-4 py-4 text-[11px] text-muted-foreground sm:px-6">
         Showing {rows.length} of {formatNumber(total)} professionals with bookings. {note}
       </p>
     </section>

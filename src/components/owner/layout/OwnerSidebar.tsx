@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Layers } from "lucide-react";
 import { SidebarAccount } from "@/components/owner/layout/SidebarAccount";
+import { SidebarFrame } from "@/components/owner/layout/SideBarFrame";
 import { SidebarNav } from "@/components/owner/layout/SidebarNav";
 import { WorkspaceMenu } from "@/components/owner/layout/WorkspaceMenu";
 import { BRAND_NAME } from "@/config/owner-nav";
@@ -8,17 +9,18 @@ import { BRAND_NAME } from "@/config/owner-nav";
 /**
  * Figma "Owner navigation" (67:3): 236px wide, 16px gutters, brand + workspace header,
  * navigation links, system health and account pinned to the bottom.
+ * Below lg it becomes a slide-in drawer (see SidebarFrame).
  */
 export function OwnerSidebar() {
   return (
-    <aside className="sticky top-0 flex h-dvh w-[236px] shrink-0 flex-col border-r border-sidebar-edge bg-linear-to-r from-sidebar-from via-sidebar-via to-sidebar-to text-sidebar-foreground">
+    <SidebarFrame>
       {/* Brand and workspace */}
-      <div className="space-y-[18px] px-4 pt-[26px]">
+      <div className="space-y-4 px-4 pt-5">
         <Link href="/owner/dashboard" className="flex items-center gap-2.5 px-2">
-          <span className="grid size-8 place-items-center rounded-[9px] bg-linear-to-b from-sidebar-active-from to-sidebar-active-to">
+          <span className="grid size-8 place-items-center rounded-lg bg-linear-to-br from-violet-400 to-purple-600 shadow-md shadow-violet-950/40 ring-1 ring-white/25">
             <Layers className="size-5" aria-hidden />
           </span>
-          <span className="text-[21px] leading-[1.45] font-bold">{BRAND_NAME}</span>
+          <span className="text-[20px] leading-[1.45] font-semibold tracking-tight">{BRAND_NAME}</span>
         </Link>
         <WorkspaceMenu />
       </div>
@@ -30,6 +32,6 @@ export function OwnerSidebar() {
 
       {/* Owner account */}
       <SidebarAccount />
-    </aside>
+    </SidebarFrame>
   );
 }

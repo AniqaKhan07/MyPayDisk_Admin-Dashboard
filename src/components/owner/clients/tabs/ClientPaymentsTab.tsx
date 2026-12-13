@@ -50,7 +50,7 @@ export function ClientPaymentsTab() {
         </button>
       </TabHeading>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <MetricTile label="Total paid" value={formatUsd(stats.totalPaid)} context={`Includes ${formatUsd(record.pastSpend)} before Oct 2026`} />
         <MetricTile label="Refunded" value={formatUsd(stats.refunded)} context={`${stats.payments.filter((row) => row.kind === "refund").length} cancelled bookings refunded`} />
         <MetricTile label="Outstanding" value={formatUsd(stats.outstanding)} context={stats.outstanding > 0 ? "Failed or not yet charged" : "Nothing to collect"} />

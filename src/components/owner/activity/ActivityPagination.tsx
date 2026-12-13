@@ -4,11 +4,11 @@ type Props = { page: number; size: number; total: number; onPage: (p: number) =>
 
 export function ActivityPagination({ page, size, total, onPage, onSize }: Props) {
   const pages = Math.max(1, Math.ceil(total / size));
-  const button = "flex items-center gap-1 disabled:opacity-40";
+  const button = "flex min-h-9 items-center gap-1 px-1 disabled:opacity-40";
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4 text-xs text-muted-foreground">
+    <div className="flex flex-col items-center gap-3 border-t border-border p-4 text-xs text-muted-foreground sm:flex-row sm:justify-between">
       <span>{total ? (page - 1) * size + 1 : 0}–{Math.min(page * size, total)} of {total} sample events</span>
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <label>
           Rows:{" "}
           <select className="bg-transparent" value={size} onChange={(e) => onSize(Number(e.target.value))}>

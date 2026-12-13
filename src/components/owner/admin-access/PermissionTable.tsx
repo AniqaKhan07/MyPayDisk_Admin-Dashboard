@@ -7,6 +7,8 @@ const badges: Record<AccessStatus, { Icon: typeof Clock; tone: string }> = {
   denied: { Icon: CircleX, tone: "bg-danger-soft text-danger" },
 };
 
+const cell = "px-5 py-4 max-md:block max-md:py-1 max-md:before:block max-md:before:text-xs max-md:before:text-muted-foreground max-md:before:content-[attr(data-label)]";
+
 export function PermissionTable({ permissions }: { permissions: Permission[] }) {
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-linear-to-br from-card-from to-card-to shadow-card">
@@ -26,9 +28,9 @@ export function PermissionTable({ permissions }: { permissions: Permission[] }) 
             const { Icon, tone } = badges[p.status];
             return (
               <tr key={p.id} className="border-t border-border max-md:block max-md:py-3">
-                <td className="px-5 py-4 font-medium max-md:block max-md:py-1">{p.category}</td>
-                <td className="px-5 py-4 text-muted-foreground max-md:block max-md:py-1">{p.scope}</td>
-                <td className="px-5 py-4 max-md:block max-md:py-1">
+                <td data-label="Permission category" className={`${cell} font-medium`}>{p.category}</td>
+                <td data-label="Scope" className={`${cell} text-muted-foreground`}>{p.scope}</td>
+                <td data-label="Access status" className={cell}>
                   <span className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs ${tone}`}><Icon className="size-3.5" />{accessLabels[p.status]}</span>
                 </td>
               </tr>

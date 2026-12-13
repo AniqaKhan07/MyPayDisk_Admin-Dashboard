@@ -24,8 +24,8 @@ export function ClientIntakeTab() {
     <div className="space-y-5">
       <TabHeading title="Intake information" description="Intake answers belong to the professional who collected them. Owners see only that a form exists." />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_365px]">
-        <section className={`flex flex-col items-center px-8 py-10 text-center ${cardClassName}`}>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_365px]">
+        <section className={`flex flex-col items-center px-4 py-8 text-center sm:px-8 sm:py-10 ${cardClassName}`}>
           <span className="flex size-16 items-center justify-center rounded-2xl bg-primary-soft text-primary">
             <Lock className="size-7" aria-hidden />
           </span>
@@ -67,7 +67,7 @@ export function ClientIntakeTab() {
       </div>
 
       <Panel title="How intake access works">
-        <ol className="grid gap-4 p-5 md:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-4 p-5 md:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title} className="rounded-xl bg-surface p-4 ring-1 ring-border/70">
               <span className="flex size-7 items-center justify-center rounded-full bg-primary text-[12px] font-semibold text-white">{index + 1}</span>

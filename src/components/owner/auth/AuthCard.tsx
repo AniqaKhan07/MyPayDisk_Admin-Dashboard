@@ -14,7 +14,7 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
     <section className="rounded-3xl border border-white/80 bg-background p-10 shadow-[0_24px_60px_-24px_rgb(76_29_149/0.35)] max-sm:p-6">
       {(title || description) && (
         <header className="mb-7 text-center">
-          {title && <h1 className="text-[27px] leading-[1.45] font-semibold tracking-tight text-foreground">{title}</h1>}
+          {title && <h1 className="text-2xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[27px]">{title}</h1>}
           {description && <p className="mx-auto mt-2.5 max-w-[360px] text-[15px] leading-[1.5] text-muted-foreground">{description}</p>}
         </header>
       )}

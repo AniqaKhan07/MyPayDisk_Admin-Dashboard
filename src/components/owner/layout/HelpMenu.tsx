@@ -37,15 +37,15 @@ export function HelpMenu() {
         <div
           role="dialog"
           aria-label="Help"
-          className="absolute right-0 z-30 mt-2 w-72 rounded-lg border border-border bg-background p-3 text-foreground shadow-lg"
+          className="fixed inset-x-4 top-[76px] z-30 rounded-lg border border-border bg-background p-3 text-foreground shadow-lg sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-72"
         >
           <p className="text-xs font-semibold">Keyboard shortcuts</p>
           <dl className="mt-2 space-y-1.5 text-[11px]">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">Search the platform</dt>
               <dd><kbd className="rounded bg-muted px-1.5 py-0.5 font-sans">⌘ K</kbd></dd>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">Close menus and dialogs</dt>
               <dd><kbd className="rounded bg-muted px-1.5 py-0.5 font-sans">Esc</kbd></dd>
             </div>

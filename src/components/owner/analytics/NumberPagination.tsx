@@ -4,7 +4,7 @@ interface Props {
   page: number;
   pageSize: number;
   total: number;
-  /** Plural noun, e.g. "attempts". */
+
   noun: string;
   onPageChange: (page: number) => void;
 }
@@ -24,12 +24,12 @@ export function NumberedPagination({ page, pageSize, total, noun, onPageChange }
   const { pages, more } = pageWindow(page, last);
 
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-chart-panel-border px-6 py-4">
+<footer className="flex flex-wrap items-center justify-between gap-3 border-t border-chart-panel-border px-4 py-4 sm:px-6">
       <p className="text-xs text-muted-foreground">
         Showing {formatNumber(from)}–{formatNumber(to)} of {formatNumber(total)} {noun} · {pageSize} rows per page
       </p>
 
-      <nav aria-label="Pagination" className="flex items-center gap-2">
+     <nav aria-label="Pagination" className="flex flex-wrap items-center gap-2">
         <span className="mr-2 text-xs text-muted-foreground">
           Page {formatNumber(page)} of {formatNumber(last)}
         </span>

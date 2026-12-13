@@ -18,8 +18,8 @@ interface BannerProps {
 
 export function SampleDataBanner({ rangeLabel, currency, shownBelow = true }: BannerProps) {
   return (
-    <div role="status" className="flex items-center gap-3 rounded-xl border border-primary/15 bg-primary-soft px-4 py-3 text-sm text-primary">
-      <Info className="size-4 shrink-0" aria-hidden />
+    <div role="status" className="flex items-start gap-3 rounded-xl border border-primary/15 bg-primary-soft px-4 py-3 text-sm text-primary">
+     <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
       Sample data · Not connected to live records. Illustrative {rangeLabel} {currency} dataset{shownBelow ? " shown below" : ""}.
     </div>
   );

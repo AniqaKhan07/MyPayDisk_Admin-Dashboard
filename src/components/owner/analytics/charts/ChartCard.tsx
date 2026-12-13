@@ -28,13 +28,13 @@ export function ChartCard({
   children,
 }: Props) {
   return (
-    <section className="flex flex-col rounded-2xl border border-border/70 bg-surface p-5 shadow-card">
+    <section className="flex flex-col rounded-2xl border border-border/70 bg-surface p-4 shadow-card sm:p-5">
       <header className="flex items-start justify-between gap-3">
-        <div>
+       <div className="min-w-0">
           <h2 className="text-sm font-semibold">{title}</h2>
           <p className="mt-1.5 text-xs text-muted-foreground">{subtitle}</p>
         </div>
-        <span className="text-[11px] text-muted-foreground">{badge}</span>
+        <span className="shrink-0 text-[11px] text-muted-foreground">{badge}</span>
       </header>
 
       <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">

@@ -8,7 +8,7 @@ export function ExploreReports() {
       <h2 id="explore-reports" className="text-sm font-medium">
         Explore reports
       </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         {analyticsReports.map((r) => (
           <li key={r.href}>
             <Link
