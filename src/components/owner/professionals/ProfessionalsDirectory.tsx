@@ -76,7 +76,7 @@ export function ProfessionalsDirectory() {
       {/* Figma "Page heading" */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">Professionals</h1>
+          <h1 className="text-2xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[28px]">Professionals</h1>
           <p className="mt-1 text-xs leading-[1.45] text-muted-foreground">
             Review every professional on MyPayDesk, verify new sign-ups and manage account access, services and plans.
           </p>

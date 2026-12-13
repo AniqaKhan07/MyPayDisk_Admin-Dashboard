@@ -55,7 +55,7 @@ export function ToastViewport() {
   return (
     <div
       role={toast.tone === "error" ? "alert" : "status"}
-      className="fixed right-6 bottom-6 z-50 flex max-w-md items-center gap-2 rounded-lg bg-foreground px-4 py-3 text-xs text-white shadow-lg"
+      className="fixed right-4 bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg bg-foreground px-4 py-3 text-xs text-white shadow-lg sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md"
     >
       <Icon className={`size-4 shrink-0 ${iconTone[toast.tone]}`} aria-hidden />
       {toast.message}

@@ -10,8 +10,8 @@ export function PlanCatalogue() {
   });
   return (
     <>
-      <div className="flex justify-between"><h2 className="font-semibold">Plan catalogue</h2><span className="text-xs text-muted-foreground">Monthly pricing · USD</span></div>
-      <div className="grid gap-4 md:grid-cols-3">
+    <div className="flex flex-wrap justify-between gap-2"><h2 className="font-semibold">Plan catalogue</h2><span className="text-xs text-muted-foreground">Monthly pricing · USD</span></div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {plans.map((p) => (
           <Card key={p.name} className="p-5">
             <div className="flex justify-between"><h3 className="text-lg font-semibold">{p.name}</h3><Layers className="size-5 text-primary" /></div>

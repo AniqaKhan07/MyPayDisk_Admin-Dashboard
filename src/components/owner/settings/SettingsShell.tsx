@@ -29,7 +29,7 @@ export function SettingsShell({ tab, title, description, aside, footnote, childr
           <p className="text-muted-foreground">Edit permissions have not been confirmed. No changes can be made from these screens.</p>
         </div>
       </div>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]">
+   <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_16rem]">
         {children}
         <SettingsAside {...aside} />
       </div>

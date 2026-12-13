@@ -59,7 +59,7 @@ export function ResultCard({ result, onDismiss }: { result: Result; onDismiss: (
       <dl className="space-y-2 rounded-xl bg-surface p-4 text-[12px] leading-[1.45]">
         {result.rows.map(([label, text]) => (
           <div key={label} className="flex gap-4">
-            <dt className="w-[140px] shrink-0 text-muted-foreground">{label}</dt>
+            <dt className="w-[100px] shrink-0 text-muted-foreground sm:w-[140px]">{label}</dt>
             <dd className="min-w-0 font-medium break-words text-foreground">{text}</dd>
           </div>
         ))}
@@ -127,7 +127,7 @@ export function TransactionDetail() {
       {/* Figma "Page heading" */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">Transaction details</h1>
+          <h1 className="text-2xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[28px]">Transaction details</h1>
           <p className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">Review the payment record, associated booking and refund history.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -169,7 +169,7 @@ export function TransactionDetail() {
         note={`USD · ${tx.methodLabel}`}
       />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <SectionCard title="Payment information" aside="All amounts in USD">
             <FieldGrid

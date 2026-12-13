@@ -34,13 +34,13 @@ export function ConfirmModal({
       aria-labelledby="confirm-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
     >
-      <div className="w-full max-w-md rounded-xl bg-background p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-xl bg-background p-5 shadow-xl sm:p-6">
         <h2 id="confirm-modal-title" className="text-base font-semibold text-foreground">
           {title}
         </h2>
         {description && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}
         {children && <div className="mt-4">{children}</div>}
-        <div className="mt-6 flex justify-end gap-2">
+   <div className="mt-6 flex flex-wrap justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}

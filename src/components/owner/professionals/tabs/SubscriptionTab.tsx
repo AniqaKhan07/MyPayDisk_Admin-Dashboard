@@ -29,7 +29,7 @@ export function SubscriptionTab() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 lg:grid-cols-[366px_minmax(0,1fr)]">
+      <div className="grid gap-4 xl:grid-cols-[366px_minmax(0,1fr)]">
         <article className={`flex flex-col gap-4 p-6 ${cardClassName}`}>
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-semibold text-muted-foreground">Current plan</span>
@@ -79,7 +79,7 @@ export function SubscriptionTab() {
       </div>
 
       <Panel title="Billing history" aside={{ label: "Subscription invoices · USD" }}>
-        <table className="w-full text-left">
+       <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-left">
           <thead>
             <tr className="h-[38px] border-b border-border bg-surface text-[10px] font-medium text-muted-foreground uppercase">
               <th className="pl-5 font-semibold">Invoice</th>
@@ -112,7 +112,7 @@ export function SubscriptionTab() {
               </tr>
             )}
           </tbody>
-        </table>
+          </table></div>
       </Panel>
 
       {changing && (

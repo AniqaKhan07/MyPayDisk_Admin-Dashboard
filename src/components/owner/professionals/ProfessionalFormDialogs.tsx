@@ -186,7 +186,7 @@ export function EditProfileDialog({
             {errors.services}
           </p>
         )}
-        <div className="mt-2 space-y-2">
+       <div className="mt-2 space-y-2 overflow-x-auto [&>div]:min-w-[540px]">
           <div className="grid grid-cols-[minmax(0,1fr)_88px_96px_116px_32px] gap-2 px-1 text-[10px] font-medium text-muted-foreground uppercase">
             <span>Service</span>
             <span>Minutes</span>

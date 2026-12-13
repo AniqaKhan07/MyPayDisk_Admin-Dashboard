@@ -23,7 +23,7 @@ export function SummaryCards() {
         <div className="my-5 flex h-2.5 gap-0.5">
           {plans.map((p) => <span key={p.name} className={p.color} style={{ flexGrow: count(p.name) }} />)}
         </div>
-        <ul className="flex justify-between text-xs text-muted-foreground">
+       <ul className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {plans.map((p) => (
             <li key={p.name} className="flex items-center gap-1.5">
               <span className={`size-1.5 rounded-full ${p.color}`} />{p.name} <b className="text-foreground">{count(p.name)}</b>

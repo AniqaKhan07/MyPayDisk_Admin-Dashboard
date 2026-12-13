@@ -34,7 +34,7 @@ export function InfoDialog({ open, title, onClose, children }: InfoDialogProps) 
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full max-w-md rounded-2xl bg-background p-6 shadow-xl">
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full max-w-md rounded-2xl bg-background p-5 shadow-xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-base font-semibold text-foreground">
             {title}

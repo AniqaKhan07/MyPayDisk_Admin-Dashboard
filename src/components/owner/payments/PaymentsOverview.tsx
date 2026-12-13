@@ -177,7 +177,7 @@ export function PaymentsOverview() {
       {/* Figma "Page heading" */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">Payments overview</h1>
+          <h1 className="text-2xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[28px]">Payments overview</h1>
           <p className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">Monitor service payments and refunds across all clients and professionals.</p>
         </div>
         <button type="button" onClick={exportCsv} disabled={!hydrated || total === 0 || Boolean(rangeProblem)} className={actionClass}>

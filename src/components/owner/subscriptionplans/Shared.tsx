@@ -28,7 +28,7 @@ export function Shell({ title, description, tab, children }: { title: string; de
           <Lock className="size-3.5" /> Read-only
         </span>
       </div>
-      <nav className="flex gap-6 border-b border-border">
+     <nav className="flex gap-6 overflow-x-auto border-b border-border">
         {tabs.map((t) => (
           <Link key={t.key} href={t.href} aria-current={t.key === tab ? "page" : undefined}
             className={`-mb-px flex items-center gap-2 border-b-2 pb-3 text-sm font-medium ${t.key === tab ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>

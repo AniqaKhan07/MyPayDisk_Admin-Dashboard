@@ -50,7 +50,7 @@ export function SubscriptionsTable() {
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm max-md:block">
+      <table className="w-full text-left text-sm max-md:block md:min-w-[860px]">
           <thead className="bg-surface text-xs text-muted-foreground max-md:hidden">
             <tr>{["Professional", "Subscription", "Plan / month", "Status", "Start date", "Renewal¹", ""].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr>
           </thead>
@@ -75,7 +75,7 @@ export function SubscriptionsTable() {
         </table>
         {!rows.length && <p className="p-8 text-center text-sm text-muted-foreground">No subscriptions match. Change the search or filters.</p>}
       </div>
-      <div className="flex items-center justify-between border-t border-border p-4 text-xs text-muted-foreground">
+     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4 text-xs text-muted-foreground">
         <span>Showing {rows.length ? first + 1 : 0}–{Math.min(first + PAGE_SIZE, rows.length)} of {rows.length} subscriptions</span>
         <div className="flex items-center gap-2">
           <button aria-label="Previous page" disabled={page === 1} onClick={() => setPage(page - 1)} className="disabled:opacity-40"><ChevronLeft className="size-4" /></button>

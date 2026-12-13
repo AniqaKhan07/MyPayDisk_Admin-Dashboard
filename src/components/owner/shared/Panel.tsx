@@ -20,7 +20,7 @@ interface PanelProps {
 export function Panel({ title, aside, className = "", children }: PanelProps) {
   return (
     <section className={`flex flex-col overflow-hidden ${cardClassName} ${className}`}>
-      <div className="flex h-[58px] shrink-0 items-center justify-between gap-3 border-b border-border px-5">
+   <div className="flex min-h-[58px] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border px-5 py-2">
         <h2 className="text-[15px] leading-[1.45] font-semibold text-foreground">{title}</h2>
         {aside &&
           (aside.href ? (

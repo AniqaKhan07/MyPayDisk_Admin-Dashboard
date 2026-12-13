@@ -34,7 +34,7 @@ export function OverviewTab() {
         <MetricTile label="Connected platforms" value={`${connected}/${record.integrations.length}`} context="Meeting and calendar integrations" icon={<PlugZap className="size-4" aria-hidden />} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 xl:grid-cols-2">
         <Panel title="Professional information">
           <FieldRows
             rows={[
@@ -46,7 +46,7 @@ export function OverviewTab() {
               { label: "Timezone", value: record.timezone },
             ]}
           />
-          <div className="flex items-center justify-between gap-4 border-t border-border px-5 py-3">
+         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-5 py-3">
             <div className="min-w-0 text-[12px] leading-[1.45]">
               <p className="text-muted-foreground">Email &amp; phone</p>
               <p className="truncate font-medium text-foreground">
@@ -79,7 +79,7 @@ export function OverviewTab() {
         </Panel>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 xl:grid-cols-2">
         <Panel title="Next bookings" aside={{ label: "View all bookings", href: `${base}/bookings` }}>
           {next.length === 0 ? (
             <p className="px-5 py-8 text-center text-[12px] text-muted-foreground">No upcoming bookings on the platform calendar.</p>

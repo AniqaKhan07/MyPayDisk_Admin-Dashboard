@@ -151,7 +151,7 @@ export function AccountActionDialog({ record, mode, upcomingBookings, onClose, o
           <p className="mt-1 text-[12px] leading-[1.45] text-muted-foreground">{action.description}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4">
+       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <p className="mb-1.5 text-xs font-semibold text-foreground">Current status</p>
             <StatusPill tone={statusTone[record.status]}>{record.status}</StatusPill>

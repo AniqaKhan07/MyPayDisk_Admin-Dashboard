@@ -84,7 +84,7 @@ export function RefundDetail() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-[28px] leading-[1.45] font-semibold tracking-tight text-foreground">Refund details</h1>
+            <h1 className="text-2xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[28px]">Refund details</h1>
             <StatusPill tone="primary">Read-only</StatusPill>
           </div>
           <p className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">View the refund outcome and its relationship to the original service payment.</p>
@@ -121,7 +121,7 @@ export function RefundDetail() {
         {tx.canRefund ? `${formatUsd(tx.refundable)} of ${tx.id} can still be refunded from the transaction.` : `${tx.id} has no refundable balance left.`}
       </AuthorityNotice>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <SectionCard title="Refund outcome" aside="Confirmed by processor">
             <div className="flex gap-3 rounded-xl bg-primary-soft p-4 text-primary">

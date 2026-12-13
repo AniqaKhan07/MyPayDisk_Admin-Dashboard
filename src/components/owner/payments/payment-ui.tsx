@@ -44,11 +44,11 @@ export function RefundStateCell({ tx }: { tx: TransactionView }) {
 export function SectionCard({ title, aside, children, className = "" }: { title: string; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`overflow-hidden ${cardClassName} ${className}`}>
-      <div className="flex min-h-[56px] items-center justify-between gap-3 border-b border-border px-[22px] py-3.5">
+      <div className="flex min-h-[56px] flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-[22px]">
         <h2 className="text-[15px] leading-[1.45] font-semibold text-foreground">{title}</h2>
         {aside && <div className="text-[12px] leading-[1.45] text-muted-foreground">{aside}</div>}
       </div>
-      <div className="space-y-[18px] p-[22px]">{children}</div>
+     <div className="space-y-[18px] p-4 sm:p-[22px]">{children}</div>
     </section>
   );
 }
@@ -171,14 +171,14 @@ export function PageFooter({ right }: { right: string }) {
 /** Summary card on the detail frames: reference + pills on the left, big amount on the right. */
 export function SummaryCard({ reference, pills, caption, amount, note }: { reference: string; pills: ReactNode; caption: string; amount: string; note: string }) {
   return (
-    <section className={`flex flex-wrap items-center justify-between gap-5 p-6 ${cardClassName}`}>
+    <section className={`flex flex-wrap items-center justify-between gap-5 p-4 sm:p-6 ${cardClassName}`}>
       <div className="space-y-2">
         <CopyReference value={reference} />
         <div className="flex flex-wrap gap-2">{pills}</div>
       </div>
-      <div className="text-right">
+      <div className="sm:text-right">
         <p className="text-[11px] leading-[1.45] text-muted-foreground">{caption}</p>
-        <p className="text-[30px] leading-[1.3] font-semibold tracking-tight text-foreground tabular-nums">{amount}</p>
+        <p className="text-2xl leading-[1.3] font-semibold tracking-tight sm:text-[30px] text-foreground tabular-nums">{amount}</p>
         <p className="text-[11px] leading-[1.45] text-muted-foreground">{note}</p>
       </div>
     </section>
@@ -193,7 +193,7 @@ export function DetailSkeleton() {
         <div className="h-3 w-96 rounded bg-white/60" />
       </div>
       <div className={`h-[120px] ${cardClassName}`} />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <div className={`h-[360px] ${cardClassName}`} />
         <div className={`h-[360px] ${cardClassName}`} />
       </div>

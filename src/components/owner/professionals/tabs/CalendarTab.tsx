@@ -52,7 +52,7 @@ export function CalendarTab() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+       <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => setAnchor(CALENDAR_TODAY)} className={actionClass}>
             Today
           </button>
@@ -110,7 +110,7 @@ export function CalendarTab() {
               }
             />
           )}
-          <div className="flex h-[43px] items-center justify-between border-t border-border px-5 text-[10px] text-muted-foreground">
+         <div className="flex min-h-[43px] flex-wrap items-center justify-between gap-2 border-t border-border px-5 py-2 text-[10px] text-muted-foreground">
             <span>Read-only view · schedule, reschedule or cancel from the Platform Calendar</span>
             <Link href="/owner/calendar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
               Open platform calendar

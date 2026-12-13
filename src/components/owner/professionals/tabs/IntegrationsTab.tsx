@@ -39,7 +39,7 @@ export function IntegrationsTab() {
       {groups.map((group) => (
         <section key={group.title} aria-label={group.title} className="space-y-3">
           <h3 className="text-[13px] font-semibold text-[#4b5468]">{group.title}</h3>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 xl:grid-cols-2">
             {group.items.map((item) => {
               const Icon = meta[item.provider].video ? Video : CalendarSync;
               return (
@@ -66,7 +66,7 @@ export function IntegrationsTab() {
                       <dd className="font-medium text-foreground">{item.lastSyncAt ? `${formatDateTime(item.lastSyncAt)} ET` : "Never"}</dd>
                     </div>
                   </dl>
-                  <div className="mt-auto flex items-center justify-between gap-2">
+             <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                     <p className="text-[10px] text-muted-foreground">{item.connected ? "Owner can sync or disconnect" : "Professional must connect"}</p>
                     {item.connected && (
                       <div className="flex gap-2">

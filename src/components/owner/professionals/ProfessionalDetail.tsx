@@ -234,11 +234,11 @@ function ProfessionalHeader() {
           <Avatar name={record.name} size={62} />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[24px] leading-[1.45] font-semibold tracking-tight text-foreground">{record.name}</h1>
+              <h1 className="text-xl leading-[1.45] font-semibold tracking-tight text-foreground sm:text-[24px]">{record.name}</h1>
               <StatusPill tone={statusTone[record.status]}>{record.status}</StatusPill>
               <StatusPill tone="primary">{record.plan} plan</StatusPill>
             </div>
-            <p className="text-[12px] leading-[1.45] text-[#4b5468]">
+           <p className="text-[12px] leading-[1.45] break-words text-[#4b5468]">
               {record.email} · {record.specialty}
             </p>
             <p className="text-[11px] leading-[1.45] text-muted-foreground">
@@ -247,8 +247,8 @@ function ProfessionalHeader() {
           </div>
         </div>
 
-        <div className="flex flex-col items-end gap-1.5">
-          <div className="flex flex-wrap justify-end gap-2">
+      <div className="flex flex-col items-start gap-1.5 sm:items-end">
+        <div className="flex flex-wrap justify-start gap-2 sm:justify-end">
             <button type="button" onClick={openEdit} className={actionClass}>
               <PencilLine className="size-4" aria-hidden />
               Edit profile
@@ -308,7 +308,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
   const Icon = restrictive ? ShieldAlert : CheckCircle2;
 
   return (
-    <section aria-live="polite" className={`space-y-5 p-8 ${cardClassName}`}>
+    <section aria-live="polite" className={`space-y-5 p-5 sm:p-8 ${cardClassName}`}>
       <div className="flex flex-wrap items-start gap-4">
         <span className={`flex size-15.5 shrink-0 items-center justify-center rounded-2xl ${restrictive ? "bg-danger-soft text-danger" : "bg-primary-soft text-primary"}`}>
           <Icon className="size-7" aria-hidden />
@@ -333,7 +333,7 @@ function ActionResult({ result, onDismiss }: { result: ResultState; onDismiss: (
           ["Recorded", `${formatDateTime(result.at)} ET · by Alex Morgan`],
         ].map(([label, text]) => (
           <div key={label} className="flex gap-4">
-            <dt className="w-[180px] shrink-0 text-muted-foreground">{label}</dt>
+         <dt className="w-[110px] shrink-0 text-muted-foreground sm:w-[180px]">{label}</dt>
             <dd className="font-medium text-foreground">{text}</dd>
           </div>
         ))}
