@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Archive, Bell, PanelBottom } from "lucide-react";
 import { SurfaceCard, SurfaceCardFooter, SurfaceCardHeader } from "@/components/owner/shared/SurfaceCard";
 
@@ -17,28 +17,24 @@ const initialFilters: NotificationFilterState = { search: "", recordType: "all",
 
 export function NotificationsView({ notifications }: { notifications: readonly NotificationRecord[] }) {
   const [filters, setFilters] = useState(initialFilters);
-  // Date.now() render ke andar call nahi kar sakte (React purity rule),
-  // isliye lazy state mein rakha hai aur filter change par refresh hota hai.
- const [now, setNow] = useState(0);
-
-useEffect(() => {
-  setNow(Date.now());
-}, []);
-const handleFiltersChange = (next: NotificationFilterState) => {
-  setNow(Date.now());
-  setFilters(next);
-};
+  const [now, setNow] = useState(0);
+  const handleFiltersChange = (next: NotificationFilterState) => {
+    setNow(Date.now());
+    setFilters(next);
+  };
 
   const visible = useMemo(() => {
     const q = filters.search.trim().toLowerCase();
     return notifications.filter((n) => {
       if (q && !n.description.toLowerCase().includes(q)) return false;
       if (filters.recordType !== "all" && n.relatedRecord?.type !== filters.recordType) return false;
-   if (
-  filters.dateRange !== "any" &&
-  now !== 0 &&
-  now - new Date(n.createdAt).getTime() > RANGE_MS[filters.dateRange]
-) return false;
+      if (
+        filters.dateRange !== "any" &&
+        now !== 0 &&
+        now - new Date(n.createdAt).getTime() > RANGE_MS[filters.dateRange]
+      ) {
+        return false;
+      }
       return true;
     });
   }, [notifications, filters, now]);

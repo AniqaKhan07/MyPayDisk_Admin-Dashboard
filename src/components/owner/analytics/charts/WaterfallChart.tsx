@@ -7,21 +7,26 @@ interface Props {
   ariaLabel: string;
 }
 
+type Segment = WaterfallStep & { lo: number; hi: number; level: number };
+
 const BAR_W = 48;
 
 const display = (s: WaterfallStep) => (s.kind === "total" ? String(s.value) : `${s.value > 0 ? "+" : "−"}${Math.abs(s.value)}`);
 
 export function WaterfallChart({ steps, intervals = 4, ariaLabel }: Props) {
-  let running = 0;
-  const segments = steps.map((s) => {
-    if (s.kind === "total") {
-      running = s.value;
-      return { ...s, lo: 0, hi: s.value, level: s.value };
-    }
-    const start = running;
-    running += s.value;
-    return { ...s, lo: Math.min(start, running), hi: Math.max(start, running), level: running };
-  });
+  const segments = steps.reduce<Segment[]>((result, step) => {
+    const start = result.at(-1)?.level ?? 0;
+    const level = step.kind === "total" ? step.value : start + step.value;
+    return [
+      ...result,
+      {
+        ...step,
+        lo: step.kind === "total" ? 0 : Math.min(start, level),
+        hi: step.kind === "total" ? step.value : Math.max(start, level),
+        level,
+      },
+    ];
+  }, []);
 
   const peak = Math.max(...segments.map((s) => s.hi));
   const unit = intervals * 10;

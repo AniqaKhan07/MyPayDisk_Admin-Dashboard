@@ -63,7 +63,6 @@ export function GlobalSearch() {
   // Phone: the search bar opens over the header and takes focus.
   useEffect(() => {
     if (mobileOpen) {
-      setOpen(true);
       inputRef.current?.focus();
     }
   }, [mobileOpen]);
@@ -101,7 +100,10 @@ export function GlobalSearch() {
       <button
         type="button"
         aria-label="Search"
-        onClick={() => setMobileOpen(true)}
+        onClick={() => {
+          setMobileOpen(true);
+          setOpen(true);
+        }}
         className="grid rounded-md text-muted-foreground hover:text-foreground md:hidden"
       >
         <Search className="size-[18px]" aria-hidden />

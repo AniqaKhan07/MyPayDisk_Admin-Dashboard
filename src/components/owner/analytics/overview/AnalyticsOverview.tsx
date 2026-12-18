@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useDateRange } from "../DateRangeContext";
 import { rangedLabels, rangedSeries } from "@/lib/analytics/date-range";
-import { aggregateSeries, formatNumber, formatThousands, formatUsd, periodLabel, periodLabels, sum } from "@/lib/analytics/format";
+import { formatNumber, formatThousands, formatUsd, periodLabel, sum } from "@/lib/analytics/format";
 import {
   analyticsMeta as meta,
   bookingSeries,
